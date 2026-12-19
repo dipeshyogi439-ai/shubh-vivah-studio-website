@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <style>
 :root{--bg:#170910;--panel:#26121c;--panel2:#321827;--gold:#d9b879;--gold2:#f5dfb2;--cream:#fff7ed;--muted:#c2adb5;--line:#674352;--green:#173d32;--blue:#182b50;--rose:#713044}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--cream);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,92%);margin:auto}
@@ -21,10 +22,14 @@ header{position:sticky;top:0;z-index:20;background:#170910f2;border-bottom:1px s
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.template{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.25s}.template:hover{transform:translateY(-5px);border-color:var(--gold)}.art{height:285px;padding:15px;background:linear-gradient(145deg,#60263b,#210b16)}.artinner{height:100%;display:grid;place-content:center;justify-items:center;text-align:center;border:1px solid var(--gold);outline:1px solid #d9b87966;outline-offset:-9px;padding:20px;color:var(--gold2);background:radial-gradient(#62263b,#260d19)}.artinner .symbol{font-size:29px}.artinner h3{font-size:37px;margin:10px}.artinner p{font-size:9px;letter-spacing:2px;line-height:2}.info{padding:18px}.info h3{font-size:26px;color:var(--gold2);margin:0}.info p{font-size:11px;color:var(--muted)}.info button{width:100%;margin-top:8px}
 .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.package{padding:27px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}.package.featured{border-color:var(--gold);background:#391a28;box-shadow:0 12px 35px #0004}.package h3{font-size:32px;color:var(--gold2);margin:12px 0}.price{font:43px Georgia;color:var(--gold)}.package p,.package li{font-size:12px;color:var(--muted);line-height:2}.package ul{padding-left:18px;flex:1}.package .btn{width:100%;margin-top:12px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{padding:23px;background:var(--panel);border:1px solid var(--line)}.feature b{font:30px Georgia;color:var(--gold)}.feature h3{font-size:24px;color:var(--gold2);margin:10px 0}.feature p{font-size:12px;color:var(--muted);line-height:1.8}
-.creator{background:#21101a;border-block:1px solid var(--line)}.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.panel{padding:23px;background:var(--panel);border:1px solid var(--line);min-width:0}.panel h3{font-size:29px;color:var(--gold2);margin:0 0 20px}.field{margin-bottom:14px}.field label{display:block;font-size:9px;color:var(--gold);margin-bottom:7px;letter-spacing:1.3px}.field input,.field textarea,.field select{width:100%;padding:12px;background:#170a10;border:1px solid var(--line);color:white;border-radius:3px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}.field textarea{min-height:78px;resize:vertical}.hint{font-size:10px;color:var(--muted);line-height:1.6}.preview{min-height:405px;background:linear-gradient(145deg,#64263d,#210d17);border:3px double var(--gold);outline:1px solid #d9b87966;outline-offset:-11px;display:grid;place-items:center;text-align:center;padding:34px 24px;position:relative;overflow:hidden}.preview:before,.preview:after{content:"✦";position:absolute;color:var(--gold);font-size:25px}.preview:before{top:22px;left:24px}.preview:after{bottom:22px;right:24px}.preview .om{font-size:30px;color:var(--gold2)}.preview h2{font-size:clamp(32px,4vw,48px);color:var(--gold2);margin:12px 0}.preview p{font:12px/1.9 Georgia,serif;color:var(--gold2);white-space:pre-wrap}.preview-photo{display:none;width:100%;max-height:180px;object-fit:cover;border:2px solid var(--gold);margin:0 auto 10px}.preview-actions{display:grid;gap:10px;margin-top:15px}.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:650px;margin:28px auto}.time{background:var(--panel);border:1px solid var(--line);padding:17px 5px;text-align:center}.time strong{display:block;font:32px Georgia;color:var(--gold)}.time span{font-size:9px;letter-spacing:2px;color:var(--muted)}.mapbox,.rsvp{background:var(--panel);border:1px solid var(--line);padding:22px;text-align:center}.mapbox iframe{width:100%;height:280px;border:0;margin-top:16px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gallery img{width:100%;height:230px;object-fit:cover;border:1px solid var(--line)}footer{padding:45px 0 20px;background:#10070c;border-top:1px solid var(--line)}.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}footer h3{color:var(--gold2)}footer p,footer a{font-size:12px;color:var(--muted);line-height:2}.copy{text-align:center;border-top:1px solid var(--line);margin-top:25px;padding-top:18px;color:var(--muted);font-size:10px}
+.creator{background:#21101a;border-block:1px solid var(--line)}.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.panel{padding:23px;background:var(--panel);border:1px solid var(--line);min-width:0}.panel h3{font-size:29px;color:var(--gold2);margin:0 0 20px}.field{margin-bottom:14px}.field label{display:block;font-size:9px;color:var(--gold);margin-bottom:7px;letter-spacing:1.3px}.field input,.field textarea,.field select{width:100%;padding:12px;background:#170a10;border:1px solid var(--line);color:white;border-radius:3px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}.field textarea{min-height:78px;resize:vertical}.hint{font-size:10px;color:var(--muted);line-height:1.6}
+.preview{min-height:430px;background:linear-gradient(145deg,#64263d,#210d17);border:3px double var(--gold);outline:1px solid #d9b87966;outline-offset:-11px;display:grid;place-items:center;text-align:center;padding:34px 24px;position:relative;overflow:hidden;color:var(--gold2);transition:background .3s,color .3s}.preview:before,.preview:after{content:"✦";position:absolute;color:var(--gold);font-size:25px}.preview:before{top:22px;left:24px}.preview:after{bottom:22px;right:24px}.preview .om{font-size:30px}.preview h2{font-size:clamp(32px,4vw,48px);margin:12px 0}.preview p{font:12px/1.9 Georgia,serif;white-space:pre-wrap;margin:6px 0}.preview-events{margin-top:14px;padding-top:12px;border-top:1px solid currentColor;opacity:.92;font:11px/1.8 Georgia,serif;white-space:pre-wrap;display:none}.preview-photo{display:none;width:100%;max-height:180px;object-fit:cover;border:2px solid var(--gold);margin:0 auto 10px}.preview-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.preview-actions .full{grid-column:1/-1}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:650px;margin:28px auto}.time{background:var(--panel);border:1px solid var(--line);padding:17px 5px;text-align:center}.time strong{display:block;font:32px Georgia;color:var(--gold)}.time span{font-size:9px;letter-spacing:2px;color:var(--muted)}.mapbox,.rsvp{background:var(--panel);border:1px solid var(--line);padding:22px;text-align:center}.mapbox iframe{width:100%;height:280px;border:0;margin-top:16px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gallery img{width:100%;height:230px;object-fit:cover;border:1px solid var(--line)}footer{padding:45px 0 20px;background:#10070c;border-top:1px solid var(--line)}.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}footer h3{color:var(--gold2)}footer p,footer a{font-size:12px;color:var(--muted);line-height:2}.copy{text-align:center;border-top:1px solid var(--line);margin-top:25px;padding-top:18px;color:var(--muted);font-size:10px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);z-index:100;background:var(--gold2);color:#210d17;padding:13px 20px;font-size:12px;max-width:90%;text-align:center;border-radius:4px;opacity:0;pointer-events:none;transition:.25s}#toast.show{opacity:1;transform:translate(-50%,0)}.qr{display:none;width:180px;height:180px;background:#fff;padding:8px;margin:12px auto}.notice{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px}
+#musicBtn{position:fixed;right:20px;bottom:20px;z-index:90;background:#26121cf2;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:11px 16px;font-size:11px;letter-spacing:1px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 28px #0008;backdrop-filter:blur(10px);transition:.25s}#musicBtn:hover{transform:translateY(-2px);background:#3a1b2b}#musicBtn.playing .dot{background:#e7c57c;box-shadow:0 0 10px #e7c57c;animation:pulse 1.4s infinite}.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.65}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.in{opacity:1;transform:none}
 @media(max-width:850px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#1d0c14;padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.nav>.btn{display:none}.grid,.packages,.features{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
-@media(max-width:560px){.section{padding:58px 0}.grid,.packages,.features,.footergrid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:155px}.countdown{gap:5px}.time{padding:13px 2px}.time strong{font-size:24px}.panel{padding:17px}.hero{min-height:520px}}
+@media(max-width:560px){.section{padding:58px 0}.grid,.packages,.features,.footergrid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:155px}.countdown{gap:5px}.time{padding:13px 2px}.time strong{font-size:24px}.panel{padding:17px}.hero{min-height:520px}.preview-actions{grid-template-columns:1fr}#musicBtn{right:14px;bottom:14px;padding:10px 14px}}
 </style>
 </head>
 <body>
@@ -35,100 +40,374 @@ header{position:sticky;top:0;z-index:20;background:#170910f2;border-bottom:1px s
 <button class="menu" id="menuBtn" aria-label="Open menu">☰</button><a href="#create" class="btn">CREATE INVITATION</a>
 </div></header>
 <main>
- <section class="hero" id="home"><div class="hero-inner wrap"><div class="eyebrow">THE ROYAL WEDDING EXPERIENCE</div><h1>Your Love Story,<br>Beautifully Invited.</h1><p>Where timeless Indian traditions meet modern luxury. Create an invitation your loved ones will cherish forever.</p><div class="actions"><a class="btn" href="#templates">EXPLORE DESIGNS</a><a class="btn ghost" href="#create">CREATE YOUR CARD</a></div></div></section>
-<div class="wrap"><div class="stats"><div class="stat"><strong>12+</strong><span>ROYAL DESIGNS</span></div><div class="stat"><strong>100%</strong><span>PERSONALISED</span></div><div class="stat"><strong>24/7</strong><span>DIGITAL ACCESS</span></div></div></div>
-<section class="section" id="templates"><div class="wrap"><div class="heading"><div class="eyebrow">SIGNATURE COLLECTION</div><h2>Invitations Beyond Ordinary</h2><div class="line"></div><p>Choose a design that tells your story.</p></div>
+<section class="hero" id="home"><div class="hero-inner wrap"><div class="eyebrow">THE ROYAL WEDDING EXPERIENCE</div><h1>Your Love Story,<br>Beautifully Invited.</h1><p>Where timeless Indian traditions meet modern luxury. Create an invitation your loved ones will cherish forever.</p><div class="actions"><a class="btn" href="#templates">EXPLORE DESIGNS</a><a class="btn ghost" href="#create">CREATE YOUR CARD</a></div></div></section>
+<div class="wrap"><div class="stats reveal"><div class="stat"><strong>12+</strong><span>ROYAL DESIGNS</span></div><div class="stat"><strong>100%</strong><span>PERSONALISED</span></div><div class="stat"><strong>24/7</strong><span>DIGITAL ACCESS</span></div></div></div>
+<section class="section" id="templates"><div class="wrap"><div class="heading reveal"><div class="eyebrow">SIGNATURE COLLECTION</div><h2>Invitations Beyond Ordinary</h2><div class="line"></div><p>Choose a design that tells your story.</p></div>
 <div class="grid">
-<div class="template"><div class="art"><div class="artinner"><div class="symbol">ॐ</div><p>THE ROYAL COLLECTION</p><h3>Royal Red</h3><p>WEDDING INVITATION<br>WITH LOVE & BLESSINGS</p></div></div><div class="info"><h3>Royal Red & Gold</h3><p>Traditional • Regal • Elegant</p><button class="btn" data-template="Royal Red & Gold">USE DESIGN</button></div></div>
-<div class="template"><div class="art"><div class="artinner" style="background:linear-gradient(145deg,#d8bd83,#80602d);color:#321827"><div class="symbol">❀</div><p>ELEGANCE COLLECTION</p><h3>Ivory Grace</h3><p>A CELEBRATION OF LOVE</p></div></div><div class="info"><h3>Ivory Grace</h3><p>Minimal • Chic • Timeless</p><button class="btn" data-template="Ivory Grace">USE DESIGN</button></div></div>
-<div class="template"><div class="art"><div class="artinner" style="background:linear-gradient(145deg,#173d32,#091e19)"><div class="symbol">✿</div><p>HERITAGE COLLECTION</p><h3>Emerald Love</h3><p>ONE BEAUTIFUL JOURNEY</p></div></div><div class="info"><h3>Emerald Love</h3><p>Heritage • Rich • Graceful</p><button class="btn" data-template="Emerald Love">USE DESIGN</button></div></div>
-<div class="template"><div class="art"><div class="artinner" style="background:linear-gradient(145deg,#792e49,#30101e)"><div class="symbol">♥</div><p>ROMANCE COLLECTION</p><h3>Blush Romance</h3><p>TWO HEARTS ONE JOURNEY</p></div></div><div class="info"><h3>Blush Romance</h3><p>Romantic • Soft • Modern</p><button class="btn" data-template="Blush Romance">USE DESIGN</button></div></div>
-<div class="template"><div class="art"><div class="artinner" style="background:linear-gradient(145deg,#243a64,#111b35)"><div class="symbol">✧</div><p>MIDNIGHT COLLECTION</p><h3>Midnight Blue</h3><p>A NIGHT OF CELEBRATION</p></div></div><div class="info"><h3>Midnight Blue</h3><p>Bold • Majestic • Premium</p><button class="btn" data-template="Midnight Blue">USE DESIGN</button></div></div>
-<div class="template"><div class="art"><div class="artinner" style="background:linear-gradient(145deg,#9b6d31,#493016)"><div class="symbol">❁</div><p>CLASSIC COLLECTION</p><h3>Golden Heritage</h3><p>AN ETERNAL PROMISE</p></div></div><div class="info"><h3>Golden Heritage</h3><p>Classic • Warm • Grand</p><button class="btn" data-template="Golden Heritage">USE DESIGN</button></div></div>
+<div class="template reveal"><div class="art"><div class="artinner"><div class="symbol">ॐ</div><p>THE ROYAL COLLECTION</p><h3>Royal Red</h3><p>WEDDING INVITATION<br>WITH LOVE & BLESSINGS</p></div></div><div class="info"><h3>Royal Red & Gold</h3><p>Traditional • Regal • Elegant</p><button class="btn" data-template="Royal Red & Gold">USE DESIGN</button></div></div>
+<div class="template reveal"><div class="art"><div class="artinner" style="background:linear-gradient(145deg,#efe0c2,#c8a76c);color:#2b111b;border-color:#7a5824;outline-color:#7a582466"><div class="symbol">❀</div><p>ELEGANCE COLLECTION</p><h3>Ivory Grace</h3><p>A CELEBRATION OF LOVE</p></div></div><div class="info"><h3>Ivory Grace</h3><p>Minimal • Chic • Timeless</p><button class="btn" data-template="Ivory Grace">USE DESIGN</button></div></div>
+<div class="template reveal"><div class="art"><div class="artinner" style="background:linear-gradient(145deg,#173d32,#091e19)"><div class="symbol">✿</div><p>HERITAGE COLLECTION</p><h3>Emerald Love</h3><p>ONE BEAUTIFUL JOURNEY</p></div></div><div class="info"><h3>Emerald Love</h3><p>Heritage • Rich • Graceful</p><button class="btn" data-template="Emerald Love">USE DESIGN</button></div></div>
+<div class="template reveal"><div class="art"><div class="artinner" style="background:linear-gradient(145deg,#792e49,#30101e)"><div class="symbol">♥</div><p>ROMANCE COLLECTION</p><h3>Blush Romance</h3><p>TWO HEARTS ONE JOURNEY</p></div></div><div class="info"><h3>Blush Romance</h3><p>Romantic • Soft • Modern</p><button class="btn" data-template="Blush Romance">USE DESIGN</button></div></div>
+<div class="template reveal"><div class="art"><div class="artinner" style="background:linear-gradient(145deg,#243a64,#111b35)"><div class="symbol">✧</div><p>MIDNIGHT COLLECTION</p><h3>Midnight Blue</h3><p>A NIGHT OF CELEBRATION</p></div></div><div class="info"><h3>Midnight Blue</h3><p>Bold • Majestic • Premium</p><button class="btn" data-template="Midnight Blue">USE DESIGN</button></div></div>
+<div class="template reveal"><div class="art"><div class="artinner" style="background:linear-gradient(145deg,#9b6d31,#493016)"><div class="symbol">❁</div><p>CLASSIC COLLECTION</p><h3>Golden Heritage</h3><p>AN ETERNAL PROMISE</p></div></div><div class="info"><h3>Golden Heritage</h3><p>Classic • Warm • Grand</p><button class="btn" data-template="Golden Heritage">USE DESIGN</button></div></div>
 </div></div></section>
-<section class="section dark" id="packages"><div class="wrap"><div class="heading"><div class="eyebrow">MADE FOR YOUR MOMENT</div><h2>Choose Your Experience</h2><div class="line"></div><p>Thoughtfully designed packages for every celebration.</p></div>
+<section class="section dark" id="packages"><div class="wrap"><div class="heading reveal"><div class="eyebrow">MADE FOR YOUR MOMENT</div><h2>Choose Your Experience</h2><div class="line"></div><p>Thoughtfully designed packages for every celebration.</p></div>
 <div class="packages">
-<div class="package"><div class="eyebrow">ESSENTIAL</div><h3>Classic</h3><div class="price">₹499</div><p>Beautiful essentials for your special day.</p><ul><li>Digital invitation design</li><li>Name and date customisation</li><li>WhatsApp sharing</li><li>Standard design theme</li></ul><button class="btn" data-package="Classic">GET STARTED</button></div>
-<div class="package featured"><div class="eyebrow">MOST POPULAR</div><h3>Premium</h3><div class="price">₹999</div><p>An elevated invitation experience.</p><ul><li>Premium design theme</li><li>Photo personalisation</li><li>Google Maps location</li><li>Wedding countdown</li><li>Digital sharing & QR</li></ul><button class="btn" data-package="Premium">CHOOSE PREMIUM</button></div>
-<div class="package"><div class="eyebrow">ROYAL EXPERIENCE</div><h3>Luxury</h3><div class="price">₹1,999</div><p>A complete digital wedding experience.</p><ul><li>Luxury invitation design</li><li>Photo gallery</li><li>Guest RSVP form</li><li>Custom event details</li><li>Personalised design support</li></ul><button class="btn" data-package="Luxury">GO LUXURY</button></div>
+<div class="package reveal"><div class="eyebrow">ESSENTIAL</div><h3>Classic</h3><div class="price">₹499</div><p>Beautiful essentials for your special day.</p><ul><li>Digital invitation design</li><li>Name and date customisation</li><li>WhatsApp sharing</li><li>Standard design theme</li></ul><button class="btn" data-package="Classic">GET STARTED</button></div>
+<div class="package featured reveal"><div class="eyebrow">MOST POPULAR</div><h3>Premium</h3><div class="price">₹999</div><p>An elevated invitation experience.</p><ul><li>Premium design theme</li><li>Photo personalisation</li><li>Google Maps location</li><li>Wedding countdown</li><li>Digital sharing & QR</li></ul><button class="btn" data-package="Premium">CHOOSE PREMIUM</button></div>
+<div class="package reveal"><div class="eyebrow">ROYAL EXPERIENCE</div><h3>Luxury</h3><div class="price">₹1,999</div><p>A complete digital wedding experience.</p><ul><li>Luxury invitation design</li><li>Photo gallery</li><li>Guest RSVP form</li><li>Custom event details</li><li>Personalised design support</li></ul><button class="btn" data-package="Luxury">GO LUXURY</button></div>
 </div></div></section>
-<section class="section"><div class="wrap"><div class="heading"><div class="eyebrow">MORE THAN AN INVITATION</div><h2>Every Detail Matters</h2><div class="line"></div></div><div class="features">
-<div class="feature"><b>◷</b><h3>Live Countdown</h3><p>Build excitement for the wedding day with a live timer.</p></div><div class="feature"><b>⌖</b><h3>Google Maps</h3><p>Help guests find your wedding venue with one tap.</p></div><div class="feature"><b>♡</b><h3>Photo Memories</h3><p>Add a favourite couple photograph to your invitation.</p></div><div class="feature"><b>▦</b><h3>Location QR</h3><p>Generate a QR code that opens the venue map.</p></div><div class="feature"><b>✉</b><h3>Guest RSVP</h3><p>Guests can send their attendance response on WhatsApp.</p></div><div class="feature"><b>↗</b><h3>Easy Sharing</h3><p>Share invitation details using your phone's share menu.</p></div>
+<section class="section"><div class="wrap"><div class="heading reveal"><div class="eyebrow">MORE THAN AN INVITATION</div><h2>Every Detail Matters</h2><div class="line"></div></div><div class="features">
+<div class="feature reveal"><b>◷</b><h3>Live Countdown</h3><p>Build excitement for the wedding day with a live timer.</p></div><div class="feature reveal"><b>⌖</b><h3>Google Maps</h3><p>Help guests find your wedding venue with one tap.</p></div><div class="feature reveal"><b>♡</b><h3>Photo Memories</h3><p>Add a favourite couple photograph to your invitation.</p></div><div class="feature reveal"><b>▦</b><h3>Location QR</h3><p>Generate a QR code that opens the venue map.</p></div><div class="feature reveal"><b>✉</b><h3>Guest RSVP</h3><p>Guests can send their attendance response on WhatsApp or copy text.</p></div><div class="feature reveal"><b>↗</b><h3>Easy Sharing</h3><p>Download as PNG image, HTML card, or share directly.</p></div>
 </div></div></section>
-<section class="section creator" id="create"><div class="wrap"><div class="heading"><div class="eyebrow">YOUR STORY, YOUR DESIGN</div><h2>Create Your Invitation</h2><div class="line"></div><p>Enter your details and see your live invitation preview.</p></div>
+<section class="section creator" id="create"><div class="wrap"><div class="heading reveal"><div class="eyebrow">YOUR STORY, YOUR DESIGN</div><h2>Create Your Invitation</h2><div class="line"></div><p>Enter your details and see your live invitation preview.</p></div>
 <div class="layout"><div class="panel"><h3>Personalise Your Card</h3>
+<div class="field"><label for="symbol">SACRED SYMBOL</label><select id="symbol"><option value="ॐ">ॐ (Om)</option><option value="❀">❀ (Floral)</option><option value="786">786 (Bismillah)</option><option value="✝">✝ (Cross)</option><option value="✧">✧ (Royal Star)</option><option value="">None</option></select></div>
 <div class="field"><label for="bride">BRIDE'S NAME</label><input id="bride" placeholder="Bride's name"></div>
 <div class="field"><label for="groom">GROOM'S NAME</label><input id="groom" placeholder="Groom's name"></div>
 <div class="field"><label for="weddingDate">WEDDING DATE & TIME</label><input id="weddingDate" type="datetime-local"></div>
 <div class="field"><label for="venue">VENUE NAME</label><input id="venue" placeholder="Wedding venue"></div>
 <div class="field"><label for="mapLink">GOOGLE MAPS LINK (OPTIONAL)</label><input id="mapLink" type="url" placeholder="Paste Google Maps link"></div>
 <div class="field"><label for="message">INVITATION MESSAGE</label><textarea id="message" placeholder="Together with our families, we invite you..."></textarea></div>
+<div class="field"><label for="eventsDetail">EVENT SCHEDULE (OPTIONAL)</label><textarea id="eventsDetail" placeholder="Haldi: 10 AM · Mehndi: 4 PM · Baraat: 7 PM · Reception: 9 PM"></textarea></div>
 <div class="field"><label for="photo">UPLOAD COUPLE PHOTO</label><input id="photo" type="file" accept="image/*"><div class="hint">Image files only. Maximum size 8 MB. Photo stays in this browser preview.</div></div>
 <div class="field"><label for="package">SELECT PACKAGE</label><select id="package"><option>Classic</option><option>Premium</option><option>Luxury</option></select></div>
-<button class="btn" id="updateBtn" style="width:100%">UPDATE PREVIEW</button><p class="notice">Note: this browser-based creator previews and downloads an invitation file. Customer accounts, online payments, cloud saving and unique hosted guest links require a secure backend integration.</p>
+<button class="btn" id="updateBtn" style="width:100%">UPDATE PREVIEW</button><p class="notice">Note: this browser-based creator previews and downloads an invitation file or PNG image. Online payments and cloud saving require a backend integration.</p>
 </div>
-<div class="panel"><h3>Live Invitation Preview</h3><div class="preview" id="previewCard"><div id="previewContent"><div class="om">ॐ</div><p>WITH THE BLESSINGS OF OUR FAMILIES</p><img id="previewPhoto" class="preview-photo" alt="Couple photograph"><h2 id="previewNames">Bride & Groom</h2><p id="previewMessage">REQUEST THE PLEASURE OF YOUR COMPANY</p><p id="previewDate">Your Wedding Date</p><p id="previewVenue">Wedding Venue</p></div></div>
-<div class="preview-actions"><button class="btn" id="downloadBtn">DOWNLOAD INVITATION</button><button class="btn ghost" id="shareBtn">SHARE INVITATION</button><button class="btn ghost" id="qrBtn">GENERATE VENUE QR CODE</button></div><img id="qrImage" class="qr" alt="Venue QR code"><div class="hint" id="qrHint"></div>
+<div class="panel"><h3>Live Invitation Preview</h3><div class="preview" id="previewCard"><div id="previewContent"><div class="om" id="previewSymbol">ॐ</div><p id="previewEyebrow">WITH THE BLESSINGS OF OUR FAMILIES</p><img id="previewPhoto" class="preview-photo" alt="Couple photograph"><h2 id="previewNames">Bride &amp; Groom</h2><p id="previewMessage">REQUEST THE PLEASURE OF YOUR COMPANY</p><p id="previewDate">Your Wedding Date</p><p id="previewVenue">Wedding Venue</p><div id="previewEvents" class="preview-events"></div></div></div>
+<div class="preview-actions">
+<button class="btn" id="downloadPngBtn">DOWNLOAD PNG IMAGE</button>
+<button class="btn ghost" id="downloadBtn">DOWNLOAD HTML</button>
+<button class="btn ghost full" id="shareBtn">SHARE INVITATION</button>
+<button class="btn ghost full" id="qrBtn">GENERATE VENUE QR CODE</button>
+</div>
+<img id="qrImage" class="qr" alt="Venue QR code"><div class="hint" id="qrHint"></div>
 </div></div></div></section>
-<section class="section" id="events"><div class="wrap"><div class="heading"><div class="eyebrow">THE BIG DAY IS COMING</div><h2>Countdown to Forever</h2><div class="line"></div><p>Every second brings us closer to your celebration.</p></div>
-<div class="countdown"><div class="time"><strong id="days">00</strong><span>DAYS</span></div><div class="time"><strong id="hours">00</strong><span>HOURS</span></div><div class="time"><strong id="minutes">00</strong><span>MINUTES</span></div><div class="time"><strong id="seconds">00</strong><span>SECONDS</span></div></div>
-<div class="mapbox"><div class="eyebrow">FIND THE CELEBRATION</div><h2 style="font-size:35px;color:var(--gold2)">Wedding Venue</h2><p id="mapVenueText" style="color:var(--muted)">Your venue will appear here.</p><a class="btn" id="mapButton" href="https://maps.google.com" target="_blank" rel="noopener">OPEN GOOGLE MAPS</a><iframe id="mapFrame" title="Wedding venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=India&output=embed"></iframe></div>
+<section class="section" id="events"><div class="wrap"><div class="heading reveal"><div class="eyebrow">THE BIG DAY IS COMING</div><h2>Countdown to Forever</h2><div class="line"></div><p>Every second brings us closer to your celebration.</p></div>
+<div class="countdown reveal"><div class="time"><strong id="days">00</strong><span>DAYS</span></div><div class="time"><strong id="hours">00</strong><span>HOURS</span></div><div class="time"><strong id="minutes">00</strong><span>MINUTES</span></div><div class="time"><strong id="seconds">00</strong><span>SECONDS</span></div></div>
+<div class="mapbox reveal"><div class="eyebrow">FIND THE CELEBRATION</div><h2 style="font-size:35px;color:var(--gold2)">Wedding Venue</h2><p id="mapVenueText" style="color:var(--muted)">Your venue will appear here.</p><a class="btn" id="mapButton" href="https://maps.google.com" target="_blank" rel="noopener">OPEN GOOGLE MAPS</a><iframe id="mapFrame" title="Wedding venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=India&output=embed"></iframe></div>
 </div></section>
-<section class="section"><div class="wrap"><div class="heading"><div class="eyebrow">MOMENTS TO REMEMBER</div><h2>Wedding Inspiration Gallery</h2><div class="line"></div></div><div class="gallery">
- <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=700&q=80" alt="Wedding celebration" loading="lazy"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80" alt="Wedding couple" loading="lazy"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80" alt="Wedding decoration" loading="lazy">
+<section class="section"><div class="wrap"><div class="heading reveal"><div class="eyebrow">MOMENTS TO REMEMBER</div><h2>Wedding Inspiration Gallery</h2><div class="line"></div></div><div class="gallery reveal">
+<img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=700&q=80" alt="Wedding celebration" loading="lazy"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80" alt="Wedding couple" loading="lazy"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80" alt="Wedding decoration" loading="lazy">
 </div></div></section>
-<section class="section" id="contact"><div class="wrap"><div class="heading"><div class="eyebrow">BE PART OF OUR CELEBRATION</div><h2>Guest RSVP</h2><div class="line"></div><p>Send your response to the wedding host.</p></div>
-<div class="rsvp"><div class="field"><label for="guestName">YOUR NAME</label><input id="guestName" placeholder="Your name"></div><div class="field"><label for="attendance">ATTENDANCE</label><select id="attendance"><option>Joyfully Accept</option><option>Regretfully Decline</option></select></div><div class="field"><label for="guestCount">NUMBER OF GUESTS</label><input id="guestCount" type="number" min="1" max="99" value="1"></div><div class="field"><label for="guestMessage">MESSAGE</label><textarea id="guestMessage" placeholder="Your wishes..."></textarea></div><button class="btn" id="rsvpBtn" style="width:100%">SEND RSVP ON WHATSAPP</button><p class="notice">The RSVP opens WhatsApp with the response ready to send. Set the studio WhatsApp number in the code before publishing.</p></div>
+<section class="section" id="contact"><div class="wrap"><div class="heading reveal"><div class="eyebrow">BE PART OF OUR CELEBRATION</div><h2>Guest RSVP</h2><div class="line"></div><p>Send your response to the wedding host.</p></div>
+<div class="rsvp reveal"><div class="field"><label for="guestName">YOUR NAME</label><input id="guestName" placeholder="Your name"></div><div class="field"><label for="attendance">ATTENDANCE</label><select id="attendance"><option>Joyfully Accept</option><option>Regretfully Decline</option></select></div><div class="field"><label for="guestCount">NUMBER OF GUESTS</label><input id="guestCount" type="number" min="1" max="99" value="1"></div><div class="field"><label for="guestMessage">MESSAGE</label><textarea id="guestMessage" placeholder="Your wishes..."></textarea></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<button class="btn" id="rsvpBtn">SEND RSVP ON WHATSAPP</button>
+<button class="btn ghost" id="copyRsvpBtn">COPY RSVP TEXT</button>
+</div>
+<p class="notice">The RSVP opens WhatsApp with the response ready to send, or copies it to your clipboard. Add your studio WhatsApp number in the code when ready.</p></div>
 </div></section>
 </main>
 <footer><div class="wrap"><div class="footergrid"><div><div class="logo">Shubh Vivah<small>WEDDING INVITATION STUDIO</small></div><p>Creating unforgettable digital invitations for life's beautiful celebrations.</p></div><div><h3>Explore</h3><p><a href="#templates">Designs</a><br><a href="#packages">Packages</a><br><a href="#create">Create Card</a></p></div><div><h3>Connect</h3><p><a href="#contact">Guest RSVP</a><br><a href="#events">Wedding Details</a></p></div></div><div class="copy">© 2026 Shubh Vivah Studio. Made with love.</div></div></footer>
+<button id="musicBtn" type="button" aria-pressed="false" aria-label="Toggle ambient wedding music"><span class="dot"></span><span id="musicLabel">PLAY MUSIC</span></button>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const STUDIO_WHATSAPP = ""; // Add your WhatsApp number with country code, digits only, e.g. 91XXXXXXXXXX
+const STUDIO_WHATSAPP = ""; // Optional: Add WhatsApp number with country code, digits only, e.g. 91XXXXXXXXXX
 let uploadedPhotoData = "";
 let selectedTheme = "Royal Red & Gold";
 let toastTimer;
-function notify(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2800);}
-function safeText(id,fallback){return $(id).value.trim()||fallback;}
-function formatDate(value){if(!value)return "Your Wedding Date";const d=new Date(value);if(Number.isNaN(d.getTime()))return value;return d.toLocaleString("en-IN",{day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit"});}
-const themes={
-"Royal Red & Gold":"linear-gradient(135deg,#650d20,#a52a42)",
-"Ivory Grace":"linear-gradient(135deg,#d8bd83,#80602d)",
-"Emerald Love":"linear-gradient(135deg,#173d32,#091e19)",
-"Blush Romance":"linear-gradient(135deg,#792e49,#30101e)",
-"Midnight Blue":"linear-gradient(135deg,#142b50,#42618e)",
-"Golden Heritage":"linear-gradient(135deg,#6e4c12,#c49a42)"
+
+function notify(message){
+  const t = $("toast");
+  t.textContent = message;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+}
+function safeText(id, fallback){ return $(id).value.trim() || fallback; }
+function formatDate(value){
+  if(!value) return "Your Wedding Date";
+  const d = new Date(value);
+  if(Number.isNaN(d.getTime())) return value;
+  return d.toLocaleString("en-IN", { day:"numeric", month:"long", year:"numeric", hour:"numeric", minute:"2-digit" });
+}
+
+const themes = {
+  "Royal Red & Gold": { bg:"linear-gradient(135deg,#650d20,#a52a42)", text:"#f8dfb0", border:"#d9b76c" },
+  "Ivory Grace": { bg:"linear-gradient(135deg,#f3e5c8,#d2b278)", text:"#2d121d", border:"#7a5824" },
+  "Emerald Love": { bg:"linear-gradient(135deg,#173d32,#091e19)", text:"#f5dfb2", border:"#d9b76c" },
+  "Blush Romance": { bg:"linear-gradient(135deg,#792e49,#30101e)", text:"#fae5dc", border:"#e0b984" },
+  "Midnight Blue": { bg:"linear-gradient(135deg,#142b50,#42618e)", text:"#f5dfb2", border:"#d9b76c" },
+  "Golden Heritage": { bg:"linear-gradient(135deg,#8a6024,#432a0e)", text:"#fff3d6", border:"#f0d08a" }
 };
-function chooseTemplate(name){selectedTheme=name;$("previewCard").style.background=themes[name]||themes["Royal Red & Gold"];$("create").scrollIntoView({behavior:"smooth"});notify(name+" template selected!");}
-document.querySelectorAll("[data-template]").forEach(b=>b.addEventListener("click",()=>chooseTemplate(b.dataset.template)));
-document.querySelectorAll("[data-package]").forEach(b=>b.addEventListener("click",()=>{$("package").value=b.dataset.package;$("create").scrollIntoView({behavior:"smooth"});notify(b.dataset.package+" package selected.");}));
-$("menuBtn").addEventListener("click",()=>$("nav").classList.toggle("open"));
-$("nav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("nav").classList.remove("open")));
-function getMapUrl(){const entered=$("mapLink").value.trim();if(entered){try{const u=new URL(entered);if(u.protocol==="https:"||u.protocol==="http:")return u.href;}catch(e){}}const venue=$("venue").value.trim();return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(venue||"Wedding venue");}
+
+function applyThemeToPreview(name){
+  const t = themes[name] || themes["Royal Red & Gold"];
+  const card = $("previewCard");
+  card.style.background = t.bg;
+  card.style.color = t.text;
+  card.style.borderColor = t.border;
+  card.style.outlineColor = t.border + "88";
+  $("previewPhoto").style.borderColor = t.border;
+}
+
+function chooseTemplate(name){
+  selectedTheme = name;
+  applyThemeToPreview(name);
+  $("create").scrollIntoView({ behavior:"smooth" });
+  notify(name + " template selected!");
+}
+
+document.querySelectorAll("[data-template]").forEach(b => b.addEventListener("click", () => chooseTemplate(b.dataset.template)));
+document.querySelectorAll("[data-package]").forEach(b => b.addEventListener("click", () => {
+  $("package").value = b.dataset.package;
+  $("create").scrollIntoView({ behavior:"smooth" });
+  notify(b.dataset.package + " package selected.");
+}));
+$("menuBtn").addEventListener("click", () => $("nav").classList.toggle("open"));
+$("nav").querySelectorAll("a").forEach(a => a.addEventListener("click", () => $("nav").classList.remove("open")));
+
+function getMapUrl(){
+  const entered = $("mapLink").value.trim();
+  if(entered){
+    try{
+      const u = new URL(entered);
+      if(u.protocol === "https:" || u.protocol === "http:") return u.href;
+    }catch(e){}
+  }
+  const venue = $("venue").value.trim();
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(venue || "Wedding venue");
+}
+
 function updatePreview(){
- const bride=safeText("bride","Bride"),groom=safeText("groom","Groom"),venue=safeText("venue","Wedding Venue"),message=safeText("message","REQUEST THE PLEASURE OF YOUR COMPANY");
- $("previewNames").textContent=bride+" & "+groom;$("previewMessage").textContent=message;$("previewDate").textContent=formatDate($("weddingDate").value);$("previewVenue").textContent=venue;
- $("mapVenueText").textContent=venue;$("mapButton").href=getMapUrl();
- const query=$("mapLink").value.trim()||venue;$("mapFrame").src="https://maps.google.com/maps?q="+encodeURIComponent(query||"India")+"&output=embed";
- updateCountdown();return {bride,groom,venue,message,date:formatDate($("weddingDate").value)};
+  const sym = $("symbol").value;
+  const bride = safeText("bride", "Bride");
+  const groom = safeText("groom", "Groom");
+  const venue = safeText("venue", "Wedding Venue");
+  const message = safeText("message", "REQUEST THE PLEASURE OF YOUR COMPANY");
+  const eventsDetail = $("eventsDetail").value.trim();
+  const dateStr = formatDate($("weddingDate").value);
+
+  $("previewSymbol").textContent = sym;
+  $("previewSymbol").style.display = sym ? "block" : "none";
+  $("previewNames").textContent = bride + " & " + groom;
+  $("previewMessage").textContent = message;
+  $("previewDate").textContent = dateStr;
+  $("previewVenue").textContent = venue;
+
+  const evEl = $("previewEvents");
+  if(eventsDetail){ evEl.textContent = eventsDetail; evEl.style.display = "block"; }
+  else { evEl.textContent = ""; evEl.style.display = "none"; }
+
+  $("mapVenueText").textContent = venue;
+  $("mapButton").href = getMapUrl();
+  $("mapFrame").src = "https://maps.google.com/maps?q=" + encodeURIComponent(venue || "India") + "&output=embed";
+
+  updateCountdown();
+  return { sym, bride, groom, venue, message, eventsDetail, date: dateStr };
 }
-["bride","groom","weddingDate","venue","message","mapLink"].forEach(id=>$(id).addEventListener("input",updatePreview));
-$("updateBtn").addEventListener("click",()=>{updatePreview();notify("Invitation preview updated.");});
-$("photo").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){notify("Please choose an image file.");e.target.value="";return;}if(file.size>8*1024*1024){notify("Photo must be smaller than 8 MB.");e.target.value="";return;}const reader=new FileReader();reader.onload=ev=>{uploadedPhotoData=ev.target.result;$("previewPhoto").src=uploadedPhotoData;$("previewPhoto").style.display="block";notify("Photo added to invitation preview.");};reader.onerror=()=>notify("Could not read this photo. Please try another.");reader.readAsDataURL(file);});
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+["symbol","bride","groom","weddingDate","venue","message","eventsDetail","mapLink"].forEach(id => $(id).addEventListener("input", updatePreview));
+$("updateBtn").addEventListener("click", () => { updatePreview(); notify("Invitation preview updated."); });
+
+$("photo").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith("image/")){ notify("Please choose an image file."); e.target.value = ""; return; }
+  if(file.size > 8 * 1024 * 1024){ notify("Photo must be smaller than 8 MB."); e.target.value = ""; return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    uploadedPhotoData = ev.target.result;
+    $("previewPhoto").src = uploadedPhotoData;
+    $("previewPhoto").style.display = "block";
+    notify("Photo added to invitation preview.");
+  };
+  reader.onerror = () => notify("Could not read this photo. Please try another.");
+  reader.readAsDataURL(file);
+});
+
+function escapeHTML(v){
+  return String(v).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
 function buildCardHTML(data){
- const photo=uploadedPhotoData?'<img class="couple" src="'+uploadedPhotoData+'" alt="Couple photo">':"";
- const bg=themes[selectedTheme]||themes["Royal Red & Gold"];
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(data.bride)} & ${escapeHTML(data.groom)} | Wedding Invitation</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:#f5e8dc;display:grid;place-items:center;font-family:Georgia,serif}.card{width:min(540px,100%);padding:48px 24px;text-align:center;color:#f8dfb0;background:${bg};border:6px double #d9b76c;outline:1px solid #d9b76c;outline-offset:-14px;box-shadow:0 15px 45px #4a283455}.symbol{font-size:32px}.eyebrow{font:10px Arial;letter-spacing:3px}.couple{display:block;max-width:100%;max-height:230px;object-fit:cover;margin:18px auto;border:2px solid #d9b76c}h1{font-size:38px;font-weight:normal;margin:22px 0}h2{font-size:29px;font-weight:normal}p{font-size:16px;line-height:1.8;white-space:pre-wrap}</style></head><body><article class="card"><div class="symbol">ॐ</div><p class="eyebrow">WITH THE BLESSINGS OF OUR FAMILIES</p><h1>Wedding Invitation</h1>${photo}<h2>${escapeHTML(data.bride)} & ${escapeHTML(data.groom)}</h2><p>${escapeHTML(data.message)}</p><p>${escapeHTML(data.date)}</p><p>${escapeHTML(data.venue)}</p><p>With love and blessings</p></article></body></html>`;
+  const t = themes[selectedTheme] || themes["Royal Red & Gold"];
+  const photo = uploadedPhotoData ? '<img class="couple" src="' + uploadedPhotoData + '" alt="Couple photo">' : "";
+  const sym = data.sym ? '<div class="symbol">' + escapeHTML(data.sym) + '</div>' : "";
+  const ev = data.eventsDetail ? '<div class="events">' + escapeHTML(data.eventsDetail) + '</div>' : "";
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(data.bride)} &amp; ${escapeHTML(data.groom)} | Wedding Invitation</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:#f5e8dc;display:grid;place-items:center;font-family:Georgia,serif}.card{width:min(540px,100%);padding:48px 24px;text-align:center;color:${t.text};background:${t.bg};border:6px double ${t.border};outline:1px solid ${t.border};outline-offset:-14px;box-shadow:0 15px 45px #4a283455}.symbol{font-size:32px}.eyebrow{font:10px Arial,sans-serif;letter-spacing:3px}.couple{display:block;max-width:100%;max-height:230px;object-fit:cover;margin:18px auto;border:2px solid ${t.border}}h1{font-size:38px;font-weight:normal;margin:18px 0}h2{font-size:29px;font-weight:normal;margin:14px 0}p{font-size:15px;line-height:1.8;white-space:pre-wrap;margin:8px 0}.events{margin-top:16px;padding-top:14px;border-top:1px solid ${t.border};font-size:14px;line-height:1.8;white-space:pre-wrap}</style></head><body><article class="card">${sym}<p class="eyebrow">WITH THE BLESSINGS OF OUR FAMILIES</p><h1>Wedding Invitation</h1>${photo}<h2>${escapeHTML(data.bride)} &amp; ${escapeHTML(data.groom)}</h2><p>${escapeHTML(data.message)}</p><p>${escapeHTML(data.date)}</p><p>${escapeHTML(data.venue)}</p>${ev}<p>With love and blessings</p></article></body></html>`;
 }
-$("downloadBtn").addEventListener("click",()=>{const data=updatePreview();const blob=new Blob([buildCardHTML(data)],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Shubh-Vivah-Invitation.html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify("Invitation HTML downloaded.");});
-$("shareBtn").addEventListener("click",async()=>{const d=updatePreview();const text="💍 Wedding Invitation 💍\n"+d.bride+" & "+d.groom+"\nDate: "+d.date+"\nVenue: "+d.venue+"\n"+getMapUrl();if(navigator.share){try{await navigator.share({title:"Wedding Invitation",text});}catch(e){if(e.name!=="AbortError")notify("Sharing was not available.");}}else{window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");}});
-$("qrBtn").addEventListener("click",()=>{const img=$("qrImage");img.src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(getMapUrl());img.style.display="block";$("qrHint").textContent="Scan this QR code to open the wedding venue in Google Maps.";notify("Venue QR code generated.");});
-function updateCountdown(){const value=$("weddingDate").value;if(!value){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");return;}const target=new Date(value).getTime();let diff=target-Date.now();if(!Number.isFinite(target)||diff<=0){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");return;}const days=Math.floor(diff/86400000);diff%=86400000;const hours=Math.floor(diff/3600000);diff%=3600000;const minutes=Math.floor(diff/60000);const seconds=Math.floor((diff%60000)/1000);$("days").textContent=days;$("hours").textContent=String(hours).padStart(2,"0");$("minutes").textContent=String(minutes).padStart(2,"0");$("seconds").textContent=String(seconds).padStart(2,"0");}
-setInterval(updateCountdown,1000);
-$("rsvpBtn").addEventListener("click",()=>{const name=$("guestName").value.trim();if(!name){notify("Please enter your name first.");$("guestName").focus();return;}const count=Math.max(1,Math.min(99,Number($("guestCount").value)||1));const text="Wedding RSVP\nName: "+name+"\nResponse: "+$("attendance").value+"\nGuests: "+count+"\nMessage: "+$("guestMessage").value.trim();const base=STUDIO_WHATSAPP? "https://wa.me/"+STUDIO_WHATSAPP:"https://wa.me/";window.open(base+"?text="+encodeURIComponent(text),"_blank","noopener");});
+
+$("downloadBtn").addEventListener("click", () => {
+  const data = updatePreview();
+  const blob = new Blob([buildCardHTML(data)], { type:"text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Shubh-Vivah-Invitation.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  notify("Invitation HTML downloaded.");
+});
+
+$("downloadPngBtn").addEventListener("click", async () => {
+  if(typeof html2canvas !== "function"){ notify("PNG tool is still loading. Try again in a moment."); return; }
+  const btn = $("downloadPngBtn");
+  btn.disabled = true;
+  btn.textContent = "CREATING PNG...";
+  try{
+    const canvas = await html2canvas($("previewCard"), { scale:2, useCORS:true, backgroundColor:null });
+    const url = canvas.toDataURL("image/png");
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Shubh-Vivah-Invitation.png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    notify("PNG Invitation downloaded!");
+  }catch(err){
+    notify("Could not generate PNG. You can still download HTML.");
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "DOWNLOAD PNG IMAGE";
+  }
+});
+
+$("shareBtn").addEventListener("click", async () => {
+  const d = updatePreview();
+  const text = "💍 Wedding Invitation 💍\n" + d.bride + " & " + d.groom + "\nDate: " + d.date + "\nVenue: " + d.venue + "\n" + getMapUrl();
+  if(navigator.share){
+    try{ await navigator.share({ title:"Wedding Invitation", text }); }
+    catch(e){ if(e.name !== "AbortError") notify("Sharing was not available."); }
+  }else{
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  }
+});
+
+$("qrBtn").addEventListener("click", () => {
+  const img = $("qrImage");
+  img.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(getMapUrl());
+  img.style.display = "block";
+  $("qrHint").textContent = "Scan this QR code to open the wedding venue in Google Maps.";
+  notify("Venue QR code generated.");
+});
+
+function updateCountdown(){
+  const value = $("weddingDate").value;
+  if(!value){ ["days","hours","minutes","seconds"].forEach(id => $(id).textContent = "00"); return; }
+  const target = new Date(value).getTime();
+  let diff = target - Date.now();
+  if(!Number.isFinite(target) || diff <= 0){ ["days","hours","minutes","seconds"].forEach(id => $(id).textContent = "00"); return; }
+  const days = Math.floor(diff / 86400000); diff %= 86400000;
+  const hours = Math.floor(diff / 3600000); diff %= 3600000;
+  const minutes = Math.floor(diff / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+  $("days").textContent = days;
+  $("hours").textContent = String(hours).padStart(2, "0");
+  $("minutes").textContent = String(minutes).padStart(2, "0");
+  $("seconds").textContent = String(seconds).padStart(2, "0");
+}
+setInterval(updateCountdown, 1000);
+
+function getRsvpMessage(){
+  const name = $("guestName").value.trim();
+  if(!name){ notify("Please enter your name first."); $("guestName").focus(); return ""; }
+  const count = Math.max(1, Math.min(99, Number($("guestCount").value) || 1));
+  return "Wedding RSVP\nName: " + name + "\nResponse: " + $("attendance").value + "\nGuests: " + count + "\nMessage: " + $("guestMessage").value.trim();
+}
+$("rsvpBtn").addEventListener("click", () => {
+  const text = getRsvpMessage(); if(!text) return;
+  const base = STUDIO_WHATSAPP ? "https://wa.me/" + STUDIO_WHATSAPP : "https://wa.me/";
+  window.open(base + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+});
+$("copyRsvpBtn").addEventListener("click", async () => {
+  const text = getRsvpMessage(); if(!text) return;
+  try{ await navigator.clipboard.writeText(text); notify("RSVP text copied to clipboard!"); }
+  catch(e){ notify("Could not copy automatically. Please select and copy manually."); }
+});
+
+/* Premium Offline Ambient Wedding Music (Tanpura Drone + Raag Bhupali/Yaman Chimes) */
+let audioCtx = null, masterGain = null, droneOscs = [], melodyTimer = null, isPlaying = false;
+const ragaNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+function playPluck(freq, vol = 0.06){
+  if(!audioCtx || !isPlaying) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const filter = audioCtx.createBiquadFilter();
+  const g = audioCtx.createGain();
+  osc.type = "triangle"; osc2.type = "sine";
+  osc.frequency.setValueAtTime(freq, now);
+  osc2.frequency.setValueAtTime(freq * 2, now);
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(1200, now);
+  filter.frequency.exponentialRampToValueAtTime(420, now + 2.8);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(vol, now + 0.04);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+  osc.connect(filter); osc2.connect(filter); filter.connect(g); g.connect(masterGain);
+  osc.start(now); osc2.start(now);
+  osc.stop(now + 3.3); osc2.stop(now + 3.3);
+}
+function startMusic(){
+  if(!audioCtx){
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    const delay = audioCtx.createDelay();
+    const fb = audioCtx.createGain();
+    delay.delayTime.value = 0.42; fb.gain.value = 0.28;
+    masterGain.connect(audioCtx.destination);
+    masterGain.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(audioCtx.destination);
+    masterGain.gain.value = 0.001;
+  }
+  if(audioCtx.state === "suspended") audioCtx.resume();
+  const now = audioCtx.currentTime;
+  masterGain.gain.cancelScheduledValues(now);
+  masterGain.gain.linearRampToValueAtTime(0.35, now + 1.2);
+  [130.81, 196.00].forEach(f => {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = f; g.gain.value = 0.055;
+    o.connect(g); g.connect(masterGain); o.start();
+    droneOscs.push(o);
+  });
+  isPlaying = true;
+  let step = 0;
+  const pattern = [0, 2, 3, 4, 5, 4, 3, 2, 1, 2, 4, 6, 5, 3, 2, 0];
+  const tick = () => {
+    if(!isPlaying) return;
+    playPluck(ragaNotes[pattern[step % pattern.length]], 0.07);
+    if(step % 4 === 0) playPluck(ragaNotes[0] / 2, 0.045);
+    step++;
+    melodyTimer = setTimeout(tick, 1300 + Math.random() * 550);
+  };
+  tick();
+  $("musicBtn").classList.add("playing");
+  $("musicBtn").setAttribute("aria-pressed", "true");
+  $("musicLabel").textContent = "PAUSE MUSIC";
+}
+function stopMusic(){
+  isPlaying = false;
+  clearTimeout(melodyTimer);
+  if(audioCtx && masterGain){
+    const now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.5);
+  }
+  setTimeout(() => {
+    droneOscs.forEach(o => { try{ o.stop(); }catch(e){} });
+    droneOscs = [];
+  }, 550);
+  $("musicBtn").classList.remove("playing");
+  $("musicBtn").setAttribute("aria-pressed", "false");
+  $("musicLabel").textContent = "PLAY MUSIC";
+}
+$("musicBtn").addEventListener("click", () => isPlaying ? stopMusic() : startMusic());
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if(en.isIntersecting){ en.target.classList.add("in"); observer.unobserve(en.target); }
+  });
+}, { threshold:0.1 });
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+applyThemeToPreview(selectedTheme);
 updatePreview();
 </script>
-</body></html>
+</body>
+</html>
