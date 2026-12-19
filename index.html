@@ -4,93 +4,286 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shubh Vivah Studio | Premium Wedding Invitations</title>
+<meta name="theme-color" content="#4b101c">
+<title>Shubh Vivah Studio | Premium Invitations</title>
 <style>
+:root{--red:#50101f;--gold:#d7b36a;--cream:#fffaf1}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,serif;background:#fffaf3;color:#421b20}
-header{background:#500d19;color:#f5d68b;text-align:center;padding:28px 15px}
-header h1{font-size:30px}
-header p{margin-top:9px;font-size:13px;letter-spacing:2px}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#4b0917,#8b2638,#4b0917);color:#f9df9b}
-.hero h2{font-size:34px;margin-bottom:18px}
-.hero p{font-size:16px;line-height:1.8}
-.btn{display:inline-block;margin-top:25px;padding:13px 25px;background:#e8c477;color:#4b0917;text-decoration:none;border-radius:30px;font-weight:bold}
-section{padding:40px 18px;text-align:center}
-section h2{color:#741c2b;font-size:27px;margin-bottom:12px}
-.sub{color:#82666a;margin-bottom:25px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.card{background:white;border:1px solid #e5c98c;border-radius:12px;overflow:hidden;padding-bottom:18px;box-shadow:0 4px 12px #00000010}
-.design{height:155px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:19px;line-height:1.6;font-weight:bold}
-.red{background:linear-gradient(140deg,#650c1c,#a52b3b);color:#f7d98b}
-.gold{background:linear-gradient(140deg,#fff0c9,#d7ae60);color:#6a1725}
-.pink{background:linear-gradient(140deg,#f8d8d8,#a64d66);color:#fff}
-.cream{background:linear-gradient(140deg,#fffaf0,#e6d5ad);color:#711b2c}
-.card h3{font-size:16px;margin:13px 5px 0}
-.card p{font-size:12px;color:#80666a;margin-top:7px}
-.features{line-height:2.2;color:#63434a}
-.feature{background:#fff;border:1px solid #ead6a8;margin:10px auto;padding:15px;border-radius:10px;max-width:450px}
-footer{background:#500d19;color:#f5d68b;text-align:center;padding:30px 15px;line-height:2}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,serif;background:var(--cream);color:#401722}
+header{background:#450b19;color:#f5d99b;padding:17px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:bold}
+.logo small{display:block;font-size:9px;letter-spacing:3px;margin-top:5px}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#f6dfac;text-decoration:none;font-size:12px}
+.hero{padding:75px 18px;text-align:center;color:#f9df9e;background:radial-gradient(circle at top,#923849,#4b0919 70%)}
+.hero .tag{letter-spacing:3px;font-size:11px}
+.hero h1{font-size:clamp(32px,8vw,55px);margin:22px 0;line-height:1.2}
+.hero p{line-height:1.9;font-size:15px}
+.btn{display:inline-block;background:var(--gold);color:#45101c;border:0;border-radius:30px;padding:13px 23px;text-decoration:none;font-weight:bold;cursor:pointer;font-family:inherit;margin:9px 4px}
+.btn.dark{background:#541321;color:#fff0c8}
+section{padding:48px 16px}
+.heading{text-align:center;margin-bottom:27px}
+.heading h2{font-size:29px;color:#741e30;margin-bottom:10px}
+.heading p{font-size:13px;color:#876b6d;line-height:1.7}
+.categories{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:25px}
+.filter{border:1px solid #c9a66b;padding:9px 15px;border-radius:25px;background:transparent;color:#541321;cursor:pointer}
+.filter.active{background:#541321;color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:850px;margin:auto}
+.card{background:white;border:1px solid #e5d2aa;border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #4b101c12}
+.art{height:190px;padding:14px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.art:before{content:"❦";position:absolute;top:5px;left:9px;font-size:25px;opacity:.6}
+.art:after{content:"❦";position:absolute;bottom:5px;right:9px;font-size:25px;opacity:.6}
+.art-inner{border:1px solid currentColor;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:10px}
+.art-inner small{font-size:10px;letter-spacing:2px}
+.art-inner strong{font-size:23px;margin:9px 0}
+.art-inner span{font-size:11px}
+.a1{background:#6d1025;color:#f4d38a}
+.a2{background:#8c2639;color:#ffe3a4}
+.a3{background:linear-gradient(135deg,#fff1c9,#d5b06b);color:#6b2430}
+.a4{background:linear-gradient(135deg,#fce3e3,#d99cae);color:#74243a}
+.a5{background:#17151a;color:#e9c77b}
+.a6{background:linear-gradient(135deg,#fffaf0,#d7c5a1);color:#70402e}
+.a7{background:#264d42;color:#e9d6a0}
+.a8{background:linear-gradient(135deg,#f6e5c9,#ba8b6a);color:#672b30}
+.a9{background:#482c59;color:#f4d9a4}
+.a10{background:linear-gradient(135deg,#fff,#e6d5d0);color:#89505a}
+.a11{background:#7b2924;color:#ffe1a0}
+.a12{background:linear-gradient(135deg,#dce7dd,#a9c5b2);color:#354f43}
+.card-info{padding:14px}
+.card-info h3{font-size:15px}
+.card-info p{font-size:11px;color:#8c7272;margin:7px 0}
+.card-info button{padding:9px 12px;font-size:12px;margin:5px 3px 0 0}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:700px;margin:auto}
+.feature{padding:20px 10px;background:white;border:1px solid #ead8ae;border-radius:12px;text-align:center}
+.feature b{display:block;margin:8px 0;color:#6b1c2b}
+.feature span{font-size:12px;color:#806d6b}
+.editor{max-width:650px;margin:auto;background:white;padding:22px;border:1px solid #e3cc9d;border-radius:14px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:13px;margin-bottom:7px;font-weight:bold}
+.field input,.field textarea{width:100%;padding:12px;border:1px solid #ddcfb5;border-radius:8px;font-family:inherit;font-size:14px;background:#fffdf9}
+.field textarea{min-height:75px}
+.preview{background:#650f24;color:#f8dda0;padding:30px 15px;text-align:center;margin:18px 0;border:5px double #d7b36a;line-height:1.8}
+.preview h3{font-size:27px;margin:12px}
+.countbox{text-align:center;background:#4d101d;color:#f6d99c;padding:35px 15px}
+.countbox h2{margin-bottom:15px}
+#countdown{font-size:21px;line-height:2}
+footer{background:#380914;color:#f4d99f;padding:35px 15px;text-align:center;line-height:2}
+footer p{font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-content{background:#fffaf1;width:100%;max-width:420px;padding:20px;border-radius:13px;text-align:center;max-height:90vh;overflow:auto}
+.modal .art{height:300px;margin:15px 0}
+.close{float:right;background:#541321;color:white;border:0;padding:8px 12px;border-radius:20px}
+@media(min-width:700px){.gallery{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:380px){.logo{font-size:17px}.gallery{gap:8px}.art{height:155px}.art-inner strong{font-size:19px}.card-info{padding:10px}}
 </style>
 </head>
 <body>
 
 <header>
-<h1>Shubh Vivah Studio</h1>
-<p>MAKE YOUR WEDDING MEMORABLE</p>
+<div class="logo">Shubh Vivah Studio<small>WEDDING INVITATIONS</small></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#gallery">Catalogue</a>
+<a href="#customize">Create Card</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
 
-<div class="hero">
-<h2>शादी का न्योता, शाही अंदाज़ में ❤️</h2>
-<p>Beautiful Wedding Invitations<br>
-Designed with Love & Elegance</p>
-<a class="btn" href="#catalogue">Explore Invitations</a>
+<div class="hero" id="home">
+<div class="tag">✦ THE ART OF WEDDING INVITATIONS ✦</div>
+<h1>Your Wedding,<br>Our Beautiful Creation</h1>
+<p>शादी का न्योता, शाही अंदाज़ में ❤️<br>
+Beautiful Digital Invitations Made With Love.</p>
+<a class="btn" href="#gallery">Explore Collection</a>
+<a class="btn dark" href="#customize">Create Your Card</a>
 </div>
 
-<section id="catalogue">
+<section id="gallery">
+<div class="heading">
 <h2>Our Premium Collection</h2>
-<p class="sub">Choose Your Perfect Wedding Invitation</p>
-
-<div class="cards">
-<div class="card">
-<div class="design red">शुभ विवाह<br>Royal Red & Gold</div>
-<h3>Royal Wedding Card</h3>
-<p>Elegant Traditional Design</p>
+<p>Discover a beautiful invitation for your special day.</p>
 </div>
-
-<div class="card">
-<div class="design gold">Wedding<br>Golden Elegance</div>
-<h3>Golden Premium</h3>
-<p>Luxury Wedding Invitation</p>
+<div class="categories">
+<button class="filter active" onclick="filterCards('all',this)">All Designs</button>
+<button class="filter" onclick="filterCards('royal',this)">Royal</button>
+<button class="filter" onclick="filterCards('modern',this)">Modern</button>
+<button class="filter" onclick="filterCards('traditional',this)">Traditional</button>
 </div>
-
-<div class="card">
-<div class="design pink">Save The Date<br>❤️</div>
-<h3>Animated Invitation</h3>
-<p>Beautiful Video Invitations</p>
-</div>
-
-<div class="card">
-<div class="design cream">॥ श्री गणेशाय नमः ॥<br>Wedding Invitation</div>
-<h3>Traditional Card</h3>
-<p>Simple & Beautiful Design</p>
-</div>
-</div>
+<div class="gallery" id="galleryCards"></div>
 </section>
 
 <section>
-<h2>Why Choose Us?</h2>
-<div class="feature">👑 Premium Wedding Designs</div>
-<div class="feature">💌 Digital Video Invitations</div>
-<div class="feature">✨ Personalized Names & Dates</div>
-<div class="feature">📍 Venue Location Integration</div>
-<div class="feature">⏳ Wedding Countdown Feature</div>
+<div class="heading">
+<h2>Our Special Features</h2>
+<p>Everything to make your invitation memorable.</p>
+</div>
+<div class="features">
+<div class="feature">👑<b>Premium Designs</b><span>Royal and modern invitations</span></div>
+<div class="feature">🎬<b>Video Invitations</b><span>Beautiful animated invitation concepts</span></div>
+<div class="feature">📍<b>Venue Location</b><span>Google Maps integration</span></div>
+<div class="feature">⏳<b>Wedding Countdown</b><span>Count down to your big day</span></div>
+<div class="feature">💌<b>Personalized Cards</b><span>Names and wedding details</span></div>
+<div class="feature">✨<b>Made With Love</b><span>Special designs for special moments</span></div>
+</div>
+</section>
+
+<section id="customize">
+<div class="heading">
+<h2>Create Your Invitation</h2>
+<p>Enter your wedding details and see a live sample preview.</p>
+</div>
+<div class="editor">
+<div class="field"><label>Bride's Name</label><input id="bride" placeholder="e.g. Priya"></div>
+<div class="field"><label>Groom's Name</label><input id="groom" placeholder="e.g. Arjun"></div>
+<div class="field"><label>Wedding Date</label><input id="wdate" type="date"></div>
+<div class="field"><label>Venue</label><input id="venue" placeholder="Wedding venue"></div>
+<div class="field"><label>Invitation Message</label><textarea id="message">With the blessings of our families, we invite you to celebrate our wedding.</textarea></div>
+<div class="preview">
+<div>॥ श्री गणेशाय नमः ॥</div>
+<div>YOU ARE INVITED TO</div>
+<h3 id="names">Bride & Groom</h3>
+<p id="previewDate">Wedding Celebration</p>
+<p id="previewVenue">Your Wedding Venue</p>
+<p id="previewMessage">With the blessings of our families, we invite you to celebrate our wedding.</p>
+</div>
+<button class="btn" onclick="window.print()">Print / Save Preview</button>
+<button class="btn dark" onclick="shareCard()">Share Details</button>
+</div>
+</section>
+
+<section class="countbox">
+<h2>💍 The Big Day Countdown</h2>
+<p>Every moment brings us closer to forever.</p>
+<div id="countdown">Choose your wedding date above.</div>
+</section>
+
+<section>
+<div class="heading">
+<h2>Find Your Wedding Venue</h2>
+<p>Enter your venue to open its location in Google Maps.</p>
+</div>
+<div class="editor">
+<div class="field">
+<label>Wedding Venue / Address</label>
+<input id="mapvenue" placeholder="Enter venue or full address">
+</div>
+<button class="btn" onclick="openMap()">Open Google Maps 📍</button>
+</div>
+</section>
+
+<section id="contact">
+<div class="heading">
+<h2>Let's Create Something Beautiful</h2>
+<p>Have a special wedding invitation in mind?<br>We would love to hear from you.</p>
+<a class="btn" href="#customize">Create Your Invitation</a>
+</div>
 </section>
 
 <footer>
 <h2>Shubh Vivah Studio</h2>
-<p>Your Special Day Deserves A Special Invitation ❤️</p>
 <p>Premium Digital Wedding Invitations</p>
+<p>Making Your Special Moments Beautiful ❤️</p>
+<p>Royal Designs | Modern Invitations | Wedding Videos</p>
+<p>© 2026 Shubh Vivah Studio. All Rights Reserved.</p>
 </footer>
 
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal-content">
+<button class="close" onclick="closeModal()">Close ✕</button>
+<div id="modalCard"></div>
+<h3 id="modalTitle"></h3>
+<p>Make your special day unforgettable.</p>
+<button class="btn" onclick="closeModal();document.getElementById('customize').scrollIntoView()">Customize This Style</button>
+</div>
+</div>
+
+<script>
+const templates=[
+["Royal Red & Gold","royal","a1","शुभ विवाह","ROYAL COLLECTION"],
+["Royal Maroon","royal","a2","Wedding Invitation","ROYAL COLLECTION"],
+["Golden Elegance","modern","a3","Forever Begins","LUXURY COLLECTION"],
+["Floral Romance","modern","a4","Save The Date","FLORAL COLLECTION"],
+["Black & Gold Luxury","modern","a5","Wedding Celebration","LUXURY COLLECTION"],
+["Ivory Classic","modern","a6","Together Forever","MODERN COLLECTION"],
+["Traditional Green","traditional","a7","शुभ विवाह","TRADITIONAL COLLECTION"],
+["Heritage Wedding","traditional","a8","Wedding Invitation","HERITAGE COLLECTION"],
+["Royal Purple","royal","a9","A Royal Wedding","ROYAL COLLECTION"],
+["Blush Pink","modern","a10","Our Wedding Day","MODERN COLLECTION"],
+["Hindu Wedding","traditional","a11","॥ श्री गणेशाय नमः ॥","TRADITIONAL COLLECTION"],
+["Pastel Garden","modern","a12","Two Hearts One Journey","FLORAL COLLECTION"]
+];
+
+const gallery=document.getElementById("galleryCards");
+function renderCards(list){
+gallery.innerHTML=list.map((t,i)=>`
+<div class="card">
+<div class="art ${t[2]}">
+<div class="art-inner"><small>${t[4]}</small><strong>${t[3]}</strong><span>BRIDE ♥ GROOM</span></div>
+</div>
+<div class="card-info">
+<h3>${t[0]}</h3>
+<p>Premium Digital Wedding Design</p>
+<button class="btn dark" onclick="showPreview('${t[0]}','${t[2]}','${t[3]}','${t[4]}')">Preview</button>
+<button class="btn" onclick="document.getElementById('customize').scrollIntoView()">Customize</button>
+</div>
+</div>`).join("");
+}
+function filterCards(category,button){
+document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+renderCards(category==="all"?templates:templates.filter(t=>t[1]===category));
+}
+function showPreview(name,style,title,subtitle){
+document.getElementById("modalTitle").textContent=name;
+document.getElementById("modalCard").innerHTML=`
+<div class="art ${style}"><div class="art-inner"><small>${subtitle}</small><strong>${title}</strong><span>BRIDE ♥ GROOM</span></div></div>`;
+document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+const fields=["bride","groom","wdate","venue","message"];
+function updatePreview(){
+let b=document.getElementById("bride").value||"Bride";
+let g=document.getElementById("groom").value||"Groom";
+document.getElementById("names").textContent=b+" ♥ "+g;
+let d=document.getElementById("wdate").value;
+document.getElementById("previewDate").textContent=d?new Date(d+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}):"Wedding Celebration";
+document.getElementById("previewVenue").textContent=document.getElementById("venue").value||"Your Wedding Venue";
+document.getElementById("previewMessage").textContent=document.getElementById("message").value;
+}
+fields.forEach(id=>document.getElementById(id).addEventListener("input",updatePreview));
+let timer;
+function updateCountdown(){
+clearInterval(timer);
+const date=document.getElementById("wdate").value;
+if(!date){document.getElementById("countdown").textContent="Choose your wedding date above.";return}
+const target=new Date(date+"T00:00:00").getTime();
+function tick(){
+let diff=target-Date.now();
+if(diff<=0){document.getElementById("countdown").textContent="❤️ The Wedding Day Is Here!";clearInterval(timer);return}
+let days=Math.floor(diff/86400000);
+let hours=Math.floor(diff%86400000/3600000);
+let mins=Math.floor(diff%3600000/60000);
+let secs=Math.floor(diff%60000/1000);
+document.getElementById("countdown").textContent=`${days} Days : ${hours} Hours : ${mins} Minutes : ${secs} Seconds`;
+}
+tick();timer=setInterval(tick,1000);
+}
+document.getElementById("wdate").addEventListener("change",updateCountdown);
+function openMap(){
+let v=document.getElementById("mapvenue").value.trim()||document.getElementById("venue").value.trim();
+if(!v){alert("Please enter your wedding venue first.");return}
+window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(v),"_blank");
+}
+function shareCard(){
+let text=`Wedding Invitation\n${document.getElementById("names").textContent}\n${document.getElementById("previewDate").textContent}\n${document.getElementById("previewVenue").textContent}`;
+if(navigator.share){navigator.share({title:"Wedding Invitation",text:text}).catch(()=>{})}
+else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert("Invitation details copied!")).catch(()=>alert(text))}
+else{alert(text)}
+}
+renderCards(templates);
+updatePreview();
+</script>
 </body>
 </html>
