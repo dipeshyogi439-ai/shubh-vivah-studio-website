@@ -4,48 +4,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shubh Vivah Studio | Premium Wedding Invitations</title>
+<title>Shubh Vivah Studio | Luxury Wedding Invitations</title>
+<meta name="description" content="Discover beautiful premium digital wedding invitations by Shubh Vivah Studio.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Georgia,serif;background:#fffaf5;color:#351313}
-header{background:#310b12;color:#f8dfaa;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:23px;font-weight:bold;color:#edcf88}
-nav a{color:#fff;text-decoration:none;margin:8px;font-size:14px}
-.hero{min-height:540px;display:flex;align-items:center;justify-content:center;text-align:center;padding:65px 20px;background:linear-gradient(135deg,#350812,#741c29,#310b12);color:#f9dfaa}
-.hero h1{font-size:clamp(38px,7vw,68px);margin:20px 0}
-.hero p{font-size:18px;color:#fff0d2;line-height:1.7}
-.gold{color:#e9c477}
-.btn{display:inline-block;background:#d8ad60;color:#310b12;padding:14px 25px;border-radius:5px;text-decoration:none;font-weight:bold;margin:22px 6px}
-.btn.outline{background:transparent;border:1px solid #e9c477;color:#f9dfaa}
-section{padding:65px 7%;text-align:center}
-h2{font-size:34px;margin-bottom:15px;color:#651b28}
-.sub{color:#866d62;margin-bottom:35px;line-height:1.7}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:left}
-.card{background:white;border:1px solid #eadbc8;border-radius:10px;overflow:hidden;box-shadow:0 5px 20px #38101510}
-.art{height:210px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(145deg,#650e20,#a52c3d);color:#f8d88e}
-.art.goldart{background:linear-gradient(145deg,#2e1711,#87602c);color:#f9dfaa}
-.art.lightart{background:linear-gradient(145deg,#f7e6d1,#e9c7ad);color:#651b28}
-.art h3{font-size:25px;line-height:1.5}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,serif;background:#fffaf3;color:#351018}
+header{background:#270810;color:#f5d995;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #b88a45}
+.logo{font-size:22px;font-weight:bold;color:#edce87}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#fff0d0;text-decoration:none;font-size:14px}
+nav a:hover{color:#e9bd66}
+.hero{min-height:570px;background:radial-gradient(ellipse at center,#852b37 0%,#4b101d 50%,#21070e 100%);display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 20px;color:#fff0d0;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#d9b36c;font-size:75px;opacity:.35}
+.hero:before{top:35px;left:9%}
+.hero:after{bottom:35px;right:9%}
+.eyebrow{letter-spacing:4px;color:#e7c77f;font-size:12px}
+.hero h1{font-size:clamp(42px,8vw,76px);line-height:1.13;margin:24px 0;color:#f4d998}
+.hero p{font-size:17px;line-height:1.8;color:#f8e9d4}
+.btn{display:inline-block;margin:22px 7px 0;padding:14px 25px;background:linear-gradient(135deg,#f4d48e,#b9873e);color:#321018;text-decoration:none;font-weight:bold;border-radius:4px}
+.btn.secondary{background:transparent;color:#f4d48e;border:1px solid #d7b36e}
+section{padding:70px 7%}
+.section-title{text-align:center;font-size:clamp(28px,5vw,39px);color:#701d2a;margin-bottom:12px}
+.section-sub{text-align:center;color:#826b5e;line-height:1.7;margin:0 auto 35px;max-width:650px}
+.catalogue{background:#fffaf3}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:23px}
+.card{background:white;border:1px solid #e7d4b8;border-radius:9px;overflow:hidden;box-shadow:0 8px 24px #41151a12;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 28px #41151a20}
+.art{height:265px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(circle,#a83d4b,#510e20);color:#f8d994;position:relative}
+.art:before{content:"";position:absolute;inset:12px;border:1px solid #e6c57d;opacity:.7}
+.art.gold{background:radial-gradient(circle,#99713d,#352016)}
+.art.ivory{background:radial-gradient(circle,#fff0d5,#d9b98c);color:#762334}
+.art.pink{background:radial-gradient(circle,#f7d6dc,#9d4c62);color:#fff0dc}
+.art.green{background:radial-gradient(circle,#46634e,#142e24)}
+.art.black{background:radial-gradient(circle,#59402b,#17100e)}
+.art h3{font-size:27px;line-height:1.5;position:relative;z-index:1}
+.art small{display:block;font-size:10px;letter-spacing:3px;margin-bottom:12px}
 .info{padding:20px}
-.info h3{margin-bottom:9px;color:#651b28}
-.info p{font-size:14px;color:#78665e;line-height:1.6}
-.features{background:#f5eadd}
-.feature{padding:24px;background:white;border-radius:9px;text-align:center}
-.feature span{font-size:30px}
-.feature h3{margin:12px;color:#651b28}
-.feature p{font-size:14px;color:#78665e;line-height:1.6}
-.steps{max-width:650px;margin:auto;text-align:left;line-height:2.2;color:#654a40}
-.contact{background:#390d16;color:#f8dfaa}
-.contact h2{color:#f8dfaa}
-.contact p{line-height:1.8}
-footer{background:#21080d;color:#d9c4a6;text-align:center;padding:22px;font-size:13px}
-@media(max-width:600px){header{justify-content:center;text-align:center}nav{width:100%}nav a{display:inline-block;margin:7px}.hero{min-height:460px}}
+.info h3{color:#701d2a;margin-bottom:9px;font-size:20px}
+.info p{font-family:Arial,sans-serif;font-size:13px;line-height:1.6;color:#78665e}
+.order{display:inline-block;margin-top:16px;color:#7c2835;font-family:Arial,sans-serif;font-weight:bold;text-decoration:none;font-size:14px}
+.order:hover{text-decoration:underline}
+.features{background:#f4e9dc}
+.feature{text-align:center;padding:25px;background:#fffdf9;border:1px solid #ead9c2;border-radius:8px}
+.feature span{font-size:33px}
+.feature h3{color:#70202c;margin:12px 0}
+.feature p{font-family:Arial,sans-serif;color:#78665e;font-size:14px;line-height:1.6}
+.steps{max-width:650px;margin:auto;line-height:2.5;color:#684a40}
+.contact{text-align:center;background:linear-gradient(140deg,#280811,#701d2a);color:#fff0d0}
+.contact .section-title{color:#f2d28d}
+.contact p{line-height:1.9}
+footer{background:#19060b;color:#ddc9a8;text-align:center;padding:24px;font-family:Arial,sans-serif;font-size:13px;line-height:2}
+@media(max-width:600px){
+header{justify-content:center;text-align:center}
+nav{justify-content:center;gap:13px}
+nav a{font-size:13px}
+.hero{min-height:490px}
+section{padding:55px 5%}
+.art{height:235px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">👑 Shubh Vivah Studio</div>
+<div class="logo">👑 SHUBH VIVAH STUDIO</div>
 <nav>
 <a href="#home">Home</a>
 <a href="#catalogue">Catalogue</a>
@@ -54,72 +77,89 @@ footer{background:#21080d;color:#d9c4a6;text-align:center;padding:22px;font-size
 </nav>
 </header>
 
+<main>
 <div class="hero" id="home">
 <div>
-<p class="gold">✨ MAKE YOUR WEDDING EXTRA SPECIAL ✨</p>
-<h1>Your Wedding.<br><span class="gold">Your Beautiful Story.</span></h1>
-<p>Discover Luxury Digital Wedding Invitations<br>Made Especially for Your Special Moments.</p>
-<a class="btn" href="#catalogue">Explore Invitations</a>
-<a class="btn outline" href="#contact">Get Your Invitation</a>
+<div class="eyebrow">✦ THE ART OF CELEBRATION ✦</div>
+<h1>Your Wedding.<br>Your Royal Story.</h1>
+<p>Beautiful Digital Wedding Invitations<br>Crafted with Love, Elegance & Tradition.</p>
+<a class="btn" href="#catalogue">EXPLORE COLLECTION</a>
+<a class="btn secondary" href="#contact">CONTACT US</a>
 </div>
 </div>
 
-<section id="catalogue">
-<h2>Our Premium Collection</h2>
-<p class="sub">Beautiful invitations for your unforgettable celebrations.</p>
-<div class="cards">
+<section class="catalogue" id="catalogue">
+<h2 class="section-title">Our Signature Collection</h2>
+<p class="section-sub">A beautiful invitation is the beginning of a beautiful celebration. Discover our elegant wedding designs.</p>
+<div class="grid">
+
 <div class="card">
-<div class="art"><h3>शुभ विवाह<br>Royal Red & Gold</h3></div>
-<div class="info"><h3>Royal Wedding Cards</h3><p>Traditional Indian elegance with a royal red and gold look.</p></div>
+<div class="art"><div><small>✦ THE ROYAL COLLECTION ✦</small><h3>शुभ विवाह<br>♥<br>Royal Red & Gold</h3></div></div>
+<div class="info"><h3>Royal Red & Gold</h3><p>Traditional Indian wedding elegance with rich royal colours.</p><a class="order" href="https://wa.me/91XXXXXXXXXX?text=I%20am%20interested%20in%20Royal%20Red%20and%20Gold%20invitation">Enquire Now →</a></div>
 </div>
+
 <div class="card">
-<div class="art goldart"><h3>THE<br>ROYAL CELEBRATION</h3></div>
-<div class="info"><h3>Premium Invitations</h3><p>Elegant designs for a truly luxurious wedding experience.</p></div>
+<div class="art gold"><div><small>✦ LUXURY EDITION ✦</small><h3>THE<br>ROYAL<br>CELEBRATION</h3></div></div>
+<div class="info"><h3>Golden Luxury</h3><p>A rich gold-inspired invitation for an unforgettable celebration.</p><a class="order" href="https://wa.me/91XXXXXXXXXX?text=I%20am%20interested%20in%20Golden%20Luxury">Enquire Now →</a></div>
 </div>
+
 <div class="card">
-<div class="art lightart"><h3>Save The Date<br>♥</h3></div>
-<div class="info"><h3>Simple Wedding Cards</h3><p>Beautiful, minimal and graceful digital invitations.</p></div>
+<div class="art ivory"><div><small>✦ TIMELESS ELEGANCE ✦</small><h3>Save<br>The Date<br>♥</h3></div></div>
+<div class="info"><h3>Ivory Elegance</h3><p>Minimal, graceful and beautiful wedding invitation style.</p><a class="order" href="https://wa.me/91XXXXXXXXXX?text=I%20am%20interested%20in%20Ivory%20Elegance">Enquire Now →</a></div>
 </div>
+
 <div class="card">
-<div class="art"><h3>Our Wedding<br>Story ✨</h3></div>
-<div class="info"><h3>Animated Video Cards</h3><p>Make your wedding announcement memorable with animation.</p></div>
+<div class="art pink"><div><small>✦ LOVE IN BLOOM ✦</small><h3>Two Hearts<br>One Journey<br>♥</h3></div></div>
+<div class="info"><h3>Floral Romance</h3><p>Soft floral colours for a dreamy and romantic wedding.</p><a class="order" href="https://wa.me/91XXXXXXXXXX?text=I%20am%20interested%20in%20Floral%20Romance">Enquire Now →</a></div>
 </div>
+
+<div class="card">
+<div class="art green"><div><small>✦ HERITAGE COLLECTION ✦</small><h3>शुभारंभ<br>♥<br>Traditional Grace</h3></div></div>
+<div class="info"><h3>Traditional Heritage</h3><p>Inspired by Indian wedding traditions and timeless beauty.</p><a class="order" href="https://wa.me/91XXXXXXXXXX?text=I%20am%20interested%20in%20Traditional%20Heritage">Enquire Now →</a></div>
+</div>
+
+<div class="card">
+<div class="art black"><div><small>✦ CINEMATIC EXPERIENCE ✦</small><h3>OUR<br>WEDDING<br>STORY ✨</h3></div></div>
+<div class="info"><h3>Animated Video Invitation</h3><p>A cinematic digital invitation to share your special moments.</p><a class="order" href="https://wa.me/91XXXXXXXXXX?text=I%20am%20interested%20in%20Animated%20Video%20Invitation">Enquire Now →</a></div>
+</div>
+
 </div>
 </section>
 
 <section class="features" id="services">
-<h2>Make It Your Own</h2>
-<p class="sub">Everything needed for a beautiful digital invitation.</p>
-<div class="cards">
+<h2 class="section-title">A Special Experience</h2>
+<p class="section-sub">More than an invitation. A beautiful way to celebrate your big day.</p>
+<div class="grid">
 <div class="feature"><span>🎨</span><h3>Custom Designs</h3><p>Personalized names, dates and wedding details.</p></div>
-<div class="feature"><span>🎬</span><h3>Video Invitations</h3><p>Beautiful animated wedding invitation videos.</p></div>
-<div class="feature"><span>📍</span><h3>Google Maps</h3><p>Help guests find your wedding venue easily.</p></div>
-<div class="feature"><span>⏳</span><h3>Countdown</h3><p>A special countdown to your big day.</p></div>
-<div class="feature"><span>💌</span><h3>Personal Invitation</h3><p>A shareable digital invitation for your guests.</p></div>
-<div class="feature"><span>✨</span><h3>Premium Experience</h3><p>Make every wedding moment feel special.</p></div>
+<div class="feature"><span>🎬</span><h3>Animated Videos</h3><p>Beautiful motion invitations for your celebration.</p></div>
+<div class="feature"><span>📍</span><h3>Venue Location</h3><p>Help guests find your wedding venue with map links.</p></div>
+<div class="feature"><span>⏳</span><h3>Wedding Countdown</h3><p>Count down to your special day.</p></div>
+<div class="feature"><span>💌</span><h3>Personal Invitations</h3><p>Customized digital invitations for sharing.</p></div>
+<div class="feature"><span>👑</span><h3>Premium Style</h3><p>Elegant designs made for unforgettable memories.</p></div>
 </div>
 </section>
 
 <section>
-<h2>How It Works</h2>
-<p class="sub">Your beautiful invitation in three simple steps.</p>
+<h2 class="section-title">How It Works</h2>
+<p class="section-sub">Three simple steps to your beautiful invitation.</p>
 <div class="steps">
-<p>💍 <b>01. Choose Your Design</b> – Explore our invitation collection.</p>
-<p>✍️ <b>02. Share Your Details</b> – Names, dates, venue and functions.</p>
-<p>❤️ <b>03. Get Your Invitation</b> – Receive your personalized design.</p>
+<p>💍 <b>01 — Choose your favourite design.</b></p>
+<p>✍️ <b>02 — Share your wedding details with us.</b></p>
+<p>❤️ <b>03 — Receive your customized invitation.</b></p>
 </div>
 </section>
 
 <section class="contact" id="contact">
-<h2>Let's Create Your Dream Invitation</h2>
-<p>Your special day deserves a beautiful beginning.</p>
-<p>Contact Shubh Vivah Studio for your customized wedding invitation.</p>
-<a class="btn" href="https://www.instagram.com/" target="_blank">Contact Us on Instagram</a>
+<h2 class="section-title">Let's Create Something Beautiful</h2>
+<p>Your special day deserves a special invitation.<br>Contact Shubh Vivah Studio for your customized design.</p>
+<a class="btn" href="https://wa.me/91XXXXXXXXXX?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20want%20a%20wedding%20invitation">ORDER ON WHATSAPP</a>
 </section>
+</main>
 
 <footer>
-© 2026 Shubh Vivah Studio. All Rights Reserved.<br>
-Made with ❤️ for Beautiful Wedding Moments.
+👑 SHUBH VIVAH STUDIO<br>
+Making Your Special Moments Unforgettable.<br>
+© 2026 Shubh Vivah Studio. All Rights Reserved.
 </footer>
 
 </body>
