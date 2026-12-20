@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#140409">
+<title>Shubh Vivah Studio — Card #01 Royal Curtain Invite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#120408;
+  --maroon:#4a0a1d;
+  --maroon-deep:#23040d;
+  --gold:#d7b36a;
+  --gold-light:#faeccb;
+  --cream:#fff8ee;
+  --muted:#e5c9ce;
+  --border:rgba(215,179,106,.38);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(122,19,48,.42), transparent 55%),
+    linear-gradient(180deg,#19050b 0%,#0e0306 100%);
+  color:var(--cream);
+  font-family:"DM Sans",sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Floating gold particles */
+.particles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.particle{
+  position:absolute;bottom:-12px;border-radius:50%;
+  background:radial-gradient(circle,#fff5dc,var(--gold));
+  opacity:0;animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(.6);opacity:0}
+  15%{opacity:.75}
+  85%{opacity:.55}
+  100%{transform:translateY(-105vh) scale(1.15);opacity:0}
+}
+
+/* ====== FULLSCREEN ROYAL CURTAIN ====== */
+.curtain-stage{
+  position:fixed;inset:0;z-index:100;display:flex;overflow:hidden;
+}
+.curtain-stage.opened{pointer-events:none}
+.curtain{
+  width:50%;height:100%;position:relative;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.36) 0px, rgba(0,0,0,.04) 16px, rgba(250,236,203,.06) 32px, rgba(0,0,0,.32) 48px),
+    linear-gradient(180deg,#640e26 0%,#360614 58%,#1c030a 100%);
+  box-shadow:inset 0 0 85px rgba(0,0,0,.78);
+  transition:transform 1.45s cubic-bezier(.77,0,.18,1);
+}
+.curtain.left{border-right:1.5px solid var(--gold)}
+.curtain.right{border-left:1.5px solid var(--gold)}
+.curtain-stage.opened .curtain.left{transform:translateX(-100%)}
+.curtain-stage.opened .curtain.right{transform:translateX(100%)}
+.curtain.left::after,.curtain.right::after{
+  content:"";position:absolute;top:0;bottom:0;width:6px;
+  background:repeating-linear-gradient(180deg,var(--gold-light) 0 4px,transparent 4px 10px);
+  opacity:.72;
+}
+.curtain.left::after{right:2px}
+.curtain.right::after{left:2px}
+
+.curtain-center{
+  position:fixed;inset:0;z-index:101;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;
+  transition:opacity .5s ease, transform .65s ease;
+}
+.curtain-stage.opened .curtain-center{opacity:0;transform:scale(1.06);pointer-events:none}
+.seal-btn{
+  width:98px;height:98px;border-radius:50%;
+  background:radial-gradient(circle at 30% 28%,#fff5dc,var(--gold) 58%,#9c722c 100%);
+  color:#240610;border:2px solid #fff5dc;
+  font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:700;
+  box-shadow:0 16px 46px rgba(0,0,0,.8), 0 0 0 10px rgba(215,179,106,.18);
+  margin:22px 0 18px;cursor:pointer;
+  animation:pulseSeal 2.4s infinite ease-in-out;
+}
+@keyframes pulseSeal{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold-light);text-transform:uppercase;font-weight:600}
+.curtain-title{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(34px,7vw,54px);color:var(--gold-light);font-weight:500;margin-top:8px;
+  text-shadow:0 6px 24px rgba(0,0,0,.65);
+}
+.open-pill{
+  margin-top:8px;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:#23060f;border:none;padding:13px 32px;border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:2.2px;cursor:pointer;
+  box-shadow:0 12px 32px rgba(0,0,0,.55);
+}
+
+/* ====== MAIN EDITORIAL INVITE ====== */
+.page{
+  position:relative;z-index:2;
+  max-width:468px;margin:0 auto;padding:18px 14px 104px;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .9s ease .35s, transform .9s ease .35s;
+}
+body.revealed .page{opacity:1;transform:translateY(0)}
+
+.card{
+  background:linear-gradient(170deg,#560e24 0%,#310613 50%,#1c030b 100%);
+  border:1px solid var(--gold);border-radius:28px;
+  padding:28px 20px 32px;position:relative;overflow:hidden;
+  box-shadow:0 34px 90px rgba(0,0,0,.85);text-align:center;
+}
+.frame-svg{
+  position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);
+  pointer-events:none;opacity:.65;
+}
+.card-inner{position:relative;z-index:2}
+
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.crest{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border:1px solid var(--border);border-radius:999px;
+  color:var(--gold-light);font-size:10px;letter-spacing:2.4px;
+}
+.lang-toggle{
+  background:rgba(0,0,0,.32);border:1px solid var(--border);color:var(--gold-light);
+  padding:6px 12px;border-radius:999px;font-size:10px;letter-spacing:1.2px;cursor:pointer;
+}
+
+.guest-badge{
+  display:none;margin:0 auto 12px;padding:6px 16px;border-radius:999px;
+  background:rgba(250,236,203,.12);border:1px solid rgba(215,179,106,.55);
+  color:var(--gold-light);font-size:11px;letter-spacing:1.4px;
+}
+.guest-badge.show{display:inline-block}
+
+.couple-arch{
+  width:196px;height:228px;margin:10px auto 18px;
+  border-radius:104px 104px 16px 16px;border:1.5px solid var(--gold);padding:6px;
+  background:rgba(215,179,106,.08);box-shadow:0 18px 42px rgba(0,0,0,.55);
+}
+.couple-arch-inner{
+  width:100%;height:100%;border-radius:98px 98px 12px 12px;
+  background:radial-gradient(circle at 50% 24%,#7f1936 0%,#290510 76%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.couple-svg{width:148px;height:148px}
+.couple-photo{
+  display:none;width:100%;height:100%;object-fit:cover;border-radius:98px 98px 12px 12px;
+}
+.couple-arch.has-photo .couple-svg,
+.couple-arch.has-photo .couple-caption{display:none}
+.couple-arch.has-photo .couple-photo{display:block}
+.couple-caption{
+  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+  font-size:13px;color:var(--gold-light);letter-spacing:1px;margin-top:-6px;
+}
+
+.couple-names h1{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:43px;font-weight:500;color:var(--gold-light);line-height:1.04;
+}
+.weds{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+  font-size:21px;color:var(--gold);margin:5px 0;
+}
+.weds::before,.weds::after{content:"";width:40px;height:1px;background:var(--gold);opacity:.6}
+
+.invite-msg{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:17.5px;line-height:1.62;color:#f6e7e9;
+  margin:14px auto 20px;max-width:348px;
+}
+
+.section-label{
+  font-size:10px;letter-spacing:3.2px;color:var(--gold);text-transform:uppercase;
+  margin:24px 0 10px;font-weight:700;
+}
+
+/* Scratch Card */
+.scratch-box{
+  position:relative;width:292px;height:78px;margin:0 auto;
+  border-radius:14px;overflow:hidden;border:1.5px solid var(--gold);
+  box-shadow:0 14px 32px rgba(0,0,0,.5);
+}
+.scratch-reveal{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#2a0611,#521024);color:var(--gold-light);
+}
+.scratch-reveal strong{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px}
+.scratch-reveal span{font-size:10px;letter-spacing:2px;color:#f2d9b0;margin-top:2px}
+.scratch-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.scratch-actions{display:flex;justify-content:center;gap:14px;margin-top:8px}
+.mini-link-btn{
+  background:none;border:none;color:var(--gold);font-size:10px;
+  letter-spacing:1.3px;text-decoration:underline;cursor:pointer;
+}
+
+/* Countdown */
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cd-box{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:12px;padding:12px 4px}
+.cd-box strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:29px;color:var(--gold-light);line-height:1}
+.cd-box span{font-size:9px;letter-spacing:1.6px;color:var(--muted);margin-top:4px;display:block}
+
+/* Timeline */
+.timeline{text-align:left;display:grid;gap:10px;margin-top:10px}
+.event-card{
+  display:flex;align-items:flex-start;gap:12px;padding:14px;
+  border-radius:14px;background:rgba(0,0,0,.28);
+  border:1px solid rgba(215,179,106,.28);border-left:3px solid var(--gold);
+}
+.event-icon{font-size:22px;line-height:1.1;min-width:28px;text-align:center}
+.event-info strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;color:var(--gold-light);line-height:1.1}
+.event-info .time{font-size:11px;color:var(--gold);letter-spacing:.6px;margin:3px 0;display:block}
+.event-info .place{font-size:12px;color:#f0dce0;line-height:1.45}
+
+/* Venue & RSVP */
+.map-card{
+  margin-top:10px;padding:18px;border-radius:16px;
+  background:rgba(0,0,0,.3);border:1px solid var(--border);
+}
+.map-card h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;color:var(--gold-light)}
+.map-card p{font-size:12px;color:var(--muted);margin:4px 0 12px}
+.map-frame{width:100%;height:196px;border:0;border-radius:12px;margin-top:12px}
+
+.rsvp-box{
+  margin-top:10px;padding:18px;border-radius:16px;
+  background:rgba(0,0,0,.3);border:1px solid var(--border);text-align:left;
+}
+.rsvp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.rsvp-box input,.rsvp-box select{
+  width:100%;padding:10px 12px;border-radius:10px;
+  background:#19050b;border:1px solid var(--border);color:var(--cream);font-size:12px;outline:none;
+}
+.rsvp-box input:focus,.rsvp-box select:focus{border-color:var(--gold-light)}
+
+.cta-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:13px 18px;border-radius:999px;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:#23060f;font-size:11px;font-weight:700;letter-spacing:1.6px;border:none;cursor:pointer;
+  text-decoration:none;
+}
+.cta-btn.outline{background:transparent;color:var(--gold-light);border:1px solid var(--gold);margin-top:10px}
+
+.closing{
+  margin-top:24px;padding-top:16px;border-top:1px solid var(--border);
+  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:17px;color:var(--gold-light);
+}
+
+/* ====== CLIENT LINK GENERATOR DRAWER ====== */
+.drawer-backdrop{
+  position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.72);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.drawer-backdrop.open{display:flex}
+.drawer{
+  width:100%;max-width:500px;max-height:88vh;overflow:auto;
+  background:#1b050c;border-top:1.5px solid var(--gold);
+  border-radius:24px 24px 0 0;padding:22px 18px 28px;color:var(--cream);
+}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.drawer-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;color:var(--gold-light)}
+.close-drawer{
+  background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--gold-light);
+  width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold)}
+.field input{
+  width:100%;padding:10px 12px;border-radius:10px;
+  background:#110307;border:1px solid var(--border);color:var(--cream);font-size:12px;outline:none;
+}
+.generated-box{
+  margin-top:12px;padding:12px;border-radius:12px;
+  background:#110307;border:1px dashed var(--gold);
+  font-size:11px;color:var(--gold-light);word-break:break-all;
+}
+.drawer-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+
+/* Floating Bar */
+.fab-bar{
+  position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;
+  display:flex;gap:6px;background:rgba(24,5,11,.94);border:1px solid var(--gold);
+  border-radius:999px;padding:6px 10px;backdrop-filter:blur(10px);
+  box-shadow:0 14px 36px rgba(0,0,0,.68);
+}
+.fab-btn{
+  background:transparent;border:none;color:var(--gold-light);
+  font-size:10px;font-weight:700;letter-spacing:1px;padding:8px 11px;border-radius:999px;cursor:pointer;
+  white-space:nowrap;
+}
+.fab-btn.active{background:rgba(215,179,106,.24)}
+
+#toast{
+  position:fixed;left:50%;bottom:74px;transform:translate(-50%,16px);z-index:160;
+  background:var(--gold-light);color:#23060f;padding:10px 18px;border-radius:999px;
+  font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:420px){
+  .rsvp-grid,.form-grid,.drawer-actions{grid-template-columns:1fr}
+  .couple-names h1{font-size:37px}
+}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles" aria-hidden="true"></div>
+
+<div class="curtain-stage" id="curtainStage">
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <div class="curtain-center">
+    <div class="eyebrow">✦ Shubh Vivah Studio · Card #01 ✦</div>
+    <div class="curtain-title" id="curtainTitle">Ananya &amp; Aarav</div>
+    <button class="seal-btn" id="sealBtn" type="button" aria-label="Open wedding curtain">A&amp;A</button>
+    <button class="open-pill" id="openBtn" type="button">TAP TO OPEN CURTAIN</button>
+  </div>
+</div>
+
+<main class="page">
+  <article class="card">
+    <svg class="frame-svg" viewBox="0 0 400 1000" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="394" height="994" rx="22" stroke="#d7b36a" stroke-width="1.2"/>
+      <rect x="11" y="11" width="378" height="978" rx="17" stroke="#d7b36a" stroke-width=".6" opacity=".6"/>
+      <path d="M22 215 A178 178 0 0 1 378 215" stroke="#d7b36a" stroke-width="1"/>
+    </svg>
+
+    <div class="card-inner">
+      <div class="top-bar">
+        <div class="crest"><span>ॐ</span><span id="crestLabel">ROYAL INVITATION</span></div>
+        <button class="lang-toggle" id="langBtn" type="button">हिंदी</button>
+      </div>
+
+      <div class="guest-badge" id="guestBadge"></div>
+
+      <div class="couple-arch" id="coupleArch">
+        <div class="couple-arch-inner">
+          <img class="couple-photo" id="couplePhoto" alt="Couple portrait">
+          <svg class="couple-svg" viewBox="0 0 160 160" fill="none" aria-label="Bride and Groom silhouette">
+            <circle cx="80" cy="70" r="52" stroke="#d7b36a" stroke-width="1" opacity=".45" stroke-dasharray="3 4"/>
+            <circle cx="61" cy="54" r="14" fill="#faeccb" opacity=".94"/>
+            <path d="M47 46 Q61 30 75 46 L72 52 Q61 42 50 52 Z" fill="#d7b36a"/>
+            <path d="M38 124 C38 88, 52 74, 61 74 C70 74, 82 88, 82 124 Z" fill="#d7b36a" opacity=".92"/>
+            <circle cx="99" cy="57" r="13" fill="#faeccb" opacity=".94"/>
+            <path d="M84 52 Q99 36 114 52 Q119 72 114 96 L84 96 Q79 72 84 52 Z" fill="#d7b36a" opacity=".28"/>
+            <path d="M77 124 C78 90, 90 76, 99 76 C108 76, 122 92, 126 124 Z" fill="#f5c98a" opacity=".94"/>
+            <path d="M80 42 C77 38, 72 41, 75 45 L80 50 L85 45 C88 41, 83 38, 80 42 Z" fill="#faeccb"/>
+          </svg>
+          <div class="couple-caption" id="coupleCaption">Two souls, one destiny</div>
+        </div>
+      </div>
+
+      <div class="couple-names">
+        <h1 id="brideName">Ananya Sharma</h1>
+        <div class="weds" id="wedsText">weds</div>
+        <h1 id="groomName">Aarav Mehta</h1>
+      </div>
+
+      <p class="invite-msg" id="inviteMsg">
+        Together with our families, we joyfully invite you to bless us and celebrate the beginning of our forever.
+      </p>
+
+      <div class="section-label" id="lblScratch">✦ Scratch to Reveal Date ✦</div>
+      <div class="scratch-box">
+        <div class="scratch-reveal">
+          <strong id="revealDateText">14 February 2027</strong>
+          <span id="revealSubText">SUNDAY · 8:00 PM ONWARDS</span>
+        </div>
+        <canvas class="scratch-canvas" id="scratchCanvas" width="292" height="78"></canvas>
+      </div>
+      <div class="scratch-actions">
+        <button class="mini-link-btn" id="revealNowBtn" type="button">Reveal date</button>
+        <button class="mini-link-btn" id="resetScratchBtn" type="button">Reset foil</button>
+      </div>
+
+      <div class="section-label" id="lblCountdown">✦ Countdown to Forever ✦</div>
+      <div class="countdown">
+        <div class="cd-box"><strong id="cdDays">00</strong><span>DAYS</span></div>
+        <div class="cd-box"><strong id="cdHours">00</strong><span>HOURS</span></div>
+        <div class="cd-box"><strong id="cdMins">00</strong><span>MIN</span></div>
+        <div class="cd-box"><strong id="cdSecs">00</strong><span>SEC</span></div>
+      </div>
+
+      <div class="section-label" id="lblTimeline">✦ Wedding Rasmein &amp; Timeline ✦</div>
+      <div class="timeline">
+        <div class="event-card">
+          <div class="event-icon">🌼</div>
+          <div class="event-info">
+            <strong id="ev1Title">Haldi Ceremony</strong>
+            <span class="time" id="ev1Time">13 Feb 2027 · 10:00 AM</span>
+            <span class="place" id="ev1Place">Courtyard Lawn · Dress Code: Yellow</span>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-icon">🌿</div>
+          <div class="event-info">
+            <strong id="ev2Title">Mehendi &amp; Sangeet</strong>
+            <span class="time" id="ev2Time">13 Feb 2027 · 5:30 PM</span>
+            <span class="place" id="ev2Place">Royal Pavilion · Festive &amp; Glam</span>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-icon">🔥</div>
+          <div class="event-info">
+            <strong id="ev3Title">Baraat &amp; Pheras</strong>
+            <span class="time" id="ev3Time">14 Feb 2027 · 7:30 PM</span>
+            <span class="place" id="ev3Place">Sacred Mandap · Traditional Indian</span>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-icon">🥂</div>
+          <div class="event-info">
+            <strong id="ev4Title">Reception Dinner</strong>
+            <span class="time" id="ev4Time">14 Feb 2027 · 9:30 PM</span>
+            <span class="place" id="ev4Place">Grand Ballroom · Dinner &amp; Dance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label" id="lblVenue">✦ Venue &amp; Directions ✦</div>
+      <div class="map-card">
+        <h3 id="venueName">Taj Lake Palace, Udaipur</h3>
+        <p id="venueAddress">Pichola, Udaipur, Rajasthan 313001</p>
+        <a class="cta-btn" id="mapsLinkBtn" href="https://www.google.com/maps/search/?api=1&query=Taj+Lake+Palace+Udaipur" target="_blank" rel="noopener">
+          OPEN IN GOOGLE MAPS
+        </a>
+        <iframe class="map-frame" id="mapFrame" title="Wedding Venue Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Taj+Lake+Palace+Udaipur&output=embed"></iframe>
+      </div>
+
+      <div class="section-label" id="lblRsvp">✦ Guest RSVP ✦</div>
+      <div class="rsvp-box">
+        <div class="rsvp-grid">
+          <input id="guestName" placeholder="Your Full Name">
+          <select id="guestStatus">
+            <option>Joyfully Attending</option>
+            <option>Blessings Only</option>
+          </select>
+        </div>
+        <button class="cta-btn" id="rsvpSendBtn" type="button">SEND RSVP ON WHATSAPP</button>
+        <button class="cta-btn outline" id="calendarBtn" type="button">ADD TO CALENDAR (.ICS)</button>
+      </div>
+
+      <div class="closing">
+        With love, warmth &amp; blessings<br>
+        <span style="font-size:11px;letter-spacing:2.4px;font-style:normal;opacity:.82">SHUBH VIVAH STUDIO</span>
+      </div>
+    </div>
+  </article>
+</main>
+
+<!-- Client Link Builder Drawer (No Code Editing Needed) -->
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
+  <div class="drawer" role="dialog" aria-label="Create Client Link">
+    <div class="drawer-head">
+      <h2>Create Client Link</h2>
+      <button class="close-drawer" id="closeDrawerBtn" type="button">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Bride Name</label><input id="inBride" value="Ananya Sharma"></div>
+      <div class="field"><label>Groom Name</label><input id="inGroom" value="Aarav Mehta"></div>
+      <div class="field"><label>Wedding Date (YYYY-MM-DD)</label><input id="inDate" value="2027-02-14"></div>
+      <div class="field"><label>Time (HH:MM)</label><input id="inTime" value="20:00"></div>
+      <div class="field"><label>Venue Name</label><input id="inVenue" value="Taj Lake Palace, Udaipur"></div>
+      <div class="field"><label>RSVP WhatsApp (with country code)</label><input id="inWa" placeholder="919876543210"></div>
+      <div class="field"><label>Guest Greeting (Optional)</label><input id="inGuest" placeholder="Sharma Family"></div>
+      <div class="field"><label>Couple Photo URL (Optional)</label><input id="inPhoto" placeholder="https://.../couple.jpg"></div>
+    </div>
+    <div class="generated-box" id="generatedUrlBox"></div>
+    <div class="drawer-actions">
+      <button class="cta-btn" id="applyPreviewBtn" type="button">PREVIEW LIVE</button>
+      <button class="cta-btn outline" id="copyClientLinkBtn" type="button" style="margin-top:0">COPY CLIENT LINK</button>
+    </div>
+  </div>
+</div>
+
+<div class="fab-bar">
+  <button class="fab-btn" id="editLinkBtn" type="button">✎ LINK</button>
+  <button class="fab-btn" id="replayBtn" type="button">↻ CURTAIN</button>
+  <button class="fab-btn" id="shareBtn" type="button">⤴ SHARE</button>
+  <button class="fab-btn" id="musicBtn" type="button">♪ MUSIC</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* Gold Dust Particles */
+const pWrap = document.getElementById("particles");
+for(let i=0;i<18;i++){
+  const el = document.createElement("span");
+  el.className = "particle";
+  const sz = 2 + Math.random()*3.5;
+  el.style.width = sz+"px"; el.style.height = sz+"px";
+  el.style.left = (Math.random()*100)+"%";
+  el.style.animationDuration = (9 + Math.random()*9)+"s";
+  el.style.animationDelay = (-Math.random()*14)+"s";
+  pWrap.appendChild(el);
+}
+
+/* URL Parameters -> Dynamic Client Personalization */
+const params = new URLSearchParams(window.location.search);
+const state = {
+  bride: params.get("bride") || "Ananya Sharma",
+  groom: params.get("groom") || "Aarav Mehta",
+  date: params.get("date") || "2027-02-14",
+  time: params.get("time") || "20:00",
+  venue: params.get("venue") || "Taj Lake Palace, Udaipur",
+  address: params.get("address") || "Pichola, Udaipur, Rajasthan 313001",
+  wa: (params.get("wa") || "").replace(/\D/g, ""),
+  guest: params.get("guest") || "",
+  photo: params.get("photo") || ""
+};
+
+function firstName(full){ return (full || "").trim().split(/\s+/)[0] || "Love"; }
+function initials(b, g){ return (firstName(b)[0] + "&" + firstName(g)[0]).toUpperCase(); }
+
+function formatDateLabel(dateStr){
+  const dt = new Date(dateStr + "T12:00:00");
+  if(Number.isNaN(dt.getTime())) return "14 February 2027";
+  return dt.toLocaleDateString("en-IN", { day:"numeric", month:"long", year:"numeric" });
+}
+function formatWeekdayTime(dateStr, timeStr){
+  const dt = new Date(`${dateStr}T${timeStr || "20:00"}:00`);
+  if(Number.isNaN(dt.getTime())) return "SUNDAY · 8:00 PM ONWARDS";
+  const wk = dt.toLocaleDateString("en-IN", { weekday:"long" }).toUpperCase();
+  const tm = dt.toLocaleTimeString("en-IN", { hour:"numeric", minute:"2-digit", hour12:true }).toUpperCase();
+  return `${wk} · ${tm} ONWARDS`;
+}
+
+let weddingTime = new Date(`${state.date}T${state.time || "20:00"}:00+05:30`).getTime();
+if(Number.isNaN(weddingTime)) weddingTime = new Date("2027-02-14T20:00:00+05:30").getTime();
+
+function applyStateToDOM(){
+  document.title = `${firstName(state.bride)} & ${firstName(state.groom)} — Wedding Invitation`;
+  document.getElementById("curtainTitle").textContent = `${firstName(state.bride)} & ${firstName(state.groom)}`;
+  document.getElementById("sealBtn").textContent = initials(state.bride, state.groom);
+  document.getElementById("brideName").textContent = state.bride;
+  document.getElementById("groomName").textContent = state.groom;
+  document.getElementById("revealDateText").textContent = formatDateLabel(state.date);
+  document.getElementById("revealSubText").textContent = formatWeekdayTime(state.date, state.time);
+  document.getElementById("venueName").textContent = state.venue;
+  document.getElementById("venueAddress").textContent = state.address;
+
+  const badge = document.getElementById("guestBadge");
+  if(state.guest){
+    badge.textContent = `✦ Exclusively Invited: ${state.guest} ✦`;
+    badge.classList.add("show");
+  } else {
+    badge.classList.remove("show");
+  }
+
+  const arch = document.getElementById("coupleArch");
+  const photoEl = document.getElementById("couplePhoto");
+  if(state.photo && /^https?:\/\//i.test(state.photo)){
+    photoEl.src = state.photo;
+    arch.classList.add("has-photo");
+  } else {
+    arch.classList.remove("has-photo");
+  }
+
+  const q = encodeURIComponent(state.venue);
+  document.getElementById("mapsLinkBtn").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  document.getElementById("mapFrame").src = `https://maps.google.com/maps?q=${q}&output=embed`;
+
+  const parsed = new Date(`${state.date}T${state.time || "20:00"}:00+05:30`).getTime();
+  weddingTime = Number.isNaN(parsed) ? new Date("2027-02-14T20:00:00+05:30").getTime() : parsed;
+  updateCountdown();
+}
+
+/* Toast */
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+}
+
+/* Curtain */
+const curtainStage = document.getElementById("curtainStage");
+function openCurtain(){ curtainStage.classList.add("opened"); document.body.classList.add("revealed"); }
+function replayCurtain(){ curtainStage.classList.remove("opened"); document.body.classList.remove("revealed"); window.scrollTo({top:0,behavior:"smooth"}); }
+["sealBtn","openBtn"].forEach(id => {
+  const el = document.getElementById(id);
+  const trigger = e => { e.preventDefault(); openCurtain(); };
+  el.addEventListener("click", trigger);
+  el.addEventListener("pointerup", trigger);
+});
+document.getElementById("replayBtn").addEventListener("click", replayCurtain);
+
+/* Scratch to Reveal */
+const canvas = document.getElementById("scratchCanvas");
+const ctx = canvas.getContext("2d");
+let isDrawing = false;
+function drawFoil(){
+  ctx.globalCompositeOperation = "source-over";
+  const grad = ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+  grad.addColorStop(0,"#faeccb"); grad.addColorStop(.5,"#d7b36a"); grad.addColorStop(1,"#f2d69b");
+  ctx.fillStyle = grad; ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "#300613"; ctx.font = "bold 12px 'DM Sans',sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("✦ SCRATCH WITH FINGER ✦", canvas.width/2, canvas.height/2 + 4);
+}
+function scratch(clientX, clientY){
+  const rect = canvas.getBoundingClientRect();
+  const x = (clientX - rect.left)*(canvas.width/rect.width);
+  const y = (clientY - rect.top)*(canvas.height/rect.height);
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.beginPath(); ctx.arc(x,y,24,0,Math.PI*2); ctx.fill();
+}
+canvas.addEventListener("pointerdown", e => { isDrawing = true; scratch(e.clientX,e.clientY); });
+window.addEventListener("pointermove", e => { if(isDrawing) scratch(e.clientX,e.clientY); });
+window.addEventListener("pointerup", () => { isDrawing = false; });
+document.getElementById("resetScratchBtn").addEventListener("click", drawFoil);
+document.getElementById("revealNowBtn").addEventListener("click", () => {
+  ctx.globalCompositeOperation = "destination-out"; ctx.fillRect(0,0,canvas.width,canvas.height);
+});
+drawFoil();
+
+/* Countdown */
+function updateCountdown(){
+  const diff = Math.max(0, weddingTime - Date.now());
+  document.getElementById("cdDays").textContent = Math.floor(diff/86400000);
+  document.getElementById("cdHours").textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,"0");
+  document.getElementById("cdMins").textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,"0");
+  document.getElementById("cdSecs").textContent = String(Math.floor((diff%60000)/1000)).padStart(2,"0");
+}
+applyStateToDOM();
+setInterval(updateCountdown, 1000);
+
+/* Bilingual Toggle */
+let isHindi = false;
+document.getElementById("langBtn").addEventListener("click", () => {
+  isHindi = !isHindi;
+  document.getElementById("langBtn").textContent = isHindi ? "EN" : "हिंदी";
+  document.getElementById("crestLabel").textContent = isHindi ? "शुभ विवाह आमंत्रण" : "ROYAL INVITATION";
+  document.getElementById("coupleCaption").textContent = isHindi ? "दो दिल, एक सफ़र" : "Two souls, one destiny";
+  document.getElementById("wedsText").textContent = isHindi ? "संग" : "weds";
+  document.getElementById("inviteMsg").textContent = isHindi
+    ? "परिवार के स्नेह और आशीर्वाद के साथ हम आपको अपने शुभ विवाह में सादर आमंत्रित करते हैं।"
+    : "Together with our families, we joyfully invite you to bless us and celebrate the beginning of our forever.";
+  document.getElementById("ev1Title").textContent = isHindi ? "हल्दी समारोह" : "Haldi Ceremony";
+  document.getElementById("ev2Title").textContent = isHindi ? "मेहंदी व संगीत" : "Mehendi & Sangeet";
+  document.getElementById("ev3Title").textContent = isHindi ? "बारात व फेरे" : "Baraat & Pheras";
+  document.getElementById("ev4Title").textContent = isHindi ? "प्रीतिभोज" : "Reception Dinner";
+  showToast(isHindi ? "हिंदी मोड चालू" : "English mode active");
+});
+
+/* RSVP, Calendar, Share */
+document.getElementById("rsvpSendBtn").addEventListener("click", () => {
+  const name = document.getElementById("guestName").value.trim() || state.guest || "Guest";
+  const status = document.getElementById("guestStatus").value;
+  const text = `Wedding RSVP for ${state.bride} & ${state.groom}\nGuest: ${name}\nStatus: ${status}`;
+  const base = state.wa ? `https://wa.me/${state.wa}` : "https://wa.me/";
+  window.open(`${base}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+});
+
+document.getElementById("calendarBtn").addEventListener("click", () => {
+  const compactDate = state.date.replace(/-/g, "");
+  const ics = [
+    "BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT",
+    `DTSTART:${compactDate}T143000Z`,`DTEND:${compactDate}T183000Z`,
+    `SUMMARY:${state.bride} & ${state.groom} Wedding`,
+    `LOCATION:${state.venue}`,
+    "END:VEVENT","END:VCALENDAR"
+  ].join("\r\n");
+  const blob = new Blob([ics], {type:"text/calendar;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = "Wedding-Invite.ics";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("Calendar invite downloaded!");
+});
+
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  const url = buildShareUrl();
+  if(navigator.share){ try{ await navigator.share({title:document.title, url}); return; }catch(e){} }
+  try{ await navigator.clipboard.writeText(url); showToast("Link copied!"); }
+  catch(e){ showToast("Copy URL from address bar"); }
+});
+
+/* Client Link Builder Drawer */
+const drawerBackdrop = document.getElementById("drawerBackdrop");
+const fields = {
+  bride: document.getElementById("inBride"),
+  groom: document.getElementById("inGroom"),
+  date: document.getElementById("inDate"),
+  time: document.getElementById("inTime"),
+  venue: document.getElementById("inVenue"),
+  wa: document.getElementById("inWa"),
+  guest: document.getElementById("inGuest"),
+  photo: document.getElementById("inPhoto")
+};
+
+function buildShareUrl(){
+  const base = window.location.origin && window.location.origin !== "null"
+    ? (window.location.origin + window.location.pathname)
+    : "https://your-username.github.io/your-repo/card-1.html";
+  const u = new URL(base);
+  Object.entries(state).forEach(([k,v]) => { if(v) u.searchParams.set(k, v); });
+  return u.toString();
+}
+function syncDrawerInputs(){
+  fields.bride.value = state.bride;
+  fields.groom.value = state.groom;
+  fields.date.value = state.date;
+  fields.time.value = state.time;
+  fields.venue.value = state.venue;
+  fields.wa.value = state.wa;
+  fields.guest.value = state.guest;
+  fields.photo.value = state.photo;
+  document.getElementById("generatedUrlBox").textContent = buildShareUrl();
+}
+document.getElementById("editLinkBtn").addEventListener("click", () => {
+  syncDrawerInputs();
+  drawerBackdrop.classList.add("open");
+});
+document.getElementById("closeDrawerBtn").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
+drawerBackdrop.addEventListener("click", e => { if(e.target === drawerBackdrop) drawerBackdrop.classList.remove("open"); });
+
+document.getElementById("applyPreviewBtn").addEventListener("click", () => {
+  state.bride = fields.bride.value.trim() || "Ananya Sharma";
+  state.groom = fields.groom.value.trim() || "Aarav Mehta";
+  state.date = fields.date.value.trim() || "2027-02-14";
+  state.time = fields.time.value.trim() || "20:00";
+  state.venue = fields.venue.value.trim() || "Taj Lake Palace, Udaipur";
+  state.wa = fields.wa.value.replace(/\D/g, "");
+  state.guest = fields.guest.value.trim();
+  state.photo = fields.photo.value.trim();
+  applyStateToDOM();
+  document.getElementById("generatedUrlBox").textContent = buildShareUrl();
+  drawerBackdrop.classList.remove("open");
+  showToast("Live preview updated!");
+});
+document.getElementById("copyClientLinkBtn").addEventListener("click", async () => {
+  state.bride = fields.bride.value.trim() || "Ananya Sharma";
+  state.groom = fields.groom.value.trim() || "Aarav Mehta";
+  state.date = fields.date.value.trim() || "2027-02-14";
+  state.time = fields.time.value.trim() || "20:00";
+  state.venue = fields.venue.value.trim() || "Taj Lake Palace, Udaipur";
+  state.wa = fields.wa.value.replace(/\D/g, "");
+  state.guest = fields.guest.value.trim();
+  state.photo = fields.photo.value.trim();
+  const url = buildShareUrl();
+  document.getElementById("generatedUrlBox").textContent = url;
+  try{ await navigator.clipboard.writeText(url); showToast("Client link copied!"); }
+  catch(e){ showToast("Link ready below"); }
+});
+
+/* Soft Ambient Music */
+let audioCtx=null, masterGain=null, droneOscs=[], timer=null, playing=false;
+const notes=[261.63,293.66,329.63,392.00,440.00,523.25,587.33];
+const musicBtn=document.getElementById("musicBtn");
+function pluck(freq, vol=.055){
+  if(!audioCtx||!playing) return;
+  const now=audioCtx.currentTime, o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type="triangle"; o.frequency.setValueAtTime(freq,now);
+  g.gain.setValueAtTime(.0001,now); g.gain.linearRampToValueAtTime(vol,now+.04); g.gain.exponentialRampToValueAtTime(.0001,now+2.6);
+  o.connect(g); g.connect(masterGain); o.start(now); o.stop(now+2.7);
+}
+function startMusic(){
+  if(!audioCtx){
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    masterGain=audioCtx.createGain(); masterGain.gain.value=.001; masterGain.connect(audioCtx.destination);
+  }
+  if(audioCtx.state==="suspended") audioCtx.resume();
+  const now=audioCtx.currentTime; masterGain.gain.cancelScheduledValues(now); masterGain.gain.linearRampToValueAtTime(.32,now+1);
+  [130.81,196.00].forEach(f=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(masterGain);o.start();droneOscs.push(o);});
+  playing=true; let i=0; const pat=[0,2,3,4,5,4,3,2,1,2,4,6,5,3,2,0];
+  const loop=()=>{if(!playing)return;pluck(notes[pat[i++%pat.length]]);timer=setTimeout(loop,1250+Math.random()*450);};
+  loop(); musicBtn.classList.add("active"); musicBtn.textContent="♪ ON";
+}
+function stopMusic(){
+  playing=false; clearTimeout(timer);
+  if(audioCtx&&masterGain){const now=audioCtx.currentTime;masterGain.gain.cancelScheduledValues(now);masterGain.gain.linearRampToValueAtTime(.0001,now+.4);}
+  setTimeout(()=>{droneOscs.forEach(o=>{try{o.stop();}catch(e){}});droneOscs=[];},450);
+  musicBtn.classList.remove("active"); musicBtn.textContent="♪ MUSIC";
+}
+musicBtn.addEventListener("click",()=>playing?stopMusic():startMusic());
+</script>
+</body>
+</html>
