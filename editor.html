@@ -3,64 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shubh Vivah Studio | Full Card Editor</title>
+<title>Shubh Vivah Studio | Complete Editor</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-  body{margin:0;background:#170910;color:#fff7ed;font-family:system-ui,sans-serif;padding:18px}
-  .box{max-width:720px;margin:auto;background:#26121c;border:1px solid #674352;padding:20px;border-radius:8px}
-  h1{margin:0 0 12px;color:#f5dfb2;font-size:24px}
+  body{margin:0;background:#170910;color:#fff7ed;font-family:system-ui,sans-serif;padding:16px}
+  .box{max-width:780px;margin:auto;background:#26121c;border:1px solid #674352;padding:18px;border-radius:8px}
+  h1{margin:0 0 12px;color:#f5dfb2;font-size:22px}
   h2{margin:20px 0 8px;color:#d9b879;font-size:15px;border-bottom:1px solid #674352;padding-bottom:6px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid2,.grid3{display:grid;gap:10px}
+  .grid2{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:repeat(3,1fr)}
   label{display:block;font-size:11px;color:#d9b879;margin:8px 0 4px}
   input,textarea{width:100%;box-sizing:border-box;padding:9px;border-radius:4px;border:1px solid #674352;background:#170910;color:#fff;font-size:13px}
-  textarea{min-height:66px}
-  .fn-card{background:#1d0d15;border:1px solid #523341;padding:10px;border-radius:6px;margin-top:8px}
-  .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-  button,a.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 12px;border-radius:4px;border:1px solid #d9b879;background:linear-gradient(135deg,#f5dfb2,#d9b879);color:#24101a;font-weight:700;text-decoration:none;cursor:pointer;font-size:12px}
-  a.ghost,button.ghost{background:transparent;color:#f5dfb2}
+  textarea{min-height:60px}
+  .slot{background:#1b0c14;border:1px solid #523341;padding:8px;border-radius:6px;text-align:center}
+  .slot img{width:100%;height:96px;object-fit:cover;border-radius:4px;background:#12060c;display:block;margin-bottom:6px}
+  .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .thumb{position:relative;width:82px;height:82px;border-radius:6px;overflow:hidden;border:1px solid #d9b879}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb button{position:absolute;top:2px;right:2px;background:#170910;color:#fff;border:none;border-radius:50%;width:20px;height:20px;cursor:pointer}
+  .fn-card{background:#1b0c14;border:1px solid #523341;padding:10px;border-radius:6px;margin-top:8px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  button,a.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px;border-radius:4px;border:1px solid #d9b879;background:linear-gradient(135deg,#f5dfb2,#d9b879);color:#24101a;font-weight:700;text-decoration:none;cursor:pointer;font-size:13px}
+  .ghost{background:transparent;color:#f5dfb2}
+  .mini{padding:6px 8px;font-size:11px;margin-top:4px;width:100%}
   #status{margin-top:12px;font-size:13px;color:#f5dfb2;white-space:pre-wrap}
-  @media(max-width:600px){.grid2,.row{grid-template-columns:1fr}}
+  @media(max-width:650px){.grid2,.grid3,.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="box">
-  <h1>Shubh Vivah Full Card Editor</h1>
+  <h1>Shubh Vivah Complete Card Editor</h1>
   <div class="grid2">
     <div><label>Invite ID</label><input id="inviteId" placeholder="rahul-priya"></div>
     <div><label>Template</label><input id="template" value="card-01"></div>
-    <div><label>Date Label</label><input id="dateLabel"></div>
-    <div><label>Date ISO (Countdown)</label><input id="dateISO" placeholder="2027-02-14T19:00"></div>
-    <div><label>City / Venue</label><input id="cityLabel"></div>
-    <div><label>Guest Link</label><input id="guestUrlInput" readonly></div>
-  </div>
-
-  <h2>Groom Details</h2>
-  <div class="grid2">
     <div><label>Groom Name</label><input id="groomName"></div>
-    <div><label>Groom Parents</label><input id="groomParents"></div>
-  </div>
-  <label>Groom Bio / Message</label><textarea id="groomBio"></textarea>
-  <label>Groom Photos (1 per line, URLs)</label><textarea id="groomPhotos"></textarea>
-
-  <h2>Bride Details</h2>
-  <div class="grid2">
     <div><label>Bride Name</label><input id="brideName"></div>
-    <div><label>Bride Parents</label><input id="brideParents"></div>
+    <div><label>Date Label</label><input id="dateLabel"></div>
+    <div><label>Venue / City</label><input id="venue"></div>
   </div>
-  <label>Bride Bio / Message</label><textarea id="brideBio"></textarea>
-  <label>Bride Photos (1 per line, URLs)</label><textarea id="bridePhotos"></textarea>
 
-  <h2>Events / Functions</h2>
+  <h2>Couple Ki 3 Photos (Slot 1, 2, 3)</h2>
+  <div class="grid3" id="couple3Box"></div>
+
+  <h2>Groom Ki 3 Photos</h2>
+  <div class="grid3" id="groom3Box"></div>
+
+  <h2>Bride Ki 3 Photos</h2>
+  <div class="grid3" id="bride3Box"></div>
+
+  <h2>Love Story ("Kahan Mile, Kahan Chai Pi")</h2>
+  <label>1. Pehli Mulaqat / Kahan Mile</label>
+  <input id="storyMeet" placeholder="e.g. College fest / Friend ki shaadi mein mile">
+  <label>2. Pehli Chai / Date</label>
+  <input id="storyChai" placeholder="e.g. Tapri par adrak chai aur lambi baatein">
+  <label>3. Proposal / Rishta Pakka</label>
+  <input id="storyProposal" placeholder="e.g. Dono families ki khushi aur haan">
+  <label>Extra Story Lines (optional, 1 per line)</label>
+  <textarea id="storyExtra"></textarea>
+
+  <h2>Functions / Events</h2>
   <div id="functionsBox"></div>
-  <button class="ghost" type="button" id="addFnBtn" style="margin-top:8px;width:100%">+ ADD FUNCTION</button>
+  <button class="ghost mini" type="button" id="addFnBtn">+ ADD FUNCTION</button>
 
-  <h2>Gallery &amp; Story</h2>
-  <label>Gallery Image URLs (1 per line)</label><textarea id="galleryUrls"></textarea>
-  <label>Love Story Lines (1 per line)</label><textarea id="storyLines"></textarea>
+  <h2>Gallery Photos (Multiple Upload)</h2>
+  <input type="file" id="galleryFiles" accept="image/*" multiple>
+  <div class="thumbs" id="galleryThumbs"></div>
 
   <div class="row">
     <button id="saveBtn" type="button">SAVE TO SUPABASE</button>
-    <a class="btn ghost" id="guestLink" href="cards/card-01/index.html" target="_blank" rel="noopener">OPEN GUEST CARD</a>
     <a class="btn ghost" href="index.html">BACK TO STUDIO</a>
   </div>
   <div id="status"></div>
@@ -71,116 +82,187 @@ const SUPABASE_URL = "https://grrnhomwlcwpamgtyhvk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-let existingRowData = {};
 
-const linesToArr = v => String(v || "").split("\n").map(s => s.trim()).filter(Boolean);
-const arrToLines = a => Array.isArray(a) ? a.join("\n") : "";
+let existingData = {};
+let slots = {
+  couple: ["", "", ""],
+  groom: ["", "", ""],
+  bride: ["", "", ""]
+};
+let gallery = [];
+
+function compressImage(file, maxW = 850, quality = 0.7) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const s = Math.min(1, maxW / img.width);
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * s);
+        c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = r.result;
+    };
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+async function uploadOrEncode(file, folder) {
+  const id = ($("inviteId").value.trim().toLowerCase() || "draft");
+  const path = `${id}/${folder}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.jpg`;
+  const compressed = await compressImage(file);
+  try {
+    const blob = await (await fetch(compressed)).blob();
+    const { error } = await sb.storage.from("invitation-media").upload(path, blob, { contentType: "image/jpeg", upsert: true });
+    if (!error) {
+      const { data } = sb.storage.from("invitation-media").getPublicUrl(path);
+      if (data?.publicUrl) return data.publicUrl;
+    }
+  } catch (_) {}
+  return compressed;
+}
+
+function render3Slots(group, boxId) {
+  const arr = slots[group];
+  $(boxId).innerHTML = [0, 1, 2].map(i => `
+    <div class="slot">
+      <img src="${arr[i] || ""}" alt="Photo ${i+1}">
+      <input type="file" accept="image/*" data-slot-group="${group}" data-slot-idx="${i}">
+      <button type="button" class="ghost mini" onclick="clearSlot('${group}',${i})">Remove ${i+1}</button>
+    </div>
+  `).join("");
+  $(boxId).querySelectorAll("input[type=file]").forEach(inp => {
+    inp.addEventListener("change", async e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      $("status").textContent = `Uploading ${group} photo ${Number(inp.dataset.slotIdx)+1}...`;
+      slots[group][Number(inp.dataset.slotIdx)] = await uploadOrEncode(f, group);
+      render3Slots(group, boxId);
+      $("status").textContent = "Photo ready. SAVE TO SUPABASE dabao.";
+    });
+  });
+}
+window.clearSlot = (group, i) => {
+  slots[group][i] = "";
+  render3Slots(group, group + "3Box");
+};
+
+function renderGallery() {
+  $("galleryThumbs").innerHTML = gallery.map((src, i) => `
+    <div class="thumb"><img src="${src}" alt=""><button type="button" onclick="delGallery(${i})">×</button></div>
+  `).join("");
+}
+window.delGallery = i => { gallery.splice(i, 1); renderGallery(); };
+
+$("galleryFiles").addEventListener("change", async e => {
+  const files = [...(e.target.files || [])];
+  if (!files.length) return;
+  $("status").textContent = `Uploading ${files.length} gallery photo(s)...`;
+  for (const f of files) gallery.push(await uploadOrEncode(f, "gallery"));
+  renderGallery();
+  $("status").textContent = "Gallery photos added.";
+  e.target.value = "";
+});
 
 function renderFunctions(list) {
-  const items = Array.isArray(list) && list.length ? list : [
-    { name:"Haldi", date:"", venue:"", map:"", image:"" },
-    { name:"Mehendi", date:"", venue:"", map:"", image:"" },
-    { name:"Sangeet", date:"", venue:"", map:"", image:"" },
-    { name:"Wedding", date:"", venue:"", map:"", image:"" },
-    { name:"Reception", date:"", venue:"", map:"", image:"" }
-  ];
+  const defaults = ["Haldi", "Mehendi", "Sangeet", "Wedding", "Reception"];
+  const items = Array.isArray(list) && list.length ? list : defaults.map(name => ({ name, date:"", venue:"", map:"" }));
   $("functionsBox").innerHTML = items.map((f, i) => `
     <div class="fn-card" data-fn>
-      <strong>Event #${i + 1}</strong>
+      <strong>Event #${i+1}</strong>
       <div class="grid2">
         <div><label>Name</label><input class="fn-name" value="${(f.name||"").replace(/"/g,"&quot;")}"></div>
         <div><label>Date &amp; Time</label><input class="fn-date" value="${(f.date||"").replace(/"/g,"&quot;")}"></div>
         <div><label>Venue</label><input class="fn-venue" value="${(f.venue||"").replace(/"/g,"&quot;")}"></div>
-        <div><label>Google Maps Link</label><input class="fn-map" value="${(f.map||"").replace(/"/g,"&quot;")}"></div>
+        <div><label>Maps Link</label><input class="fn-map" value="${(f.map||"").replace(/"/g,"&quot;")}"></div>
       </div>
-      <label>Image URL</label><input class="fn-img" value="${(f.image||"").replace(/"/g,"&quot;")}">
     </div>
   `).join("");
 }
-
 function readFunctions() {
   return [...document.querySelectorAll("[data-fn]")].map(el => ({
     name: el.querySelector(".fn-name").value.trim(),
     date: el.querySelector(".fn-date").value.trim(),
     venue: el.querySelector(".fn-venue").value.trim(),
-    map: el.querySelector(".fn-map").value.trim(),
-    image: el.querySelector(".fn-img").value.trim()
-  })).filter(f => f.name || f.date || f.venue || f.map || f.image);
+    map: el.querySelector(".fn-map").value.trim()
+  })).filter(f => f.name || f.date || f.venue || f.map);
 }
-
-function syncLinks(id) {
-  const base = location.href.replace(/[^/?#]*([?#].*)?$/, "");
-  const url = base + "cards/card-01/index.html?id=" + encodeURIComponent(id);
-  $("guestLink").href = url;
-  $("guestUrlInput").value = url;
-}
-
-async function loadRecord() {
-  const params = new URLSearchParams(location.search);
-  const id = (params.get("id") || $("inviteId").value || "").trim().toLowerCase();
-  if (!id) { renderFunctions([]); return; }
-  $("inviteId").value = id;
-  syncLinks(id);
-  $("status").textContent = "Loading " + id + "...";
-  const { data, error } = await sb.from("invitations").select("*").eq("id", id).maybeSingle();
-  if (error) { $("status").textContent = "Error: " + error.message; renderFunctions([]); return; }
-  if (!data) { $("status").textContent = "New ID: " + id; renderFunctions([]); return; }
-  existingRowData = data.data || {};
-  $("template").value = data.template || "card-01";
-  $("dateLabel").value = existingRowData.weddingDateLabel || "";
-  $("dateISO").value = existingRowData.weddingDateISO || "";
-  $("cityLabel").value = existingRowData.cityLabel || "";
-  $("groomName").value = existingRowData.groom?.name || "";
-  $("groomParents").value = existingRowData.groom?.parents || "";
-  $("groomBio").value = existingRowData.groom?.bio || "";
-  $("groomPhotos").value = arrToLines(existingRowData.groom?.photos);
-  $("brideName").value = existingRowData.bride?.name || "";
-  $("brideParents").value = existingRowData.bride?.parents || "";
-  $("brideBio").value = existingRowData.bride?.bio || "";
-  $("bridePhotos").value = arrToLines(existingRowData.bride?.photos);
-  $("galleryUrls").value = arrToLines(existingRowData.gallery);
-  $("storyLines").value = arrToLines(existingRowData.story);
-  renderFunctions(existingRowData.functions);
-  $("status").textContent = "Loaded full record for " + id;
-}
-
 $("addFnBtn").addEventListener("click", () => {
   const cur = readFunctions();
-  cur.push({ name:"", date:"", venue:"", map:"", image:"" });
+  cur.push({ name:"", date:"", venue:"", map:"" });
   renderFunctions(cur);
 });
 
+async function loadRecord() {
+  const id = (new URLSearchParams(location.search).get("id") || $("inviteId").value || "").trim().toLowerCase();
+  render3Slots("couple", "couple3Box");
+  render3Slots("groom", "groom3Box");
+  render3Slots("bride", "bride3Box");
+  renderFunctions([]);
+  if (!id) return;
+  $("inviteId").value = id;
+  $("status").textContent = "Loading " + id + "...";
+  const { data, error } = await sb.from("invitations").select("*").eq("id", id).maybeSingle();
+  if (error) { $("status").textContent = "Error: " + error.message; return; }
+  if (!data) { $("status").textContent = "New ID: " + id; return; }
+
+  existingData = data.data || {};
+  $("template").value = data.template || "card-01";
+  $("groomName").value = existingData.groom?.name || "";
+  $("brideName").value = existingData.bride?.name || "";
+  $("dateLabel").value = existingData.weddingDateLabel || "";
+  $("venue").value = existingData.cityLabel || "";
+
+  const cArr = existingData.couplePhotos || [];
+  const gArr = existingData.groom?.photos || [];
+  const bArr = existingData.bride?.photos || [];
+  slots.couple = [cArr[0]||"", cArr[1]||"", cArr[2]||""];
+  slots.groom = [gArr[0]||"", gArr[1]||"", gArr[2]||""];
+  slots.bride = [bArr[0]||"", bArr[1]||"", bArr[2]||""];
+  gallery = Array.isArray(existingData.gallery) ? [...existingData.gallery] : [];
+
+  const story = Array.isArray(existingData.story) ? existingData.story : [];
+  $("storyMeet").value = existingData.storyMeet || story[0] || "";
+  $("storyChai").value = existingData.storyChai || story[1] || "";
+  $("storyProposal").value = existingData.storyProposal || story[2] || "";
+  $("storyExtra").value = story.slice(3).join("\n");
+
+  render3Slots("couple", "couple3Box");
+  render3Slots("groom", "groom3Box");
+  render3Slots("bride", "bride3Box");
+  renderGallery();
+  renderFunctions(existingData.functions);
+  $("status").textContent = "Loaded " + id;
+}
+
 $("saveBtn").addEventListener("click", async () => {
   const id = $("inviteId").value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-");
-  if (!id) { $("status").textContent = "Invite ID zaroori hai."; return; }
-  $("inviteId").value = id;
-  syncLinks(id);
+  if (!id) { $("status").textContent = "Invite ID daalo."; return; }
+  const extra = $("storyExtra").value.split("\n").map(s => s.trim()).filter(Boolean);
+  const story = [$("storyMeet").value.trim(), $("storyChai").value.trim(), $("storyProposal").value.trim(), ...extra].filter(Boolean);
+
   const payload = {
     id,
     template: $("template").value.trim() || "card-01",
     data: {
-      ...existingRowData,
+      ...existingData,
       inviteId: id,
       weddingDateLabel: $("dateLabel").value.trim(),
-      weddingDateISO: $("dateISO").value.trim(),
-      cityLabel: $("cityLabel").value.trim(),
-      groom: {
-        ...(existingRowData.groom || {}),
-        name: $("groomName").value.trim(),
-        parents: $("groomParents").value.trim(),
-        bio: $("groomBio").value.trim(),
-        photos: linesToArr($("groomPhotos").value)
-      },
-      bride: {
-        ...(existingRowData.bride || {}),
-        name: $("brideName").value.trim(),
-        parents: $("brideParents").value.trim(),
-        bio: $("brideBio").value.trim(),
-        photos: linesToArr($("bridePhotos").value)
-      },
+      cityLabel: $("venue").value.trim(),
+      couplePhotos: slots.couple.filter(Boolean),
+      groom: { ...(existingData.groom || {}), name: $("groomName").value.trim(), photos: slots.groom.filter(Boolean) },
+      bride: { ...(existingData.bride || {}), name: $("brideName").value.trim(), photos: slots.bride.filter(Boolean) },
+      story,
+      storyMeet: $("storyMeet").value.trim(),
+      storyChai: $("storyChai").value.trim(),
+      storyProposal: $("storyProposal").value.trim(),
       functions: readFunctions(),
-      gallery: linesToArr($("galleryUrls").value),
-      story: linesToArr($("storyLines").value)
+      gallery
     }
   };
   $("status").textContent = "Saving...";
@@ -189,7 +271,7 @@ $("saveBtn").addEventListener("click", async () => {
   const order = JSON.parse(localStorage.getItem("svs_pos1_order") || "[]").filter(x => x !== id);
   order.unshift(id);
   localStorage.setItem("svs_pos1_order", JSON.stringify(order.slice(0, 50)));
-  $("status").textContent = "Saved full record at Position #1: " + id;
+  $("status").textContent = "Saved complete record at Position #1: " + id;
 });
 
 loadRecord();
