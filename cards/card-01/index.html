@@ -111,8 +111,8 @@
   <!-- Gold Dust Canvas -->
   <canvas id="petalCanvas" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] pointer-events-none z-20"></canvas>
 
-  <!-- Main Container -->
-  <main id="mainContent" class="relative w-full max-w-[480px] min-h-screen bg-[#1a0305] jaali-bg opacity-0 transition-opacity duration-1000 pb-20">
+  <!-- Main Container (100% Clean Guest View — No Edit Button) -->
+  <main id="mainContent" class="relative w-full max-w-[480px] min-h-screen bg-[#1a0305] jaali-bg opacity-0 transition-opacity duration-1000 pb-24">
     <!-- 1. HERO -->
     <section class="min-h-[88vh] flex flex-col justify-between items-center text-center px-6 py-12">
       <div>
@@ -231,28 +231,14 @@
     </section>
   </main>
     <script>
-    function openRoyalDoors() {
-      var gate = document.getElementById('gateOverlay');
-      var seal = document.getElementById('openSealBtn');
-      var main = document.getElementById('mainContent');
-      if (seal) { seal.style.opacity = '0'; seal.style.pointerEvents = 'none'; }
-      if (gate) gate.classList.add('gate-open');
-      if (main) main.classList.remove('opacity-0');
-      setTimeout(function() {
-        if (gate) {
-          gate.style.opacity = '0';
-          gate.style.transition = 'opacity 0.8s ease';
-          setTimeout(function() { gate.style.display = 'none'; }, 800);
-        }
-      }, 1900);
-    }
+    var STORAGE_KEY = 'SVS_CARD_01_DATA_V1';
 
     function makeSvgPortrait(label) {
       var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='480' viewBox='0 0 360 480'><rect width='360' height='480' fill='#260407'/><circle cx='180' cy='180' r='70' fill='#d4af37' fill-opacity='0.22' stroke='#d4af37' stroke-width='2'/><path d='M90 420 C90 310 270 310 270 420' fill='#d4af37' fill-opacity='0.18' stroke='#d4af37' stroke-width='2'/><text x='180' y='455' fill='#f3e5ab' font-family='serif' font-size='20' text-anchor='middle'>" + label + "</text></svg>";
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    var cfg = {
+    var DEFAULT_CFG = {
       inviteId: 'SVS-DEMO01',
       weddingDateISO: '2027-02-14T19:00',
       weddingDateLabel: 'Sunday, 14th February 2027',
@@ -284,27 +270,58 @@
       gallery: [makeSvgPortrait('Memory 1'), makeSvgPortrait('Memory 2'), makeSvgPortrait('Memory 3'), makeSvgPortrait('Memory 4')]
     };
 
+    var cfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) cfg = JSON.parse(saved);
+    } catch (e) {}
+
     var groomIdx = 0, brideIdx = 0;
 
+    function openRoyalDoors() {
+      var gate = document.getElementById('gateOverlay');
+      var seal = document.getElementById('openSealBtn');
+      var main = document.getElementById('mainContent');
+      if (seal) { seal.style.opacity = '0'; seal.style.pointerEvents = 'none'; }
+      if (gate) gate.classList.add('gate-open');
+      if (main) main.classList.remove('opacity-0');
+      setTimeout(function() {
+        if (gate) {
+          gate.style.opacity = '0';
+          gate.style.transition = 'opacity 0.8s ease';
+          setTimeout(function() { gate.style.display = 'none'; }, 800);
+        }
+      }, 1900);
+    }
+
     function changeCoupleSlide(who, dir) {
-      if (who === 'groom') {
+      if (who === 'groom' && cfg.groom.photos.length) {
         groomIdx = (groomIdx + dir + cfg.groom.photos.length) % cfg.groom.photos.length;
         document.getElementById('groomPhoto').src = cfg.groom.photos[groomIdx];
-      } else {
+      } else if (cfg.bride.photos.length) {
         brideIdx = (brideIdx + dir + cfg.bride.photos.length) % cfg.bride.photos.length;
         document.getElementById('bridePhoto').src = cfg.bride.photos[brideIdx];
       }
     }
 
     function populateInvitation() {
+      var gFirst = (cfg.groom.name || 'Groom').split(' ')[0];
+      var bFirst = (cfg.bride.name || 'Bride').split(' ')[0];
+      document.getElementById('gateCoupleNames').textContent = gFirst + ' & ' + bFirst;
+      document.getElementById('heroGroom').textContent = gFirst;
+      document.getElementById('heroBride').textContent = bFirst;
+      document.getElementById('heroDate').textContent = cfg.weddingDateLabel;
+      document.getElementById('heroCity').textContent = cfg.cityLabel;
+
       document.getElementById('groomName').textContent = cfg.groom.name;
       document.getElementById('groomParents').textContent = cfg.groom.parents;
       document.getElementById('groomBio').textContent = cfg.groom.bio;
-      document.getElementById('groomPhoto').src = cfg.groom.photos[0];
+      document.getElementById('groomPhoto').src = cfg.groom.photos[groomIdx] || cfg.groom.photos[0];
+
       document.getElementById('brideName').textContent = cfg.bride.name;
       document.getElementById('brideParents').textContent = cfg.bride.parents;
       document.getElementById('brideBio').textContent = cfg.bride.bio;
-      document.getElementById('bridePhoto').src = cfg.bride.photos[0];
+      document.getElementById('bridePhoto').src = cfg.bride.photos[brideIdx] || cfg.bride.photos[0];
 
       document.getElementById('story-container').innerHTML = cfg.story.map(function(s) {
         return '<div class="royal-card rounded-xl p-4"><span class="text-[10px] tracking-[0.2em] text-[#d4af37] font-bold uppercase">' + s.year + '</span><h4 class="font-serif text-lg text-white font-semibold mt-0.5">' + s.title + '</h4><p class="text-xs text-[#f3e5ab]/75 mt-1">' + s.desc + '</p></div>';
@@ -313,13 +330,13 @@
       document.getElementById('functions-container').innerHTML = cfg.functions.map(function(fn) {
         return '<div class="royal-card rounded-xl p-3.5 flex items-center gap-3.5">' +
           '<div class="w-20 h-20 shrink-0 rounded-lg overflow-hidden border border-[#d4af37]/50 bg-[#260407] shadow-md">' +
-          '<img src="' + fn.image + '" alt="' + fn.name + '" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=\'https://placehold.co/160x160/260407/d4af37?text=' + encodeURIComponent(fn.name) + '\'" />' +
+          '<img src="' + (fn.image || '') + '" alt="' + fn.name + '" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=\'https://placehold.co/160x160/260407/d4af37?text=' + encodeURIComponent(fn.name || 'Event') + '\'" />' +
           '</div>' +
           '<div class="flex-1 flex flex-col gap-1 min-w-0">' +
           '<h4 class="font-serif text-lg gold-text font-bold leading-tight">' + fn.name + '</h4>' +
           '<p class="text-[11px] text-[#f3e5ab]">' + fn.date + '</p>' +
           '<p class="text-[11px] text-[#fdf8ec]/75 truncate">' + fn.venue + '</p>' +
-          '<a href="' + fn.map + '" target="_blank" rel="noopener" class="mt-1.5 inline-flex items-center gap-1.5 self-start text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-[#d4af37]/50 text-[#d4af37]">View On Map</a>' +
+          (fn.map ? '<a href="' + fn.map + '" target="_blank" rel="noopener" class="mt-1.5 inline-flex items-center gap-1.5 self-start text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-[#d4af37]/50 text-[#d4af37]">View On Map</a>' : '') +
           '</div></div>';
       }).join('');
 
