@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="emerald">
 <head>
@@ -28,7 +27,7 @@
     html[data-theme="pastel"]   { --bg: #f7f2ed; --bg-elev: #ffffff; --surface: rgba(255,255,255,0.9); --text: #2f2320; --muted: #6e5953; --gold: #b07d4f; --accent: #8d3b4c; --border: rgba(176,125,79,0.32); }
     html[data-theme="redpalace"]{ --bg: #2d070e; --bg-elev: #450b16; --surface: rgba(69,11,22,0.86); --text: #fff5e6; --muted: #e8c89b; --gold: #f0c75e; --accent: #b81d37; --border: rgba(240,199,94,0.42); }
     html[data-theme="classic"]  { --bg: #1d140e; --bg-elev: #2e2017; --surface: rgba(46,32,23,0.86); --text: #fbf3e4; --muted: #d9c2a3; --gold: #d8ad46; --accent: #8f1d2c; --border: rgba(216,173,70,0.36); }
-        *, *::before, *::after { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -43,7 +42,6 @@
     .wrap { width: min(1080px, 92vw); margin: 0 auto; }
     section { padding: 64px 0; }
 
-    /* 18-Fold 3D Velvet Curtain Overlay */
     #curtainStage {
       position: fixed; inset: 0; z-index: 999;
       display: flex; align-items: center; justify-content: center;
@@ -69,7 +67,7 @@
     }
     .seal-btn:hover { transform: scale(1.05); }
     .seal-btn.breaking { transform: scale(1.35); opacity: 0; }
-        .topbar {
+    .topbar {
       position: sticky; top: 0; z-index: 50;
       backdrop-filter: blur(12px);
       background: var(--surface);
@@ -140,7 +138,7 @@
       <div class="theme-pills" id="themePills"></div>
       <div class="actions-row" style="margin:0;">
         <button class="btn" id="replayCurtainBtn" type="button">Replay Curtain</button>
-        <button class="btn btn-gold" id="openShareBtn" type="button">Share & QR</button>
+        <button class="btn btn-gold" id="openShareBtn" type="button">Share &amp; QR</button>
       </div>
     </div>
   </header>
@@ -177,7 +175,8 @@
         </article>
       </div>
     </section>
-        <section>
+
+    <section>
       <h2 class="font-display" style="text-align:center;color:var(--gold);margin-bottom:24px;">Our Story</h2>
       <div class="timeline" id="storyList"></div>
     </section>
@@ -257,21 +256,32 @@
       weddingIso: "2027-02-14T19:00:00+05:30",
       dateLabel: "14 February 2027 • Ujjain, Madhya Pradesh",
       filmUrl: "",
-      groom: { name: "Aarav Sharma", parents: "Son of Shri Rajesh & Smt. Sunita Sharma", bio: "Grounded in tradition and warmth, bringing quiet grace to every celebration.", photo: "./assets/card-02/groom.jpg" },
-      bride: { name: "Ananya Verma", parents: "Daughter of Shri Vikram & Smt. Meera Verma", bio: "Radiant in heritage and poise, turning every moment into a timeless memory.", photo: "./assets/card-02/bride.jpg" },
+      groom: {
+        name: "Aarav Sharma",
+        parents: "Son of Shri Rajesh & Smt. Sunita Sharma",
+        bio: "Grounded in tradition and warmth, bringing quiet grace to every celebration.",
+        photo: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80"
+      },
+      bride: {
+        name: "Ananya Verma",
+        parents: "Daughter of Shri Vikram & Smt. Meera Verma",
+        bio: "Radiant in heritage and poise, turning every moment into a timeless memory.",
+        photo: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80"
+      },
       story: [
         { year: "First Glance", text: "A quiet family introduction that turned into hours of effortless conversation." },
         { year: "The Proposal", text: "Under palace lanterns, two families blessed a promise for a lifetime." }
       ],
       functions: [
-        { name: "Haldi", date: "2027-02-13T10:00:00+05:30", label: "13 Feb • 10:00 AM", venue: "Courtyard Mandap", dress: "Marigold Yellow", swatch: "#eab308", image: "./assets/card-02/haldi.jpg", map: "https://maps.google.com/?q=Ujjain" },
-        { name: "Mehendi", date: "2027-02-13T16:00:00+05:30", label: "13 Feb • 4:00 PM", venue: "Heritage Lawn", dress: "Emerald Green", swatch: "#15803d", image: "./assets/card-02/mehendi.jpg", map: "https://maps.google.com/?q=Ujjain" },
-        { name: "Sangeet", date: "2027-02-13T20:00:00+05:30", label: "13 Feb • 8:00 PM", venue: "Grand Durbar Hall", dress: "Midnight & Gold", swatch: "#1e3a8a", image: "./assets/card-02/sangeet.jpg", map: "https://maps.google.com/?q=Ujjain" },
-        { name: "Wedding", date: "2027-02-14T19:00:00+05:30", label: "14 Feb • 7:00 PM", venue: "Royal Palace Mandap", dress: "Crimson & Ivory", swatch: "#991b1b", image: "./assets/card-02/wedding.jpg", map: "https://maps.google.com/?q=Ujjain" },
-        { name: "Reception", date: "2027-02-15T19:30:00+05:30", label: "15 Feb • 7:30 PM", venue: "Starlight Terrace", dress: "Champagne Couture", swatch: "#d4af37", image: "./assets/card-02/reception.jpg", map: "https://maps.google.com/?q=Ujjain" }
+        { name: "Haldi", date: "2027-02-13T10:00:00+05:30", label: "13 Feb • 10:00 AM", venue: "Courtyard Mandap", dress: "Marigold Yellow", swatch: "#eab308", image: "https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?auto=format&fit=crop&w=900&q=80", map: "https://maps.google.com/?q=Ujjain" },
+        { name: "Mehendi", date: "2027-02-13T16:00:00+05:30", label: "13 Feb • 4:00 PM", venue: "Heritage Lawn", dress: "Emerald Green", swatch: "#15803d", image: "https://images.unsplash.com/photo-1595407756034-5429145a33a5?auto=format&fit=crop&w=900&q=80", map: "https://maps.google.com/?q=Ujjain" },
+        { name: "Sangeet", date: "2027-02-13T20:00:00+05:30", label: "13 Feb • 8:00 PM", venue: "Grand Durbar Hall", dress: "Midnight & Gold", swatch: "#1e3a8a", image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80", map: "https://maps.google.com/?q=Ujjain" },
+        { name: "Wedding", date: "2027-02-14T19:00:00+05:30", label: "14 Feb • 7:00 PM", venue: "Royal Palace Mandap", dress: "Crimson & Ivory", swatch: "#991b1b", image: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80", map: "https://maps.google.com/?q=Ujjain" },
+        { name: "Reception", date: "2027-02-15T19:30:00+05:30", label: "15 Feb • 7:30 PM", venue: "Starlight Terrace", dress: "Champagne Couture", swatch: "#d4af37", image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80", map: "https://maps.google.com/?q=Ujjain" }
       ]
     };
-          let STATE = structuredClone(DEFAULT_DATA);
+
+    let STATE = structuredClone(DEFAULT_DATA);
     const params = new URLSearchParams(location.search);
     const INVITE_ID = (params.get("id") || "").trim();
 
