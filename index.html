@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
   --bg:#170910;--panel:#26121c;--gold:#d9b879;--gold2:#f5dfb2;
@@ -114,7 +116,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif}
 .preview-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .preview-inner{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 10px}
 .preview.frame-arch .preview-inner{padding-top:34px}
-.crest-box{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid currentColor;border-radius:999px;font-size:11px;letter-spacing:2.5px}
+  .crest-box{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid currentColor;border-radius:999px;font-size:11px;letter-spacing:2.5px}
 .card-tagline{font:10px "DM Sans",sans-serif;letter-spacing:3.2px;text-transform:uppercase;margin:6px 0 2px}
 .photo-vignette{display:none;width:118px;height:118px;border-radius:50%;object-fit:cover;border:2px solid currentColor;box-shadow:0 8px 24px #0005;margin:6px auto}
 .photo-vignette.square{width:190px;height:122px;border-radius:6px}
@@ -160,6 +162,21 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
   .panel{padding:17px}.hero{min-height:520px}.preview-actions{grid-template-columns:1fr}
   .preview{padding:24px 16px}.preview-inner{padding:8px 4px}
 }
+
+.saved-section{background:#1b0c14;border-block:1px solid var(--line)}
+.saved-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.saved-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.saved-card{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:4px;display:flex;flex-direction:column;gap:10px;position:relative}
+.saved-card.pos-1{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),0 10px 26px #0007}
+.pos-pill{display:inline-flex;align-items:center;gap:6px;font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:#24101a;background:linear-gradient(135deg,var(--gold2),var(--gold));padding:4px 9px;border-radius:999px;font-weight:700;align-self:flex-start}
+.saved-card h3{margin:0;font-size:24px;color:var(--gold2)}
+.saved-meta{font-size:11px;color:var(--muted);line-height:1.6}
+.saved-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.saved-actions .wide{grid-column:1/-1}
+.saved-empty{background:var(--panel);border:1px dashed var(--line);padding:26px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:900px){.saved-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.saved-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -169,6 +186,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
 <nav id="nav">
   <a href="#home">HOME</a>
   <a href="#templates">12 AI CARDS</a>
+  <a href="#saved-cards">SAVED CARDS</a>
   <a href="#packages">PACKAGES</a>
   <a href="#create">STUDIO</a>
   <a href="#events">EVENTS</a>
@@ -213,6 +231,25 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
   <div class="grid" id="cardGrid"></div>
 </div></section>
 
+
+<section class="section saved-section" id="saved-cards"><div class="wrap">
+  <div class="heading">
+    <div class="eyebrow">SUPABASE CLOUD HUB</div>
+    <h2>Saved Cards (Position 1 First)</h2>
+    <div class="line"></div>
+    <p>Newly saved or updated invitations from Supabase automatically appear at Position #1 with direct Edit and Guest Link actions.</p>
+  </div>
+  <div class="saved-toolbar">
+    <div class="hint" id="savedStatus">Connecting to Supabase invitations...</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn small ghost" type="button" id="refreshSavedBtn">REFRESH LIST</button>
+      <a class="btn small" href="editor.html">OPEN FULL EDITOR</a>
+    </div>
+  </div>
+  <div class="saved-grid" id="savedCardsGrid">
+    <div class="saved-empty">Loading saved cards...</div>
+  </div>
+</div></section>
 <section class="section dark" id="packages"><div class="wrap">
   <div class="heading"><div class="eyebrow">MADE FOR YOUR MOMENT</div><h2>Choose Your Experience</h2><div class="line"></div></div>
   <div class="packages">
@@ -231,6 +268,10 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
   <div class="layout">
     <div class="panel">
       <h3>Personalise Your Card</h3>
+      <div class="row2">
+        <div class="field"><label for="inviteSlug">INVITATION ID (FOR GUEST LINK)</label><input id="inviteSlug" placeholder="e.g. rahul-priya"></div>
+        <div class="field"><label for="cardTemplate">CARD TEMPLATE</label><input id="cardTemplate" value="card-01" readonly></div>
+      </div>
       <div class="row2">
         <div class="field"><label for="presetSelect">AI CARD PRESET (1–12)</label><select id="presetSelect"></select></div>
         <div class="field"><label for="frameSelect">FRAME STYLE</label><select id="frameSelect">
@@ -274,6 +315,10 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <button class="btn" id="updateBtn">UPDATE PREVIEW</button>
         <button class="btn ghost" id="sampleBtn" type="button">FILL SAMPLE DATA</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+        <button class="btn" id="saveSupabaseBtn" type="button">SAVE TO SUPABASE (#1)</button>
+        <a class="btn ghost" id="editInEditorBtn" href="editor.html">EDIT IN EDITOR</a>
       </div>
     </div>
 
@@ -347,7 +392,6 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
     <iframe id="mapFrame" title="Wedding venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=India&output=embed"></iframe>
   </div>
 </div></section>
-
 <section class="section" id="contact"><div class="wrap">
   <div class="heading"><div class="eyebrow">BE PART OF OUR CELEBRATION</div><h2>Guest RSVP</h2><div class="line"></div></div>
   <div class="rsvp">
@@ -362,11 +406,10 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
   </div>
 </div></section>
 </main>
-
 <footer><div class="wrap">
   <div class="footergrid">
     <div><div class="logo">Shubh Vivah<small>WEDDING INVITATION STUDIO</small></div><p>4:5 editorial wedding invitation designs crafted for modern couples.</p></div>
-    <div><h3>Explore</h3><p><a href="#templates">12 AI Cards</a><br><a href="#packages">Packages</a><br><a href="#create">Card Studio</a></p></div>
+    <div><h3>Explore</h3><p><a href="#templates">12 AI Cards</a><br><a href="#saved-cards">Saved Cards</a><br><a href="#packages">Packages</a><br><a href="#create">Card Studio</a><br><a href="editor.html">Card Editor</a></p></div>
     <div><h3>Connect</h3><p><a href="#contact">Guest RSVP</a><br><a href="#events">Wedding Details</a></p></div>
   </div>
   <div class="copy">© 2026 Shubh Vivah Studio. Made with love.</div>
@@ -450,7 +493,7 @@ function renderCardGrid(filter = "All"){
           <p>${escapeHTML(p.tagline)}</p>
         </div>
       </div>
-      <div class="info">
+            <div class="info">
         <div class="badge">SLOT #${slotLabel} • ${escapeHTML(p.category)}</div>
         <h3>${escapeHTML(p.name)}</h3>
         <p>${escapeHTML(p.message.slice(0, 62))}...</p>
@@ -590,9 +633,7 @@ function buildCardHTML(data){
   const ev = data.eventsDetail ? `<div style="margin-top:12px;padding:8px 12px;border-top:1px solid currentColor;border-bottom:1px solid currentColor;font-size:12px;white-space:pre-wrap">${escapeHTML(data.eventsDetail)}</div>` : "";
   const bgStyle = aiCardStatus[currentPreset.id] ? `background:url('${escapeHTML(currentPreset.aiCard)}') center/cover` : `background:${escapeHTML(currentPreset.bg)}`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(data.bride)} weds ${escapeHTML(data.groom)}</title></head><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#14080e;padding:24px;font-family:Georgia,serif"><article style="width:min(440px,100%);aspect-ratio:4/5;padding:38px 26px;${bgStyle};color:#f8dfb0;border:3px double currentColor;display:flex;flex-direction:column;justify-content:space-between;text-align:center"><div><div style="font-size:12px;letter-spacing:3px">${escapeHTML(data.symbol)} ${escapeHTML(makeMonogram(data.bride,data.groom))}</div><div style="font-size:10px;letter-spacing:3px;margin-top:8px">${escapeHTML(data.tagline)}</div></div><div>${photo}<h1 style="margin:6px 0;font-weight:500">${escapeHTML(data.bride)}</h1><div style="font-style:italic;opacity:.85">weds</div><h1 style="margin:6px 0;font-weight:500">${escapeHTML(data.groom)}</h1><p style="line-height:1.8">${escapeHTML(data.message)}</p><p>${escapeHTML(data.date)}</p><p>${escapeHTML(data.venue)}</p>${ev}</div><div style="font-style:italic">${escapeHTML(data.closing)}</div></article></body></html>`;
-}
-
-$("downloadBtn").addEventListener("click", () => {
+}$("downloadBtn").addEventListener("click", () => {
   const data = updatePreview();
   const blob = new Blob([buildCardHTML(data)], { type:"text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -658,6 +699,190 @@ populatePresetSelect();
 renderCardGrid("All");
 selectPreset(CARD_PRESETS[0].id, false);
 checkAiCards();
+
+const SUPABASE_URL = "https://grrnhomwlcwpamgtyhvk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM";
+const sb = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
+
+function slugifyInviteId(raw){
+  return String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+function getGuestCardUrl(id){
+  const base = window.location.href.replace(/[^/?#]*([?#].*)?$/, "");
+  return base + "cards/card-01/index.html?id=" + encodeURIComponent(id);
+}
+
+function getEditorCardUrl(id){
+  const base = window.location.href.replace(/[^/?#]*([?#].*)?$/, "");
+  return base + "editor.html" + (id ? "?id=" + encodeURIComponent(id) : "");
+}
+
+function syncEditorLink(){
+  const slug = slugifyInviteId($("inviteSlug")?.value);
+  const btn = $("editInEditorBtn");
+  if(btn) btn.href = getEditorCardUrl(slug);
+}
+
+function orderCardsPositionOne(rows){
+  const list = Array.isArray(rows) ? rows.slice() : [];
+  const localOrder = JSON.parse(localStorage.getItem("svs_pos1_order") || "[]");
+  list.sort((a, b) => {
+    const aIdx = localOrder.indexOf(a.id);
+    const bIdx = localOrder.indexOf(b.id);
+    if(aIdx !== -1 || bIdx !== -1){
+      if(aIdx === -1) return 1;
+      if(bIdx === -1) return -1;
+      return aIdx - bIdx;
+    }
+    const aTime = Date.parse(a.updated_at || a.created_at || 0) || 0;
+    const bTime = Date.parse(b.updated_at || b.created_at || 0) || 0;
+    return bTime - aTime;
+  });
+  return list;
+}
+
+function promoteToPositionOne(id){
+  const current = JSON.parse(localStorage.getItem("svs_pos1_order") || "[]").filter(x => x !== id);
+  current.unshift(id);
+  localStorage.setItem("svs_pos1_order", JSON.stringify(current.slice(0, 50)));
+}
+
+function renderSavedCards(rows){
+  const grid = $("savedCardsGrid");
+  const status = $("savedStatus");
+  if(!grid) return;
+  const ordered = orderCardsPositionOne(rows);
+  if(!ordered.length){
+    grid.innerHTML = '<div class="saved-empty">No saved cards found in Supabase yet. Save a card above or in editor.html.</div>';
+    if(status) status.textContent = "0 saved cards in Supabase.";
+    return;
+  }
+  if(status) status.textContent = ordered.length + " saved card(s) • Top card is Position #1.";
+  grid.innerHTML = ordered.map((row, idx) => {
+    const pos = idx + 1;
+    const data = row.data || {};
+    const groom = data.groom?.name || data.groomName || "Groom";
+    const bride = data.bride?.name || data.brideName || "Bride";
+    const dateLabel = data.weddingDateLabel || data.weddingDateISO || "Date TBA";
+    const cityLabel = data.cityLabel || data.venue || "Venue TBA";
+    const guestUrl = getGuestCardUrl(row.id);
+    const editUrl = getEditorCardUrl(row.id);
+    return `<article class="saved-card${pos === 1 ? " pos-1" : ""}">
+      <span class="pos-pill">Position #${pos}${pos === 1 ? " • Featured" : ""}</span>
+      <h3>${escapeHTML(groom)} &amp; ${escapeHTML(bride)}</h3>
+      <div class="saved-meta">
+        <strong>ID:</strong> ${escapeHTML(row.id)}<br>
+        <strong>Template:</strong> ${escapeHTML(row.template || "card-01")}<br>
+        <strong>Date:</strong> ${escapeHTML(dateLabel)}<br>
+        <strong>Venue:</strong> ${escapeHTML(cityLabel)}
+      </div>
+      <div class="saved-actions">
+        <a class="btn small" href="${escapeHTML(guestUrl)}" target="_blank" rel="noopener">OPEN GUEST</a>
+        <a class="btn small ghost" href="${escapeHTML(editUrl)}">EDIT CARD</a>
+        <button class="btn small ghost wide" type="button" data-copy-link="${escapeHTML(guestUrl)}">COPY GUEST LINK</button>
+      </div>
+    </article>`;
+  }).join("");
+    grid.querySelectorAll("[data-copy-link]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const link = btn.dataset.copyLink;
+      try{ await navigator.clipboard.writeText(link); notify("Guest link copied!"); }
+      catch(e){ notify("Link: " + link); }
+    });
+  });
+}
+
+async function loadSavedCardsFromSupabase(){
+  const status = $("savedStatus");
+  if(!sb){
+    if(status) status.textContent = "Supabase SDK not loaded.";
+    return;
+  }
+  if(status) status.textContent = "Loading saved cards from Supabase...";
+  const res = await sb.from("invitations").select("*").limit(30);
+  if(res.error){
+    if(status) status.textContent = "Supabase error: " + res.error.message;
+    return;
+  }
+  renderSavedCards(res.data || []);
+}
+
+async function saveStudioCardToSupabase(){
+  if(!sb){ notify("Supabase client unavailable."); return; }
+  const d = updatePreview();
+  const rawSlug = $("inviteSlug")?.value || (d.groom + "-" + d.bride);
+  const id = slugifyInviteId(rawSlug) || ("svs-" + Date.now().toString(36));
+  if($("inviteSlug")) $("inviteSlug").value = id;
+  syncEditorLink();
+
+  const payload = {
+    id,
+    template: currentPreset.id || "card-01",
+    data: {
+      inviteId: id,
+      weddingDateISO: $("weddingDate")?.value || "2027-02-14T19:00",
+      weddingDateLabel: d.date,
+      cityLabel: d.venue,
+      groom: {
+        name: d.groom,
+        parents: "",
+        bio: d.message,
+        photos: uploadedPhotoData ? [uploadedPhotoData] : []
+      },
+      bride: {
+        name: d.bride,
+        parents: "",
+        bio: d.closing,
+        photos: uploadedPhotoData ? [uploadedPhotoData] : []
+      },
+      story: [],
+      functions: d.eventsDetail ? [{ name: "Schedule", date: d.date, venue: d.venue, map: getMapUrl(), image: "" }] : [],
+      gallery: uploadedPhotoData ? [uploadedPhotoData] : []
+    }
+  };
+
+  const btn = $("saveSupabaseBtn");
+  if(btn){ btn.disabled = true; btn.textContent = "SAVING..."; }
+  const res = await sb.from("invitations").upsert(payload);
+  if(btn){ btn.disabled = false; btn.textContent = "SAVE TO SUPABASE (#1)"; }
+
+  if(res.error){
+    notify("Save failed: " + res.error.message);
+    return;
+  }
+  promoteToPositionOne(id);
+  notify("Saved at Position #1: " + id);
+  await loadSavedCardsFromSupabase();
+}
+
+$("inviteSlug")?.addEventListener("input", syncEditorLink);
+$("saveSupabaseBtn")?.addEventListener("click", saveStudioCardToSupabase);
+$("refreshSavedBtn")?.addEventListener("click", loadSavedCardsFromSupabase);
+
+// Support ?id= on main website too so direct links load into preview/editor link
+(async function initSupabaseHub(){
+  const params = new URLSearchParams(window.location.search);
+  const queryId = slugifyInviteId(params.get("id"));
+  if(queryId && $("inviteSlug")) $("inviteSlug").value = queryId;
+  syncEditorLink();
+  await loadSavedCardsFromSupabase();
+  if(queryId && sb){
+    const res = await sb.from("invitations").select("data").eq("id", queryId).single();
+    if(res.data && res.data.data){
+      const data = res.data.data;
+            if($("groom")) $("groom").value = data.groom?.name || "";
+      if($("bride")) $("bride").value = data.bride?.name || "";
+      if($("venue")) $("venue").value = data.cityLabel || "";
+      if($("weddingDate") && data.weddingDateISO) $("weddingDate").value = String(data.weddingDateISO).slice(0, 16);
+      updatePreview();
+    }
+  }
+})();
 </script>
 </body>
 </html>
+
+  
