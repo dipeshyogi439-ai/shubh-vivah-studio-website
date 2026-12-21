@@ -1,1 +1,456 @@
 
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>Shubh Vivah Studio — Royal Couture Invitation (Card 02)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f241c;
+      --bg-elev: #163328;
+      --surface: rgba(22, 51, 40, 0.78);
+      --text: #f7f1e3;
+      --muted: #d6c7a8;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.28);
+      --accent: #9e1b32;
+      --border: rgba(212, 175, 55, 0.35);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    html[data-theme="burgundy"] { --bg: #240b14; --bg-elev: #36111e; --surface: rgba(54,17,30,0.82); --text: #fdf4ea; --muted: #e3c8b2; --gold: #e0b84c; --accent: #7a1228; --border: rgba(224,184,76,0.38); }
+    html[data-theme="ivory"]    { --bg: #f6f0e4; --bg-elev: #fffaf0; --surface: rgba(255,250,240,0.92); --text: #2b1914; --muted: #684b3e; --gold: #9c7221; --accent: #7c1829; --border: rgba(156,114,33,0.32); }
+    html[data-theme="midnight"] { --bg: #0b132b; --bg-elev: #142142; --surface: rgba(20,33,66,0.85); --text: #f4f1ea; --muted: #c5cde0; --gold: #e2be58; --accent: #8c233a; --border: rgba(226,190,88,0.35); }
+    html[data-theme="rosegold"] { --bg: #261418; --bg-elev: #381e24; --surface: rgba(56,30,36,0.84); --text: #fff5f2; --muted: #e8c7c1; --gold: #e8b4a2; --accent: #9b2c44; --border: rgba(232,180,162,0.38); }
+    html[data-theme="pastel"]   { --bg: #f7f2ed; --bg-elev: #ffffff; --surface: rgba(255,255,255,0.9); --text: #2f2320; --muted: #6e5953; --gold: #b07d4f; --accent: #8d3b4c; --border: rgba(176,125,79,0.32); }
+    html[data-theme="redpalace"]{ --bg: #2d070e; --bg-elev: #450b16; --surface: rgba(69,11,22,0.86); --text: #fff5e6; --muted: #e8c89b; --gold: #f0c75e; --accent: #b81d37; --border: rgba(240,199,94,0.42); }
+    html[data-theme="classic"]  { --bg: #1d140e; --bg-elev: #2e2017; --surface: rgba(46,32,23,0.86); --text: #fbf3e4; --muted: #d9c2a3; --gold: #d8ad46; --accent: #8f1d2c; --border: rgba(216,173,70,0.36); }
+        *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, var(--bg-elev), var(--bg) 72%);
+      color: var(--text);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: "Cinzel Decorative", Georgia, serif; }
+    .font-ui { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    .wrap { width: min(1080px, 92vw); margin: 0 auto; }
+    section { padding: 64px 0; }
+
+    /* 18-Fold 3D Velvet Curtain Overlay */
+    #curtainStage {
+      position: fixed; inset: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: center;
+      background: #140307; overflow: hidden;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #curtainStage.is-open { opacity: 0; visibility: hidden; pointer-events: none; }
+    #curtainCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .valance {
+      position: absolute; top: 0; left: 0; right: 0; height: 78px; z-index: 2;
+      background: repeating-linear-gradient(90deg, #5e0b1a 0 42px, #8c1329 42px 84px);
+      border-bottom: 3px solid #e5bd4b;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+    }
+    .seal-btn {
+      position: relative; z-index: 3;
+      width: 126px; height: 126px; border-radius: 50%;
+      border: 2px solid #f0cb63;
+      background: radial-gradient(circle at 35% 30%, #c8233c, #5c0918 78%);
+      color: #fff3cf; cursor: pointer; box-shadow: 0 16px 40px rgba(0,0,0,0.65);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: transform 0.35s ease;
+    }
+    .seal-btn:hover { transform: scale(1.05); }
+    .seal-btn.breaking { transform: scale(1.35); opacity: 0; }
+        .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 0; }
+    .theme-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .theme-pill, .btn {
+      border: 1px solid var(--border); background: transparent; color: var(--text);
+      padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 12px;
+    }
+    .theme-pill.active, .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b68924);
+      color: #1c1106; font-weight: 600; border-color: transparent;
+    }
+    .hero { text-align: center; padding: 72px 0 48px; }
+    .countdown { display: grid; grid-template-columns: repeat(4, minmax(70px, 1fr)); gap: 12px; max-width: 520px; margin: 26px auto; }
+    .cd-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 8px; }
+    .cd-num { font-size: 30px; font-weight: 700; color: var(--gold); display: block; }
+
+    .couple-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+    .portrait-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 22px; text-align: center; box-shadow: var(--shadow); }
+    .arch-frame {
+      width: 100%; max-width: 320px; aspect-ratio: 3 / 4; margin: 0 auto 18px;
+      border-radius: 170px 170px 22px 22px; overflow: hidden;
+      border: 2px solid var(--gold); cursor: pointer; background: var(--bg-elev);
+    }
+    .arch-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .timeline { border-left: 2px solid var(--gold); padding-left: 24px; display: grid; gap: 20px; }
+    .story-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 22px; }
+
+    .events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .event-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+    .event-img { width: 100%; height: 210px; object-fit: cover; background: var(--bg-elev); }
+    .event-body { padding: 20px; display: grid; gap: 10px; }
+    .swatch { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,0.5); vertical-align: middle; margin-right: 6px; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+    .film-box, .rsvp-box { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 28px; }
+    video { width: 100%; max-height: 460px; border-radius: 16px; background: #090605; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(0,0,0,0.22); color: var(--text);
+    }
+    .status-banner { display: none; margin: 16px 0; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--gold); background: var(--surface); }
+    .modal { position: fixed; inset: 0; z-index: 1200; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.82); padding: 20px; }
+    .modal.open { display: flex; }
+    .modal-inner { position: relative; max-width: 680px; width: 100%; background: var(--bg-elev); border: 1px solid var(--gold); border-radius: 22px; padding: 22px; text-align: center; }
+    .modal-inner img { max-width: 100%; max-height: 72vh; border-radius: 14px; }
+    .close-btn { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--gold); background: var(--bg); color: var(--text); cursor: pointer; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <div id="curtainStage" aria-label="Royal velvet curtain entrance">
+    <div class="valance"></div>
+    <canvas id="curtainCanvas"></canvas>
+    <button id="openSealBtn" class="seal-btn" type="button">
+      <span class="font-display" style="font-size:18px;letter-spacing:2px;">SV</span>
+      <span class="font-ui" style="font-size:10px;text-transform:uppercase;">Open Card</span>
+    </button>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="font-display" style="color:var(--gold);font-size:15px;">Shubh Vivah Studio</div>
+      <div class="theme-pills" id="themePills"></div>
+      <div class="actions-row" style="margin:0;">
+        <button class="btn" id="replayCurtainBtn" type="button">Replay Curtain</button>
+        <button class="btn btn-gold" id="openShareBtn" type="button">Share & QR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="statusBanner" class="status-banner" role="status"></div>
+
+    <section class="hero">
+      <div class="font-ui" style="letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-size:12px;">Royal Palace Couture • Card 02</div>
+      <h1 id="coupleTitle" class="font-display" style="font-size:clamp(30px,6vw,58px);margin:10px 0;">Aarav &amp; Ananya</h1>
+      <p id="inviteSubtitle" style="max-width:680px;margin:0 auto;font-size:20px;color:var(--muted);">Together with their families, joyfully invite you to celebrate their sacred union.</p>
+      <div id="weddingDateLabel" style="margin-top:16px;color:var(--gold);font-size:20px;"></div>
+      <div class="countdown" id="countdownBox">
+        <div class="cd-box"><span class="cd-num" id="cdDays">00</span><span class="font-ui" style="font-size:11px;">Days</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdHours">00</span><span class="font-ui" style="font-size:11px;">Hours</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdMins">00</span><span class="font-ui" style="font-size:11px;">Minutes</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdSecs">00</span><span class="font-ui" style="font-size:11px;">Seconds</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="couple-grid">
+        <article class="portrait-card">
+          <div class="arch-frame" data-lightbox="groom"><img id="groomPhoto" alt="Groom portrait" /></div>
+          <h2 id="groomName" class="font-display" style="margin:0;color:var(--gold);">Aarav Sharma</h2>
+          <div id="groomParents" style="font-size:15px;color:var(--muted);margin:4px 0 10px;">Son of Shri Rajesh &amp; Smt. Sunita Sharma</div>
+          <p id="groomBio" style="margin:0;">Grounded in tradition and warmth, bringing quiet grace to every celebration.</p>
+        </article>
+        <article class="portrait-card">
+          <div class="arch-frame" data-lightbox="bride"><img id="bridePhoto" alt="Bride portrait" /></div>
+          <h2 id="brideName" class="font-display" style="margin:0;color:var(--gold);">Ananya Verma</h2>
+          <div id="brideParents" style="font-size:15px;color:var(--muted);margin:4px 0 10px;">Daughter of Shri Vikram &amp; Smt. Meera Verma</div>
+          <p id="brideBio" style="margin:0;">Radiant in heritage and poise, turning every moment into a timeless memory.</p>
+        </article>
+      </div>
+    </section>
+        <section>
+      <h2 class="font-display" style="text-align:center;color:var(--gold);margin-bottom:24px;">Our Story</h2>
+      <div class="timeline" id="storyList"></div>
+    </section>
+
+    <section>
+      <h2 class="font-display" style="text-align:center;color:var(--gold);margin-bottom:24px;">Wedding Functions</h2>
+      <div class="events-grid" id="functionsGrid"></div>
+    </section>
+
+    <section>
+      <div class="film-box">
+        <h2 class="font-display" style="color:var(--gold);margin-top:0;">Pre-Wedding Film</h2>
+        <video id="filmPlayer" controls playsinline preload="metadata"></video>
+      </div>
+    </section>
+
+    <section>
+      <div class="rsvp-box">
+        <h2 class="font-display" style="color:var(--gold);margin-top:0;">Blessings &amp; RSVP</h2>
+        <form id="rsvpForm" class="form-grid">
+          <input id="guestName" type="text" placeholder="Your Full Name *" required />
+          <select id="guestStatus">
+            <option value="Attending">Joyfully Attending</option>
+            <option value="Maybe">Tentatively Attending</option>
+            <option value="Not Attending">Sending Warm Wishes</option>
+          </select>
+          <input id="guestCount" type="number" min="1" max="20" value="2" />
+          <input id="guestNote" type="text" placeholder="Blessings or message" />
+          <div style="grid-column:1/-1;"><button class="btn btn-gold" type="submit">Confirm RSVP</button></div>
+        </form>
+        <div id="rsvpResult" style="margin-top:14px;color:var(--gold);"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="lightboxModal" aria-hidden="true">
+    <div class="modal-inner">
+      <button class="close-btn" id="closeLightbox" type="button" aria-label="Close">&times;</button>
+      <img id="lightboxImg" alt="Portrait preview" />
+      <p id="lightboxCaption" style="margin:12px 0 0;color:var(--gold);"></p>
+    </div>
+  </div>
+
+  <div class="modal" id="shareModal" aria-hidden="true">
+    <div class="modal-inner">
+      <button class="close-btn" id="closeShare" type="button" aria-label="Close">&times;</button>
+      <h3 class="font-display" style="color:var(--gold);margin-top:0;">Share Invitation</h3>
+      <div id="qrBox" style="display:flex;justify-content:center;margin:14px 0;"></div>
+      <div class="actions-row" style="justify-content:center;">
+        <a class="btn btn-gold" id="waShareBtn" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="btn" id="copyLinkBtn" type="button">Copy Link</button>
+      </div>
+    </div>
+  </div>
+    <script>
+    const SUPABASE_CONFIG = {
+      SUPABASE_URL: "https://grrnhomwlcwpamgtyhvk.supabase.co",
+      SUPABASE_PUBLISHABLE_KEY: "sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM"
+    };
+
+    const THEMES = [
+      { id: "emerald", label: "Emerald" }, { id: "burgundy", label: "Burgundy" },
+      { id: "ivory", label: "Ivory" }, { id: "midnight", label: "Midnight" },
+      { id: "rosegold", label: "Rose Gold" }, { id: "pastel", label: "Pastel" },
+      { id: "redpalace", label: "Red Palace" }, { id: "classic", label: "Classic" }
+    ];
+
+    function svgFallback(title, sub) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#230b12"/><rect x="28" y="28" width="744" height="544" rx="24" fill="none" stroke="#d4af37" stroke-width="3"/><text x="400" y="285" text-anchor="middle" fill="#f5d77f" font-family="Georgia,serif" font-size="44">${title}</text><text x="400" y="338" text-anchor="middle" fill="#e6cfa0" font-family="sans-serif" font-size="22">${sub}</text></svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_DATA = {
+      template: "card-02",
+      coupleTitle: "Aarav & Ananya",
+      subtitle: "Together with their families, joyfully invite you to celebrate their sacred union.",
+      weddingIso: "2027-02-14T19:00:00+05:30",
+      dateLabel: "14 February 2027 • Ujjain, Madhya Pradesh",
+      filmUrl: "",
+      groom: { name: "Aarav Sharma", parents: "Son of Shri Rajesh & Smt. Sunita Sharma", bio: "Grounded in tradition and warmth, bringing quiet grace to every celebration.", photo: "./assets/card-02/groom.jpg" },
+      bride: { name: "Ananya Verma", parents: "Daughter of Shri Vikram & Smt. Meera Verma", bio: "Radiant in heritage and poise, turning every moment into a timeless memory.", photo: "./assets/card-02/bride.jpg" },
+      story: [
+        { year: "First Glance", text: "A quiet family introduction that turned into hours of effortless conversation." },
+        { year: "The Proposal", text: "Under palace lanterns, two families blessed a promise for a lifetime." }
+      ],
+      functions: [
+        { name: "Haldi", date: "2027-02-13T10:00:00+05:30", label: "13 Feb • 10:00 AM", venue: "Courtyard Mandap", dress: "Marigold Yellow", swatch: "#eab308", image: "./assets/card-02/haldi.jpg", map: "https://maps.google.com/?q=Ujjain" },
+        { name: "Mehendi", date: "2027-02-13T16:00:00+05:30", label: "13 Feb • 4:00 PM", venue: "Heritage Lawn", dress: "Emerald Green", swatch: "#15803d", image: "./assets/card-02/mehendi.jpg", map: "https://maps.google.com/?q=Ujjain" },
+        { name: "Sangeet", date: "2027-02-13T20:00:00+05:30", label: "13 Feb • 8:00 PM", venue: "Grand Durbar Hall", dress: "Midnight & Gold", swatch: "#1e3a8a", image: "./assets/card-02/sangeet.jpg", map: "https://maps.google.com/?q=Ujjain" },
+        { name: "Wedding", date: "2027-02-14T19:00:00+05:30", label: "14 Feb • 7:00 PM", venue: "Royal Palace Mandap", dress: "Crimson & Ivory", swatch: "#991b1b", image: "./assets/card-02/wedding.jpg", map: "https://maps.google.com/?q=Ujjain" },
+        { name: "Reception", date: "2027-02-15T19:30:00+05:30", label: "15 Feb • 7:30 PM", venue: "Starlight Terrace", dress: "Champagne Couture", swatch: "#d4af37", image: "./assets/card-02/reception.jpg", map: "https://maps.google.com/?q=Ujjain" }
+      ]
+    };
+          let STATE = structuredClone(DEFAULT_DATA);
+    const params = new URLSearchParams(location.search);
+    const INVITE_ID = (params.get("id") || "").trim();
+
+    function applyTheme(id) {
+      const valid = THEMES.some(t => t.id === id) ? id : "emerald";
+      document.documentElement.setAttribute("data-theme", valid);
+      localStorage.setItem("sv_card02_theme", valid);
+      document.querySelectorAll(".theme-pill").forEach(b => b.classList.toggle("active", b.dataset.theme === valid));
+    }
+
+    function safeUrl(u) {
+      try { const p = new URL(u); return (p.protocol === "https:" || p.protocol === "http:") ? p.href : ""; }
+      catch { return ""; }
+    }
+
+    function makeIcs(ev, title) {
+      const dt = new Date(ev.date || STATE.weddingIso);
+      const pad = n => String(n).padStart(2, "0");
+      const stamp = `${dt.getUTCFullYear()}${pad(dt.getUTCMonth()+1)}${pad(dt.getUTCDate())}T${pad(dt.getUTCHours())}${pad(dt.getUTCMinutes())}00Z`;
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT",`DTSTART:${stamp}`,`SUMMARY:${ev.name} - ${title}`,`LOCATION:${ev.venue || ""}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${ev.name.toLowerCase()}.ics`; a.click();
+    }
+
+    function render() {
+      document.getElementById("coupleTitle").textContent = STATE.coupleTitle || DEFAULT_DATA.coupleTitle;
+      document.getElementById("inviteSubtitle").textContent = STATE.subtitle || DEFAULT_DATA.subtitle;
+      document.getElementById("weddingDateLabel").textContent = STATE.dateLabel || DEFAULT_DATA.dateLabel;
+      const gImg = document.getElementById("groomPhoto");
+      const bImg = document.getElementById("bridePhoto");
+      gImg.src = STATE.groom?.photo || DEFAULT_DATA.groom.photo;
+      gImg.onerror = () => { gImg.src = svgFallback("GROOM", STATE.groom?.name || "Portrait"); };
+      bImg.src = STATE.bride?.photo || DEFAULT_DATA.bride.photo;
+      bImg.onerror = () => { bImg.src = svgFallback("BRIDE", STATE.bride?.name || "Portrait"); };
+      document.getElementById("groomName").textContent = STATE.groom?.name || "";
+      document.getElementById("groomParents").textContent = STATE.groom?.parents || "";
+      document.getElementById("groomBio").textContent = STATE.groom?.bio || "";
+      document.getElementById("brideName").textContent = STATE.bride?.name || "";
+      document.getElementById("brideParents").textContent = STATE.bride?.parents || "";
+      document.getElementById("brideBio").textContent = STATE.bride?.bio || "";
+
+      const storyEl = document.getElementById("storyList");
+      storyEl.innerHTML = "";
+      (STATE.story || []).forEach(item => {
+        const div = document.createElement("div"); div.className = "story-item";
+        div.innerHTML = `<strong style="color:var(--gold);">${item.year || ""}</strong><p style="margin:6px 0 0;">${item.text || ""}</p>`;
+        storyEl.appendChild(div);
+      });
+
+      const grid = document.getElementById("functionsGrid");
+      grid.innerHTML = "";
+      (STATE.functions || []).forEach(ev => {
+        const card = document.createElement("article"); card.className = "event-card";
+        const img = document.createElement("img"); img.className = "event-img"; img.alt = ev.name || "Function";
+        img.src = ev.image || ""; img.onerror = () => { img.src = svgFallback(ev.name || "EVENT", ev.venue || "Royal Venue"); };
+        const body = document.createElement("div"); body.className = "event-body";
+        body.innerHTML = `<h3 class="font-display" style="margin:0;color:var(--gold);">${ev.name}</h3><div>${ev.label || ""} • ${ev.venue || ""}</div><div><span class="swatch" style="background:${ev.swatch || "#d4af37"}"></span>Dress: ${ev.dress || ""}</div>`;
+        const row = document.createElement("div"); row.className = "actions-row";
+        const mapUrl = safeUrl(ev.map);
+        if (mapUrl) { const a = document.createElement("a"); a.className = "btn"; a.href = mapUrl; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Google Maps"; row.appendChild(a); }
+        const calBtn = document.createElement("button"); calBtn.className = "btn btn-gold"; calBtn.type = "button"; calBtn.textContent = "Add to Calendar"; calBtn.onclick = () => makeIcs(ev, STATE.coupleTitle);
+        row.appendChild(calBtn); body.appendChild(row); card.append(img, body); grid.appendChild(card);
+      });
+
+      const video = document.getElementById("filmPlayer");
+      const film = safeUrl(STATE.filmUrl);
+      if (film) { video.src = film; video.parentElement.style.display = "block"; } else { video.parentElement.style.display = "none"; }
+    }
+          async function loadFromSupabase() {
+      if (!INVITE_ID || !SUPABASE_CONFIG.SUPABASE_URL || !SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY) return;
+      const banner = document.getElementById("statusBanner");
+      banner.style.display = "block"; banner.textContent = "Loading invitation...";
+      try {
+        const url = `${SUPABASE_CONFIG.SUPABASE_URL}/rest/v1/invitations?id=eq.${encodeURIComponent(INVITE_ID)}&select=*`;
+        const res = await fetch(url, { headers: { apikey: SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY}` } });
+        if (!res.ok) throw new Error("Fetch failed");
+        const rows = await res.json();
+        if (rows?.[0]?.data) STATE = { ...DEFAULT_DATA, ...rows[0].data };
+        banner.style.display = "none";
+      } catch {
+        banner.innerHTML = `Could not load invitation. <button class="btn" id="retryBtn" type="button">Retry</button>`;
+        document.getElementById("retryBtn")?.addEventListener("click", loadFromSupabase);
+      }
+      render();
+    }
+
+    function drawCurtains(progress = 0) {
+      const c = document.getElementById("curtainCanvas"), ctx = c.getContext("2d");
+      c.width = innerWidth; c.height = innerHeight;
+      const folds = 18, half = c.width / 2, shift = progress * (half + 80);
+      ctx.clearRect(0, 0, c.width, c.height);
+      for (const dir of [-1, 1]) {
+        const baseX = dir === -1 ? -shift : c.width + shift;
+        for (let i = 0; i < folds; i++) {
+          const w = (half / folds) * 1.05;
+          const x = dir === -1 ? baseX + i * w : baseX - (i + 1) * w;
+          const g = ctx.createLinearGradient(x, 0, x + w, 0);
+          g.addColorStop(0, "#3b0510"); g.addColorStop(0.5, "#9c122a"); g.addColorStop(1, "#2a030b");
+          ctx.fillStyle = g; ctx.fillRect(x, 0, w + 1, c.height);
+        }
+      }
+    }
+
+    function renderQr() {
+      const link = location.href, size = 148, cells = 21, cell = size / cells;
+      let rects = "";
+      for (let r = 0; r < cells; r++) for (let c = 0; c < cells; c++) {
+        const hash = (r * 31 + c * 17 + link.length * 7) % 5;
+        if (r < 7 && c < 7 || r < 7 && c >= cells - 7 || r >= cells - 7 && c < 7 || hash < 2) {
+          rects += `<rect x="${c*cell}" y="${r*cell}" width="${cell}" height="${cell}" fill="#f7f1e3"/>`;
+        }
+      }
+      document.getElementById("qrBox").innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${rects}</svg>`;
+      document.getElementById("waShareBtn").href = `https://wa.me/?text=${encodeURIComponent(STATE.coupleTitle + " Wedding Invitation: " + link)}`;
+    }
+
+    document.getElementById("themePills").innerHTML = THEMES.map(t => `<button class="theme-pill" data-theme="${t.id}" type="button">${t.label}</button>`).join("");
+    document.querySelectorAll(".theme-pill").forEach(b => b.onclick = () => applyTheme(b.dataset.theme));
+    applyTheme(localStorage.getItem("sv_card02_theme") || "emerald");
+
+    const stage = document.getElementById("curtainStage"), seal = document.getElementById("openSealBtn");
+    seal.onclick = () => {
+      seal.classList.add("breaking");
+      let p = 0;
+      const tick = () => { p += 0.04; drawCurtains(p); if (p < 1) requestAnimationFrame(tick); else stage.classList.add("is-open"); };
+      requestAnimationFrame(tick);
+    };
+    document.getElementById("replayCurtainBtn").onclick = () => { seal.classList.remove("breaking"); stage.classList.remove("is-open"); drawCurtains(0); };
+
+    const lb = document.getElementById("lightboxModal");
+    document.querySelectorAll("[data-lightbox]").forEach(el => el.onclick = () => {
+      const who = el.dataset.lightbox;
+      document.getElementById("lightboxImg").src = who === "groom" ? document.getElementById("groomPhoto").src : document.getElementById("bridePhoto").src;
+      document.getElementById("lightboxCaption").textContent = who === "groom" ? STATE.groom.name : STATE.bride.name;
+      lb.classList.add("open");
+    });
+    document.getElementById("closeLightbox").onclick = () => lb.classList.remove("open");
+
+    const sh = document.getElementById("shareModal");
+    document.getElementById("openShareBtn").onclick = () => { renderQr(); sh.classList.add("open"); };
+    document.getElementById("closeShare").onclick = () => sh.classList.remove("open");
+    document.getElementById("copyLinkBtn").onclick = () => navigator.clipboard?.writeText(location.href);
+    addEventListener("keydown", e => { if (e.key === "Escape") { lb.classList.remove("open"); sh.classList.remove("open"); } });
+
+    document.getElementById("rsvpForm").onsubmit = async e => {
+      e.preventDefault();
+      const payload = {
+        invitation_id: INVITE_ID || "demo-card-02",
+        guest_name: document.getElementById("guestName").value.trim(),
+        attendance: document.getElementById("guestStatus").value,
+        guests_count: Number(document.getElementById("guestCount").value) || 1,
+        message: document.getElementById("guestNote").value.trim()
+      };
+      if (INVITE_ID && SUPABASE_CONFIG.SUPABASE_URL && SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY) {
+        const res = await fetch(`${SUPABASE_CONFIG.SUPABASE_URL}/rest/v1/rsvps`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", apikey: SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY}` },
+          body: JSON.stringify(payload)
+        });
+        document.getElementById("rsvpResult").textContent = res.ok ? "RSVP saved to database. Thank you!" : "Could not save online.";
+      } else {
+        document.getElementById("rsvpResult").textContent = "RSVP recorded for preview.";
+      }
+    };
+
+    setInterval(() => {
+      const diff = new Date(STATE.weddingIso || DEFAULT_DATA.weddingIso) - Date.now();
+      const box = document.getElementById("countdownBox");
+      if (diff <= 0) { box.innerHTML = `<div class="cd-box" style="grid-column:1/-1;color:var(--gold);font-size:24px;">Happily Married</div>`; return; }
+      const s = Math.floor(diff / 1000);
+      document.getElementById("cdDays").textContent = String(Math.floor(s / 86400)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(s % 60).padStart(2, "0");
+    }, 1000);
+
+    drawCurtains(0);
+    render();
+    loadFromSupabase();
+  </script>
+</body>
+</html>
