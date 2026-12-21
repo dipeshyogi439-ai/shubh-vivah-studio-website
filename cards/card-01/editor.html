@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubh Vivah Studio — Card Editor Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Montserrat', sans-serif; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .royal-card {
+      background: linear-gradient(145deg, #2d060a 0%, #1a0305 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .editor-input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      background: #2b0509; border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #fdf8ec; outline: none; font-size: 13px;
+    }
+    .editor-input:focus { border-color: #d4af37; }
+    .editor-label {
+      display: block; font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.1em; color: #d4af37; margin-bottom: 4px; font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-[#0f0204] text-[#fdf8ec] min-h-screen py-6 px-3 flex justify-center">
+
+  <div class="w-full max-w-lg space-y-5">
+    <!-- Header -->
+    <div class="royal-card rounded-2xl p-5 text-center">
+      <p class="text-[10px] tracking-[0.3em] uppercase text-[#d4af37] font-semibold">Shubh Vivah Studio</p>
+      <h1 class="font-serif text-2xl font-bold text-white mt-1">Wedding Card Editor</h1>
+      <p class="text-xs text-[#f3e5ab]/75 mt-1">Customize details &amp; photos here — Guest link stays 100% clean!</p>
+    </div>
+
+    <!-- 1. Couple & Date -->
+    <div class="royal-card rounded-2xl p-5 space-y-3">
+      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">1. Couple &amp; Wedding Date</h2>
+      <div><label class="editor-label">Groom Name</label><input id="edGroomName" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Groom Parents</label><input id="edGroomParents" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Groom Bio</label><input id="edGroomBio" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Bride Name</label><input id="edBrideName" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Bride Parents</label><input id="edBrideParents" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Bride Bio</label><input id="edBrideBio" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Date Display Text</label><input id="edDateLabel" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">City / Location</label><input id="edCity" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Countdown Date &amp; Time</label><input id="edDateISO" type="datetime-local" class="editor-input" /></div>
+    </div>
+
+    <!-- 2. Photos Upload -->
+    <div class="royal-card rounded-2xl p-5 space-y-3">
+      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">2. Upload Photos From Phone</h2>
+      <div>
+        <label class="editor-label">Groom Photos (up to 3)</label>
+        <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event, 'groom')" class="text-xs text-[#f3e5ab] w-full" />
+      </div>
+      <div>
+        <label class="editor-label">Bride Photos (up to 3)</label>
+        <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event, 'bride')" class="text-xs text-[#f3e5ab] w-full" />
+      </div>
+      <div>
+        <label class="editor-label">Royal Gallery Photos (up to 6)</label>
+        <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event, 'gallery')" class="text-xs text-[#f3e5ab] w-full" />
+      </div>
+    </div>
+
+    <!-- 3. Our Story -->
+    <div class="royal-card rounded-2xl p-5 space-y-3">
+      <div class="flex justify-between items-center border-b border-[#d4af37]/25 pb-2">
+        <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold">3. Our Story</h2>
+        <button type="button" onclick="addStoryRow()" class="text-[10px] px-3 py-1 rounded-full border border-[#d4af37] text-[#d4af37]">+ Add</button>
+      </div>
+      <div id="edStoryList" class="space-y-2.5"></div>
+    </div>
+
+    <!-- 4. Functions -->
+    <div class="royal-card rounded-2xl p-5 space-y-3">
+      <div class="flex justify-between items-center border-b border-[#d4af37]/25 pb-2">
+        <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold">4. Functions (Haldi, Mehendi...)</h2>
+        <button type="button" onclick="addFunctionRow()" class="text-[10px] px-3 py-1 rounded-full border border-[#d4af37] text-[#d4af37]">+ Add</button>
+      </div>
+      <div id="edFunctionList" class="space-y-2.5"></div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="royal-card rounded-2xl p-4 space-y-2.5 sticky bottom-3">
+      <button type="button" onclick="saveChanges()"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-[#f3e5ab] via-[#d4af37] to-[#b0891d] text-[#1a0305] font-bold text-xs uppercase tracking-wider">
+        Save Changes
+      </button>
+      <div class="grid grid-cols-2 gap-2">
+        <a href="index.html" target="_blank"
+          class="py-2.5 rounded-xl border border-[#d4af37] text-[#d4af37] font-semibold text-[11px] uppercase tracking-wider text-center">
+          Open Guest Card
+        </a>
+        <button type="button" onclick="copyGuestLink()"
+          class="py-2.5 rounded-xl border border-[#d4af37]/60 text-[#f3e5ab] font-semibold text-[11px] uppercase tracking-wider">
+          Copy Guest Link
+        </button>
+      </div>
+      <p id="statusMsg" class="hidden text-[11px] text-center text-[#f3e5ab]"></p>
+      <button type="button" onclick="resetCard()"
+        class="w-full py-1.5 text-[10px] text-[#f3e5ab]/60 uppercase tracking-wider">
+        Reset To Default
+      </button>
+    </div>
+  </div>
+
+  <script>
+    var STORAGE_KEY = 'SVS_CARD_01_DATA_V1';
+
+    function makeSvgPortrait(label) {
+      var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='480' viewBox='0 0 360 480'><rect width='360' height='480' fill='#260407'/><circle cx='180' cy='180' r='70' fill='#d4af37' fill-opacity='0.22' stroke='#d4af37' stroke-width='2'/><path d='M90 420 C90 310 270 310 270 420' fill='#d4af37' fill-opacity='0.18' stroke='#d4af37' stroke-width='2'/><text x='180' y='455' fill='#f3e5ab' font-family='serif' font-size='20' text-anchor='middle'>" + label + "</text></svg>";
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    var DEFAULT_CFG = {
+      inviteId: 'SVS-DEMO01',
+      weddingDateISO: '2027-02-14T19:00',
+      weddingDateLabel: 'Sunday, 14th February 2027',
+      cityLabel: 'Ujjain, Madhya Pradesh',
+      groom: {
+        name: 'Aarav Sharma',
+        parents: 'S/o Mr. Rajesh & Mrs. Sunita Sharma',
+        bio: 'A warm-hearted gentleman rooted in values and joy.',
+        photos: [makeSvgPortrait('Groom 1'), makeSvgPortrait('Groom 2'), makeSvgPortrait('Groom 3')]
+      },
+      bride: {
+        name: 'Ananya Joshi',
+        parents: 'D/o Mr. Vikram & Mrs. Meena Joshi',
+        bio: 'A graceful soul bringing light and laughter everywhere.',
+        photos: [makeSvgPortrait('Bride 1'), makeSvgPortrait('Bride 2'), makeSvgPortrait('Bride 3')]
+      },
+      story: [
+        { year: '2023', title: 'First Meeting', desc: 'Our paths crossed in the historic city of Ujjain.' },
+        { year: '2024', title: 'First Coffee', desc: 'Conversations flowed effortlessly over evening chai.' },
+        { year: '2026', title: 'The Proposal', desc: 'Two hearts and two families united with blessings.' }
+      ],
+      functions: [
+        { name: 'Haldi', date: '12 Feb 2027 • 10:00 AM', venue: 'Hotel Rudraksh Resort, Ujjain', map: 'https://maps.google.com/?q=Hotel+Rudraksh+Resort+Ujjain', image: '3709.jpg' },
+        { name: 'Mehendi', date: '12 Feb 2027 • 4:00 PM', venue: 'Heritage Courtyard, Ujjain', map: 'https://maps.google.com/?q=Ujjain+Madhya+Pradesh', image: '3708.jpg' },
+        { name: 'Sangeet', date: '13 Feb 2027 • 7:00 PM', venue: 'Grand Ballroom, Indore Road, Ujjain', map: 'https://maps.google.com/?q=Indore+Road+Ujjain', image: '3706.jpg' },
+        { name: 'Wedding', date: '14 Feb 2027 • 7:00 PM', venue: 'Royal Mandap, Ujjain', map: 'https://maps.google.com/?q=Ujjain+Madhya+Pradesh', image: '3707.jpg' },
+        { name: 'Reception', date: '15 Feb 2027 • 7:30 PM', venue: 'Mahakal Heritage Garden, Ujjain', map: 'https://maps.google.com/?q=Mahakal+Lok+Ujjain', image: '3710.jpg' }
+      ],
+      gallery: [makeSvgPortrait('Memory 1'), makeSvgPortrait('Memory 2'), makeSvgPortrait('Memory 3'), makeSvgPortrait('Memory 4')]
+    };
+
+    var cfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) cfg = JSON.parse(saved);
+    } catch (e) {}
+
+    function showStatus(msg) {
+      var el = document.getElementById('statusMsg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(function() { el.classList.add('hidden'); }, 3500);
+    }
+
+    function loadForm() {
+      document.getElementById('edGroomName').value = cfg.groom.name;
+      document.getElementById('edGroomParents').value = cfg.groom.parents;
+      document.getElementById('edGroomBio').value = cfg.groom.bio;
+      document.getElementById('edBrideName').value = cfg.bride.name;
+      document.getElementById('edBrideParents').value = cfg.bride.parents;
+      document.getElementById('edBrideBio').value = cfg.bride.bio;
+      document.getElementById('edDateLabel').value = cfg.weddingDateLabel;
+      document.getElementById('edCity').value = cfg.cityLabel;
+      document.getElementById('edDateISO').value = cfg.weddingDateISO;
+      renderStoryEditor();
+      renderFunctionEditor();
+    }
+
+    function renderStoryEditor() {
+      var wrap = document.getElementById('edStoryList');
+      wrap.innerHTML = '';
+      cfg.story.forEach(function(s, idx) {
+        var box = document.createElement('div');
+        box.className = 'p-3 rounded-xl bg-[#1a0305] border border-[#d4af37]/25 space-y-2';
+        box.innerHTML =
+          '<input class="editor-input" placeholder="Year" value="' + (s.year || '').replace(/"/g, '&quot;') + '" />' +
+          '<input class="editor-input" placeholder="Title" value="' + (s.title || '').replace(/"/g, '&quot;') + '" />' +
+          '<input class="editor-input" placeholder="Description" value="' + (s.desc || '').replace(/"/g, '&quot;') + '" />' +
+          '<button type="button" class="text-[10px] text-red-400 font-semibold">Remove</button>';
+        box.querySelector('button').onclick = function() { cfg.story.splice(idx, 1); renderStoryEditor(); };
+        wrap.appendChild(box);
+      });
+    }
+
+    function renderFunctionEditor() {
+      var wrap = document.getElementById('edFunctionList');
+      wrap.innerHTML = '';
+      cfg.functions.forEach(function(fn, idx) {
+        var box = document.createElement('div');
+        box.className = 'p-3 rounded-xl bg-[#1a0305] border border-[#d4af37]/25 space-y-2';
+        box.innerHTML =
+          '<input class="editor-input" placeholder="Event Name" value="' + (fn.name || '').replace(/"/g, '&quot;') + '" />' +
+          '<input class="editor-input" placeholder="Date & Time" value="' + (fn.date || '').replace(/"/g, '&quot;') + '" />' +
+          '<input class="editor-input" placeholder="Venue" value="' + (fn.venue || '').replace(/"/g, '&quot;') + '" />' +
+          '<input class="editor-input" placeholder="Google Maps Link" value="' + (fn.map || '').replace(/"/g, '&quot;') + '" />' +
+          '<label class="editor-label mt-1">Change Event Photo</label>' +
+          '<input type="file" accept="image/*" class="text-[11px] text-[#f3e5ab] w-full" />' +
+          '<button type="button" class="text-[10px] text-red-400 font-semibold block pt-1">Remove Event</button>';
+        box.querySelector('input[type="file"]').onchange = function(e) {
+          var file = e.target.files[0];
+          if (!file) return;
+          var r = new FileReader();
+          r.onload = function() { cfg.functions[idx].image = r.result; showStatus('Event photo updated! Tap Save Changes.'); };
+          r.readAsDataURL(file);
+        };
+        box.querySelector('button').onclick = function() { cfg.functions.splice(idx, 1); renderFunctionEditor(); };
+        wrap.appendChild(box);
+      });
+    }
+
+    function addStoryRow() {
+      cfg.story.push({ year: '2026', title: 'New Milestone', desc: '' });
+      renderStoryEditor();
+    }
+
+    function addFunctionRow() {
+      cfg.functions.push({ name: 'New Event', date: '', venue: '', map: '', image: '' });
+      renderFunctionEditor();
+    }
+
+    function handlePhotoUpload(e, target) {
+      var files = Array.prototype.slice.call(e.target.files, 0, 6);
+      if (!files.length) return;
+      Promise.all(files.map(function(file) {
+        return new Promise(function(res) {
+          var r = new FileReader();
+          r.onload = function() { res(r.result); };
+          r.readAsDataURL(file);
+        });
+      })).then(function(urls) {
+        if (target === 'groom') cfg.groom.photos = urls.slice(0, 3);
+        if (target === 'bride') cfg.bride.photos = urls.slice(0, 3);
+        if (target === 'gallery') cfg.gallery = urls;
+        showStatus('Photos loaded! Tap Save Changes.');
+      });
+    }
+
+    function saveChanges() {
+      cfg.groom.name = document.getElementById('edGroomName').value.trim() || cfg.groom.name;
+      cfg.groom.parents = document.getElementById('edGroomParents').value.trim();
+      cfg.groom.bio = document.getElementById('edGroomBio').value.trim();
+      cfg.bride.name = document.getElementById('edBrideName').value.trim() || cfg.bride.name;
+      cfg.bride.parents = document.getElementById('edBrideParents').value.trim();
+      cfg.bride.bio = document.getElementById('edBrideBio').value.trim();
+      cfg.weddingDateLabel = document.getElementById('edDateLabel').value.trim();
+      cfg.cityLabel = document.getElementById('edCity').value.trim();
+      cfg.weddingDateISO = document.getElementById('edDateISO').value || cfg.weddingDateISO;
+
+      var sBoxes = document.getElementById('edStoryList').children;
+      cfg.story = Array.prototype.map.call(sBoxes, function(box) {
+        var inp = box.querySelectorAll('input');
+        return { year: inp[0].value.trim(), title: inp[1].value.trim(), desc: inp[2].value.trim() };
+      }).filter(function(s) { return s.title || s.desc; });
+
+      var fBoxes = document.getElementById('edFunctionList').children;
+      cfg.functions = Array.prototype.map.call(fBoxes, function(box, i) {
+        var inp = box.querySelectorAll('input[type="text"], input:not([type])');
+        return {
+          name: inp[0].value.trim(),
+          date: inp[1].value.trim(),
+          venue: inp[2].value.trim(),
+          map: inp[3].value.trim(),
+          image: (cfg.functions[i] && cfg.functions[i].image) || ''
+        };
+      }).filter(function(f) { return f.name; });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+        showStatus('Saved! Open Guest Card to see your updates.');
+      } catch (err) {
+        showStatus('Storage full — try fewer/smaller photos.');
+      }
+    }
+
+    function copyGuestLink() {
+      var guestUrl = window.location.href.replace(/editor\.html.*$/i, 'index.html');
+      var temp = document.createElement('textarea');
+      temp.value = guestUrl;
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(temp);
+      showStatus('Clean Guest Link Copied!');
+    }
+
+    function resetCard() {
+      localStorage.removeItem(STORAGE_KEY);
+      cfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
+      loadForm();
+      showStatus('Reset to default card.');
+    }
+
+    loadForm();
+  </script>
+</body>
+</html>
