@@ -191,7 +191,6 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
 <nav id="nav">
   <a href="#home">HOME</a>
   <a href="#templates">12 AI CARDS</a>
-  <a href="#saved-cards">SAVED CARDS</a>
   <a href="#packages">PACKAGES</a>
   <a href="#create">STUDIO</a>
   <a href="#events">EVENTS</a>
@@ -208,7 +207,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
   <p>12 AI-crafted Indian &amp; luxury wedding card presets with SVG filigree borders, monogram crests, and crisp PNG/HTML export.</p>
   <div class="actions">
     <a class="btn" href="#templates">EXPLORE 12 AI CARDS</a>
-        <a class="btn ghost" href="#create">OPEN CARD STUDIO</a>
+    <a class="btn ghost" href="#create">OPEN CARD STUDIO</a>
   </div>
 </div></section>
 
@@ -220,43 +219,39 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
 
 <section class="section" id="templates"><div class="wrap">
   <div class="heading">
-    <div class="eyebrow">SIGNATURE COLLECTION</div>
-    <h2>12 Premium AI Wedding Cards</h2>
+    <div class="eyebrow">SIGNATURE SHOWCASE</div>
+    <h2>Royal Palace Invitation — Live Experience</h2>
     <div class="line"></div>
-    <p>Filter by style and click any card to load its AI artwork, frame, and blessing straight into the editor.</p>
+    <p>Open the interactive 3D gate invitation first, or customize names, date, venue, and photo directly in the studio below.</p>
   </div>
-  <div class="filters" id="filterBar">
-    <button class="filter-btn active" data-filter="All">All (12)</button>
-    <button class="filter-btn" data-filter="Traditional">Traditional</button>
-    <button class="filter-btn" data-filter="Heritage">Heritage</button>
-    <button class="filter-btn" data-filter="Pre-Wedding">Pre-Wedding</button>
-    <button class="filter-btn" data-filter="Modern">Modern</button>
-    <button class="filter-btn" data-filter="Minimal">Minimal</button>
-  </div>
-  <div class="grid" id="cardGrid"></div>
-</div></section>
-
-
-<section class="section saved-section" id="saved-cards"><div class="wrap">
-  <div class="heading">
-    <div class="eyebrow">SUPABASE CLOUD HUB</div>
-    <h2>Saved Cards (Position 1 First)</h2>
-    <div class="line"></div>
-    <p>Newly saved or updated invitations from Supabase automatically appear at Position #1 with direct Edit and Guest Link actions.</p>
-  </div>
-  <div class="saved-toolbar">
-    <div class="hint" id="savedStatus">Connecting to Supabase invitations...</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn small ghost" type="button" id="refreshSavedBtn">REFRESH LIST</button>
-      <a class="btn small" href="editor.html">OPEN FULL EDITOR</a>
+  <div class="panel" style="max-width:780px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center">
+    <div class="preview frame-double" id="showcaseCard" style="background:linear-gradient(155deg,#650d20,#3a0714 55%,#7c1d34);color:#f8dfb0;aspect-ratio:4/5;box-shadow:0 20px 50px #0008">
+      <div class="preview-inner">
+        <div class="crest-box"><span>ॐ</span><span>LIVE CARD #01</span></div>
+        <div>
+          <div class="card-tagline">ROYAL PALACE DOORS</div>
+          <h2 style="font-size:36px;margin:8px 0;font-weight:500">Interactive Invite</h2>
+          <div class="gold-rule"></div>
+          <p style="font:12.5px/1.75 Georgia,serif">Tap to open the live invitation with venue map, countdown, and shareable link.</p>
+        </div>
+        <div class="card-closing">Shubh Vivah Studio</div>
+      </div>
+    </div>
+    <div>
+      <div class="badge" style="margin-bottom:8px">FEATURED • READY TO CUSTOMIZE</div>
+      <h3 style="font-size:32px;color:var(--gold2);margin:0 0 10px">Card-01 Signature Edition</h3>
+      <p style="color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 18px">Clean, fast, and distraction-free. As you create new customer cards in the editor, share their unique links directly without cluttering the homepage.</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a class="btn" id="showcaseOpenBtn" href="cards/card-01/index.html?id=rahul-priya&template=card-01" target="_blank" rel="noopener">OPEN LIVE CARD &amp; ANIMATION</a>
+        <a class="btn ghost" href="#create">CUSTOMIZE IN STUDIO</a>
+        <a class="btn ghost" href="editor.html">OPEN FULL EDITOR</a>
+      </div>
     </div>
   </div>
-  <div class="saved-grid" id="savedCardsGrid">
-    <div class="saved-empty">Loading saved cards...</div>
-  </div>
 </div></section>
+
 <section class="section dark" id="packages"><div class="wrap">
-  <div class="heading"><div class="eyebrow">MADE FOR YOUR MOMENT</div><h2>Choose Your Experience</h2><div class="line"></div></div>
+    <div class="heading"><div class="eyebrow">MADE FOR YOUR MOMENT</div><h2>Choose Your Experience</h2><div class="line"></div></div>
   <div class="packages">
     <div class="package"><div class="eyebrow">ESSENTIAL • 24H DELIVERY</div><h3>Classic</h3><div class="price">₹499</div><p>Beautiful essentials for your special day.</p><ul><li>Any of 12 AI card themes</li><li>Name, date &amp; venue edit</li><li>WhatsApp &amp; HTML export</li><li>Countdown timer</li><li>1 revision included</li></ul><button class="btn" data-package="Classic">GET STARTED</button></div>
     <div class="package featured"><div class="eyebrow">MOST POPULAR • 12H DELIVERY</div><h3>Premium</h3><div class="price">₹999</div><p>An elevated invitation experience.</p><ul><li>All 12 AI presets + SVG frames</li><li>Couple photo vignette</li><li>Google Maps &amp; QR code</li><li>2.5× PNG download</li><li>Shareable Supabase guest link</li></ul><button class="btn" data-package="Premium">CHOOSE PREMIUM</button></div>
@@ -315,7 +310,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
       <div class="field"><label for="closing">CLOSING LINE</label><input id="closing" value="With love, warmth &amp; blessings"></div>
       <div class="row2">
         <div class="field"><label for="photo">COUPLE PHOTO (MAX 8MB)</label><input id="photo" type="file" accept="image/*"></div>
-                <div class="field"><label for="package">PACKAGE</label><select id="package"><option>Classic</option><option selected>Premium</option><option>Luxury</option></select></div>
+        <div class="field"><label for="package">PACKAGE</label><select id="package"><option>Classic</option><option selected>Premium</option><option>Luxury</option></select></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <button class="btn" id="updateBtn">UPDATE PREVIEW</button>
@@ -348,7 +343,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
             <rect x="20" y="20" width="360" height="460" stroke="currentColor" stroke-width=".8" opacity=".5"/>
           </g>
         </svg>
-        <div class="preview-inner" id="previewContent">
+                <div class="preview-inner" id="previewContent">
           <div>
             <div class="crest-box"><span id="previewSymbol">ॐ</span><span id="previewMonogram">A &amp; A</span></div>
             <div class="card-tagline" id="previewTagline">WITH THE BLESSINGS OF OUR FAMILIES</div>
@@ -414,7 +409,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
 <footer><div class="wrap">
   <div class="footergrid">
     <div><div class="logo">Shubh Vivah<small>WEDDING INVITATION STUDIO</small></div><p>4:5 editorial wedding invitation designs crafted for modern couples.</p></div>
-    <div><h3>Explore</h3><p><a href="#templates">12 AI Cards</a><br><a href="#saved-cards">Saved Cards</a><br><a href="#packages">Packages</a><br><a href="#create">Card Studio</a><br><a href="editor.html">Card Editor</a></p></div>
+    <div><h3>Explore</h3><p><a href="#templates">12 AI Cards</a><a href="#packages">Packages</a><br><a href="#create">Card Studio</a><br><a href="editor.html">Card Editor</a></p></div>
     <div><h3>Connect</h3><p><a href="#contact">Guest RSVP</a><br><a href="#events">Wedding Details</a></p></div>
   </div>
   <div class="copy">© 2026 Shubh Vivah Studio. Made with love.</div>
@@ -431,7 +426,7 @@ let lastMapQuery = "";
 
 const CARD_PRESETS = [
   { slot:1,  id:"card-01", aiCard:"assets/cards/card-01.webp", name:"Royal Red & Gold", category:"Traditional", frame:"frame-double", symbol:"ॐ", bg:"linear-gradient(155deg,#650d20,#3a0714 55%,#7c1d34)", text:"#f8dfb0", tagline:"WITH THE BLESSINGS OF OUR FAMILIES", message:"Together with our families, we joyfully invite you to witness our sacred union.", closing:"Shubh Vivah • With love & blessings" },
-    { slot:2,  id:"card-02", aiCard:"assets/cards/card-02.webp", name:"Ivory Grace", category:"Minimal", frame:"frame-arch", symbol:"❀", bg:"linear-gradient(155deg,#f8f1e3,#e4cfa8)", text:"#2b121b", tagline:"A CELEBRATION OF LOVE", message:"Join us for an intimate evening of vows, laughter, and timeless blessings.", closing:"Warmly, with all our love" },
+  { slot:2,  id:"card-02", aiCard:"assets/cards/card-02.webp", name:"Ivory Grace", category:"Minimal", frame:"frame-arch", symbol:"❀", bg:"linear-gradient(155deg,#f8f1e3,#e4cfa8)", text:"#2b121b", tagline:"A CELEBRATION OF LOVE", message:"Join us for an intimate evening of vows, laughter, and timeless blessings.", closing:"Warmly, with all our love" },
   { slot:3,  id:"card-03", aiCard:"assets/cards/card-03.webp", name:"Emerald Heritage", category:"Heritage", frame:"frame-double", symbol:"✿", bg:"linear-gradient(155deg,#13382e,#071914)", text:"#f5dfb2", tagline:"ONE BEAUTIFUL JOURNEY", message:"Two souls, two families, one royal celebration under the stars.", closing:"Forever grateful for your presence" },
   { slot:4,  id:"card-04", aiCard:"assets/cards/card-04.webp", name:"Midnight Reception", category:"Modern", frame:"frame-minimal", symbol:"✧", bg:"linear-gradient(155deg,#112240,#284573)", text:"#f5dfb2", tagline:"AN EVENING OF ELEGANCE", message:"Request the pleasure of your company at our wedding reception gala.", closing:"Cocktails, dinner & dancing to follow" },
   { slot:5,  id:"card-05", aiCard:"assets/cards/card-05.webp", name:"Haldi Sunshine", category:"Pre-Wedding", frame:"frame-floral", symbol:"❁", bg:"linear-gradient(155deg,#f3b72f,#b87209)", text:"#251204", tagline:"A SPLASH OF TURMERIC & JOY", message:"Come celebrate with marigold, dhol, sunshine, and warm blessings.", closing:"Wear yellow & bring your brightest smile" },
@@ -440,7 +435,7 @@ const CARD_PRESETS = [
   { slot:8,  id:"card-08", aiCard:"assets/cards/card-08.webp", name:"Anand Karaj Gold", category:"Heritage", frame:"frame-double", symbol:"ੴ", bg:"linear-gradient(155deg,#4a1c24,#1d0a0f)", text:"#f7dfa8", tagline:"WAHEGURU JI KA KHALSA", message:"With the grace of Waheguru, we warmly invite you to our Anand Karaj.", closing:"Guru Ang Sang Waheguru" },
   { slot:9,  id:"card-09", aiCard:"assets/cards/card-09.webp", name:"Nikah Noor", category:"Heritage", frame:"frame-arch", symbol:"786", bg:"linear-gradient(155deg,#103538,#06181a)", text:"#f3dfb0", tagline:"BISMILLAH-IR-RAHMAN-IR-RAHIM", message:"Seeking your gracious presence and duas on the auspicious occasion of our Nikah.", closing:"With duas & affection" },
   { slot:10, id:"card-10", aiCard:"assets/cards/card-10.webp", name:"Regal Plum", category:"Traditional", frame:"frame-floral", symbol:"✦", bg:"linear-gradient(155deg,#3b1538,#190718)", text:"#f6e1b5", tagline:"ROYAL AFFAIR", message:"An unforgettable celebration of heritage, grace, and togetherness.", closing:"Await your gracious arrival" },
-  { slot:11, id:"card-11", aiCard:"assets/cards/card-11.webp", name:"Champagne Vows", category:"Minimal", frame:"frame-minimal", symbol:"✝", bg:"linear-gradient(155deg,#efe6d8,#cbb99e)", text:"#2a1d17", tagline:"TOGETHER IN GRACE", message:"We joyfully invite you to witness our marriage vows and reception.", closing:"God bless our new beginning" },
+    { slot:11, id:"card-11", aiCard:"assets/cards/card-11.webp", name:"Champagne Vows", category:"Minimal", frame:"frame-minimal", symbol:"✝", bg:"linear-gradient(155deg,#efe6d8,#cbb99e)", text:"#2a1d17", tagline:"TOGETHER IN GRACE", message:"We joyfully invite you to witness our marriage vows and reception.", closing:"God bless our new beginning" },
   { slot:12, id:"card-12", aiCard:"assets/cards/card-12.webp", name:"Sangeet Glam", category:"Modern", frame:"frame-double", symbol:"✧", bg:"linear-gradient(155deg,#5a1638,#230819)", text:"#ffe4b5", tagline:"NIGHTS OF RHYTHM & GLOW", message:"Bring your dancing shoes for a night of choreography, lights & celebration.", closing:"See you on the dance floor" }
 ].sort((a, b) => a.slot - b.slot);
 
@@ -483,6 +478,7 @@ function makeMonogram(bride, groom){
 
 function renderCardGrid(filter = "All"){
   const grid = $("cardGrid");
+  if(!grid) return;
   const list = (filter === "All" ? CARD_PRESETS : CARD_PRESETS.filter(p => p.category === filter))
     .slice().sort((a, b) => a.slot - b.slot);
   grid.innerHTML = list.map(p => {
@@ -514,8 +510,8 @@ function renderCardGrid(filter = "All"){
 
 function populatePresetSelect(){
   $("presetSelect").innerHTML = CARD_PRESETS.map(p => {
-    const slotLabel
-        return `<option value="${p.id}">#${slotLabel} — ${escapeHTML(p.name)} (${escapeHTML(p.category)})</option>`;
+    const slotLabel = String(p.slot).padStart(2, "0");
+    return `<option value="${p.id}">#${slotLabel} — ${escapeHTML(p.name)} (${escapeHTML(p.category)})</option>`;
   }).join("");
 }
 
@@ -607,7 +603,7 @@ function updatePreview(){
 
 ["symbol","tagline","bride","groom","weddingDate","venue","message","eventsDetail","closing","mapLink"].forEach(id => $(id).addEventListener("input", updatePreview));
 $("updateBtn").addEventListener("click", () => { updatePreview(); notify("4:5 preview updated."); });
-$("sampleBtn").addEventListener("click", () => {
+  $("sampleBtn").addEventListener("click", () => {
   $("bride").value = "Ananya Sharma"; $("groom").value = "Aarav Mehta";
   $("venue").value = "Taj Lake Palace, Udaipur";
   $("eventsDetail").value = "Haldi: 10 AM · Sangeet: 6 PM · Pheras: 8 PM";
@@ -664,8 +660,8 @@ $("photo").addEventListener("change", async e => {
   notify("Processing photo...");
   try{
     uploadedPhotoData = await uploadPhotoToStorage(file, $("inviteSlug")?.value);
-    $("previ
-          $("previewPhoto").style.display = "block";
+    $("previewPhoto").src = uploadedPhotoData;
+    $("previewPhoto").style.display = "block";
     notify(uploadedPhotoData.startsWith("http") ? "Photo uploaded to Storage!" : "Photo compressed & added!");
   }catch(_){
     notify("Could not read photo.");
@@ -728,8 +724,7 @@ function updateCountdown(){
   $("minutes").textContent = String(minutes).padStart(2,"0"); $("seconds").textContent = String(seconds).padStart(2,"0");
 }
 setInterval(updateCountdown, 1000);
-
-function getRsvpMessage(){
+  function getRsvpMessage(){
   const name = $("guestName").value.trim();
   if(!name){ notify("Please enter your name first."); $("guestName").focus(); return ""; }
   const count = Math.max(1, Math.min(99, Number($("guestCount").value) || 1));
@@ -769,8 +764,8 @@ const sb = (window.supabase && window.supabase.createClient)
   : null;
 
 function slugifyInviteId(raw){
-  return String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_-
-    }
+  return String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+}
 
 function getGuestCardUrl(id, template){
   const base = window.location.href.replace(/[^/?#]*([?#].*)?$/, "");
@@ -784,9 +779,11 @@ function getEditorCardUrl(id){
 }
 
 function syncEditorLink(){
-  const slug = slugifyInviteId($("inviteSlug")?.value);
+  const slug = slugifyInviteId($("inviteSlug")?.value) || "rahul-priya";
   const btn = $("editInEditorBtn");
-  if(btn) btn.href = getEditorCardUrl(slug);
+  if(btn) btn.href = getEditorCardUrl(slug === "rahul-priya" ? "" : slug);
+  const openBtn = $("showcaseOpenBtn");
+  if(openBtn) openBtn.href = getGuestCardUrl(slug, currentPreset.id || "card-01");
 }
 
 function orderCardsPositionOne(rows){
@@ -873,8 +870,7 @@ async function saveStudioCardToSupabase(){
   const id = slugifyInviteId(rawSlug) || ("svs-" + Date.now().toString(36));
   if($("inviteSlug")) $("inviteSlug").value = id;
   syncEditorLink();
-
-  const payload = {
+    const payload = {
     id,
     template: currentPreset.id || "card-01",
     updated_at: new Date().toISOString(),
@@ -912,7 +908,6 @@ async function saveStudioCardToSupabase(){
   }
   promoteToPositionOne(id);
   notify("Saved at Position #1: " + id);
-  await loadSavedCardsFromSupabase();
 }
 
 $("inviteSlug")?.addEventListener("input", syncEditorLink);
@@ -925,7 +920,6 @@ $("refreshSavedBtn")?.addEventListener("click", loadSavedCardsFromSupabase);
   const queryId = slugifyInviteId(params.get("id"));
   if(queryId && $("inviteSlug")) $("inviteSlug").value = queryId;
   syncEditorLink();
-  await loadSavedCardsFromSupabase();
   if(queryId && sb){
     const res = await sb.from("invitations").select("data").eq("id", queryId).single();
     if(res.data && res.data.data){
@@ -941,3 +935,6 @@ $("refreshSavedBtn")?.addEventListener("click", loadSavedCardsFromSupabase);
 </script>
 </body>
 </html>
+
+
+  
