@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shubh Vivah Studio — Royal Palace Wedding Invitation</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
@@ -111,7 +112,7 @@
   <!-- Gold Dust Canvas -->
   <canvas id="petalCanvas" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] pointer-events-none z-20"></canvas>
 
-  <!-- Main Container (100% Clean Guest View — No Edit Button) -->
+  <!-- Main Container (100% Clean Guest View) -->
   <main id="mainContent" class="relative w-full max-w-[480px] min-h-screen bg-[#1a0305] jaali-bg opacity-0 transition-opacity duration-1000 pb-24">
     <!-- 1. HERO -->
     <section class="min-h-[88vh] flex flex-col justify-between items-center text-center px-6 py-12">
@@ -231,7 +232,9 @@
     </section>
   </main>
     <script>
-    var STORAGE_KEY = 'SVS_CARD_01_DATA_V1';
+    var SUPABASE_URL = 'https://grrnhomwlcwpamgtyhvk.supabase.co';
+    var SUPABASE_KEY = 'sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM';
+    var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     function makeSvgPortrait(label) {
       var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='480' viewBox='0 0 360 480'><rect width='360' height='480' fill='#260407'/><circle cx='180' cy='180' r='70' fill='#d4af37' fill-opacity='0.22' stroke='#d4af37' stroke-width='2'/><path d='M90 420 C90 310 270 310 270 420' fill='#d4af37' fill-opacity='0.18' stroke='#d4af37' stroke-width='2'/><text x='180' y='455' fill='#f3e5ab' font-family='serif' font-size='20' text-anchor='middle'>" + label + "</text></svg>";
@@ -271,11 +274,6 @@
     };
 
     var cfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
-    try {
-      var saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) cfg = JSON.parse(saved);
-    } catch (e) {}
-
     var groomIdx = 0, brideIdx = 0;
 
     function openRoyalDoors() {
@@ -323,11 +321,11 @@
       document.getElementById('brideBio').textContent = cfg.bride.bio;
       document.getElementById('bridePhoto').src = cfg.bride.photos[brideIdx] || cfg.bride.photos[0];
 
-      document.getElementById('story-container').innerHTML = cfg.story.map(function(s) {
+      document.getElementById('story-container').innerHTML = (cfg.story || []).map(function(s) {
         return '<div class="royal-card rounded-xl p-4"><span class="text-[10px] tracking-[0.2em] text-[#d4af37] font-bold uppercase">' + s.year + '</span><h4 class="font-serif text-lg text-white font-semibold mt-0.5">' + s.title + '</h4><p class="text-xs text-[#f3e5ab]/75 mt-1">' + s.desc + '</p></div>';
       }).join('');
 
-      document.getElementById('functions-container').innerHTML = cfg.functions.map(function(fn) {
+      document.getElementById('functions-container').innerHTML = (cfg.functions || []).map(function(fn) {
         return '<div class="royal-card rounded-xl p-3.5 flex items-center gap-3.5">' +
           '<div class="w-20 h-20 shrink-0 rounded-lg overflow-hidden border border-[#d4af37]/50 bg-[#260407] shadow-md">' +
           '<img src="' + (fn.image || '') + '" alt="' + fn.name + '" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=\'https://placehold.co/160x160/260407/d4af37?text=' + encodeURIComponent(fn.name || 'Event') + '\'" />' +
@@ -340,7 +338,7 @@
           '</div></div>';
       }).join('');
 
-      document.getElementById('gallery-container').innerHTML = cfg.gallery.map(function(src) {
+      document.getElementById('gallery-container').innerHTML = (cfg.gallery || []).map(function(src) {
         return '<div class="rounded-xl overflow-hidden border border-[#d4af37]/30 aspect-[3/4] bg-[#260407]"><img src="' + src + '" class="w-full h-full object-cover" /></div>';
       }).join('');
 
@@ -354,6 +352,26 @@
       document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
       document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
       document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+
+    async function loadFromSupabase() {
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get('id');
+      if (!id) {
+        populateInvitation();
+        return;
+      }
+      try {
+        var res = await sb.from('invitations').select('data').eq('id', id).single();
+        if (res.data && res.data.data) {
+          cfg = res.data.data;
+          cfg.inviteId = id;
+        }
+      } catch (e) {
+        console.warn('Could not fetch from Supabase:', e);
+      }
+      populateInvitation();
+      updateCountdown();
     }
 
     function initCanvas() {
@@ -381,7 +399,7 @@
       loop();
     }
 
-    populateInvitation();
+    loadFromSupabase();
     updateCountdown();
     setInterval(updateCountdown, 1000);
     initCanvas();
