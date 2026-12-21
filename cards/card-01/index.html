@@ -65,12 +65,6 @@
       background: rgba(26, 3, 5, 0.75); border: 1px solid rgba(212, 175, 55, 0.5);
       color: #f3e5ab; font-size: 11px; display: flex; align-items: center; justify-content: center;
     }
-    .editor-input {
-      width: 100%; padding: 8px 12px; border-radius: 8px;
-      background: #2b0509; border: 1px solid rgba(212, 175, 55, 0.35);
-      color: #fdf8ec; outline: none;
-    }
-    .editor-input:focus { border-color: #d4af37; }
   </style>
 </head>
 <body class="bg-[#0f0204] text-[#fdf8ec] min-h-screen flex justify-center overflow-x-hidden">
@@ -99,7 +93,7 @@
       <div class="w-20 h-px bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto my-2"></div>
       <p id="gateCoupleNames" class="font-script text-4xl text-white drop-shadow">Aarav &amp; Ananya</p>
     </div>
-    <button id="openSealBtn" onclick="openRoyalDoors()"
+    <button id="openSealBtn" type="button" onclick="openRoyalDoors()"
       class="absolute z-30 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
       <span class="seal-ring"></span>
       <div class="w-24 h-24 rounded-full bg-gradient-to-br from-[#f3e5ab] via-[#d4af37] to-[#8a640f] p-[2.5px] shadow-[0_0_32px_rgba(212,175,55,0.65)] group-hover:scale-105 transition">
@@ -236,7 +230,6 @@
       <p class="mt-2 text-[9px] tracking-[0.25em] text-[#fdf8ec]/40 uppercase">Crafted by Shubh Vivah Studio</p>
     </section>
   </main>
-
     <script>
     function openRoyalDoors() {
       var gate = document.getElementById('gateOverlay');
@@ -346,10 +339,35 @@
       document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
     }
 
+    function initCanvas() {
+      var canvas = document.getElementById('petalCanvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      function resize() { canvas.width = canvas.offsetWidth; canvas.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+      var dots = [];
+      for (var i = 0; i < 24; i++) {
+        dots.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: 1.5 + Math.random() * 2.5, vy: 0.4 + Math.random() * 0.8, vx: (Math.random() - 0.5) * 0.4 });
+      }
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.55)';
+        for (var i = 0; i < dots.length; i++) {
+          var p = dots[i];
+          p.y += p.vy; p.x += p.vx;
+          if (p.y > canvas.height) { p.y = -5; p.x = Math.random() * canvas.width; }
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
     populateInvitation();
     updateCountdown();
     setInterval(updateCountdown, 1000);
-    </script>
-  
+    initCanvas();
+  </script>
 </body>
 </html>
