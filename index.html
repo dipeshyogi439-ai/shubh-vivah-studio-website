@@ -65,8 +65,10 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif}
 .template{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
 .template:hover{transform:translateY(-5px);border-color:var(--gold)}
 .template.active-card{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),0 14px 32px #0007}
-.art{height:245px;padding:12px;display:flex}
-.artinner{width:100%;height:100%;display:grid;place-content:center;justify-items:center;text-align:center;padding:16px;position:relative}
+.art{height:265px;padding:12px;display:flex;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.art.has-ai::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,9,16,.18),rgba(23,9,16,.72));pointer-events:none}
+.artinner{position:relative;z-index:2;width:100%;height:100%;display:grid;place-content:center;justify-items:center;text-align:center;padding:16px}
+.art.has-ai .artinner{background:rgba(23,9,16,.42);backdrop-filter:blur(1.5px);border-radius:6px}
 .artinner.frame-double{border:2px solid currentColor;outline:1px solid currentColor;outline-offset:-7px}
 .artinner.frame-arch{border:1.5px solid currentColor;border-radius:115px 115px 6px 6px;padding-top:26px}
 .artinner.frame-floral{border:1px solid currentColor;box-shadow:inset 0 0 0 6px rgba(255,255,255,.06)}
@@ -89,12 +91,6 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif}
 .package ul{padding-left:18px;flex:1}
 .package .btn{width:100%;margin-top:12px}
 
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.feature{padding:23px;background:var(--panel);border:1px solid var(--line)}
-.feature b{font:30px Georgia;color:var(--gold)}
-.feature h3{font-size:24px;color:var(--gold2);margin:10px 0}
-.feature p{font-size:12px;color:var(--muted);line-height:1.8}
-
 .creator{background:#21101a;border-block:1px solid var(--line)}
 .layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 .panel{padding:23px;background:var(--panel);border:1px solid var(--line);min-width:0}
@@ -107,14 +103,14 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif}
 .field textarea{min-height:72px;resize:vertical}
 .hint{font-size:10px;color:var(--muted);line-height:1.6}
 
-/* 4:5 Editorial Luxury Card Preview */
 .preview-wrap{position:sticky;top:96px}
 .preview{
   width:100%;aspect-ratio:4/5;padding:34px 26px;
   display:flex;align-items:center;justify-content:center;text-align:center;
   position:relative;overflow:hidden;transition:all .35s ease;
-  box-shadow:0 24px 60px #0009
+  box-shadow:0 24px 60px #0009;background-size:cover;background-position:center
 }
+.preview.has-ai::before{content:"";position:absolute;inset:0;background:rgba(23,9,16,.52);z-index:0}
 .preview-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .preview-inner{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 10px}
 .preview.frame-arch .preview-inner{padding-top:34px}
@@ -140,8 +136,6 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif}
 .time span{font-size:9px;letter-spacing:2px;color:var(--muted)}
 .mapbox,.rsvp{background:var(--panel);border:1px solid var(--line);padding:22px;text-align:center}
 .mapbox iframe{width:100%;height:280px;border:0;margin-top:16px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.gallery img{width:100%;height:230px;object-fit:cover;border:1px solid var(--line)}
 
 footer{padding:45px 0 20px;background:#10070c;border-top:1px solid var(--line)}
 .footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
@@ -152,28 +146,19 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
 #toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);z-index:100;background:var(--gold2);color:#210d17;padding:13px 20px;font-size:12px;max-width:90%;text-align:center;border-radius:4px;opacity:0;pointer-events:none;transition:.25s}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .qr{display:none;width:180px;height:180px;background:#fff;padding:8px;margin:12px auto}
-.notice{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px}
-
-#musicBtn{position:fixed;right:20px;bottom:20px;z-index:90;background:#26121cf2;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:11px 16px;font-size:11px;letter-spacing:1px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 28px #0008;backdrop-filter:blur(10px);transition:.25s}
-#musicBtn:hover{transform:translateY(-2px);background:#3a1b2b}
-#musicBtn.playing .dot{background:#e7c57c;box-shadow:0 0 10px #e7c57c;animation:pulse 1.4s infinite}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.65}}
 
 @media(max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:850px){
   nav{display:none;position:absolute;top:76px;left:0;right:0;background:#1d0c14;padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
   nav.open{display:flex}.menu{display:block}.nav>.btn{display:none}
-  .grid{grid-template-columns:repeat(2,1fr)}.packages,.features{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}.packages{grid-template-columns:repeat(2,1fr)}
   .layout{grid-template-columns:1fr}.preview-wrap{position:static}
 }
 @media(max-width:560px){
-  .section{padding:58px 0}.grid,.packages,.features,.footergrid,.row2{grid-template-columns:1fr}
-  .gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:155px}
+  .section{padding:58px 0}.grid,.packages,.footergrid,.row2{grid-template-columns:1fr}
   .countdown{gap:5px}.time{padding:13px 2px}.time strong{font-size:24px}
   .panel{padding:17px}.hero{min-height:520px}.preview-actions{grid-template-columns:1fr}
   .preview{padding:24px 16px}.preview-inner{padding:8px 4px}
-  #musicBtn{right:14px;bottom:14px;padding:10px 14px}
 }
 </style>
 </head>
@@ -183,7 +168,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
 <a href="#home" class="logo">Shubh Vivah<small>WEDDING INVITATION STUDIO</small></a>
 <nav id="nav">
   <a href="#home">HOME</a>
-  <a href="#templates">12 CARDS</a>
+  <a href="#templates">12 AI CARDS</a>
   <a href="#packages">PACKAGES</a>
   <a href="#create">STUDIO</a>
   <a href="#events">EVENTS</a>
@@ -197,15 +182,15 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
 <section class="hero" id="home"><div class="hero-inner wrap">
   <div class="eyebrow">4:5 EDITORIAL DIGITAL INVITATIONS</div>
   <h1>Your Love Story,<br>Beautifully Invited.</h1>
-  <p>Pick from 12 handcrafted Indian &amp; luxury wedding card presets with SVG filigree borders, monogram crests, and crisp PNG/HTML export.</p>
+  <p>12 AI-crafted Indian &amp; luxury wedding card presets with SVG filigree borders, monogram crests, and crisp PNG/HTML export.</p>
   <div class="actions">
-    <a class="btn" href="#templates">EXPLORE 12 CARDS</a>
+    <a class="btn" href="#templates">EXPLORE 12 AI CARDS</a>
     <a class="btn ghost" href="#create">OPEN CARD STUDIO</a>
   </div>
 </div></section>
 
 <div class="wrap"><div class="stats">
-  <div class="stat"><strong>12</strong><span>PREMIUM CARDS</span></div>
+  <div class="stat"><strong>12</strong><span>AI CARDS</span></div>
   <div class="stat"><strong>4:5</strong><span>INVITE RATIO</span></div>
   <div class="stat"><strong>2.5× PNG</strong><span>SHARP EXPORT</span></div>
 </div></div>
@@ -213,9 +198,9 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
 <section class="section" id="templates"><div class="wrap">
   <div class="heading">
     <div class="eyebrow">SIGNATURE COLLECTION</div>
-    <h2>12 Customizable Wedding Cards</h2>
+    <h2>12 Premium AI Wedding Cards</h2>
     <div class="line"></div>
-    <p>Filter by style and click any card to load its theme, frame, and blessing straight into the editor.</p>
+    <p>Filter by style and click any card to load its AI artwork, frame, and blessing straight into the editor.</p>
   </div>
   <div class="filters" id="filterBar">
     <button class="filter-btn active" data-filter="All">All (12)</button>
@@ -226,19 +211,16 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
     <button class="filter-btn" data-filter="Minimal">Minimal</button>
   </div>
   <div class="grid" id="cardGrid"></div>
-  <a href="card-1.html" style="display:block;padding:14px;border:1px solid #d7b36a;border-radius:14px;color:#faeccb;text-decoration:none;margin-bottom:12px;">Card #01 — Open Template</a>
-  
 </div></section>
 
 <section class="section dark" id="packages"><div class="wrap">
   <div class="heading"><div class="eyebrow">MADE FOR YOUR MOMENT</div><h2>Choose Your Experience</h2><div class="line"></div></div>
   <div class="packages">
-    <div class="package"><div class="eyebrow">ESSENTIAL</div><h3>Classic</h3><div class="price">₹499</div><p>Beautiful essentials for your special day.</p><ul><li>Any of 12 card themes</li><li>Name, date &amp; venue edit</li><li>WhatsApp &amp; HTML export</li><li>Countdown timer</li></ul><button class="btn" data-package="Classic">GET STARTED</button></div>
-    <div class="package featured"><div class="eyebrow">MOST POPULAR</div><h3>Premium</h3><div class="price">₹999</div><p>An elevated invitation experience.</p><ul><li>All 12 presets + SVG frames</li><li>Couple photo vignette</li><li>Google Maps &amp; QR code</li><li>2.5× PNG download</li></ul><button class="btn" data-package="Premium">CHOOSE PREMIUM</button></div>
+    <div class="package"><div class="eyebrow">ESSENTIAL</div><h3>Classic</h3><div class="price">₹499</div><p>Beautiful essentials for your special day.</p><ul><li>Any of 12 AI card themes</li><li>Name, date &amp; venue edit</li><li>WhatsApp &amp; HTML export</li><li>Countdown timer</li></ul><button class="btn" data-package="Classic">GET STARTED</button></div>
+    <div class="package featured"><div class="eyebrow">MOST POPULAR</div><h3>Premium</h3><div class="price">₹999</div><p>An elevated invitation experience.</p><ul><li>All 12 AI presets + SVG frames</li><li>Couple photo vignette</li><li>Google Maps &amp; QR code</li><li>2.5× PNG download</li></ul><button class="btn" data-package="Premium">CHOOSE PREMIUM</button></div>
     <div class="package"><div class="eyebrow">ROYAL EXPERIENCE</div><h3>Luxury</h3><div class="price">₹1,999</div><p>A complete digital wedding experience.</p><ul><li>Multi-event schedule strip</li><li>Monogram crest &amp; blessings</li><li>Guest RSVP &amp; copy tools</li><li>Priority studio support</li></ul><button class="btn" data-package="Luxury">GO LUXURY</button></div>
   </div>
 </div></section>
-
 <section class="section creator" id="create"><div class="wrap">
   <div class="heading">
     <div class="eyebrow">YOUR STORY, YOUR DESIGN</div>
@@ -250,7 +232,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
     <div class="panel">
       <h3>Personalise Your Card</h3>
       <div class="row2">
-        <div class="field"><label for="presetSelect">CARD PRESET (12)</label><select id="presetSelect"></select></div>
+        <div class="field"><label for="presetSelect">AI CARD PRESET (1–12)</label><select id="presetSelect"></select></div>
         <div class="field"><label for="frameSelect">FRAME STYLE</label><select id="frameSelect">
           <option value="frame-double">Royal Double + Filigree</option>
           <option value="frame-arch">Palace Arch</option>
@@ -263,6 +245,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
           <option value="ॐ">ॐ (Om)</option><option value="ੴ">ੴ (Ik Onkar)</option>
           <option value="786">786 (Bismillah)</option><option value="✝">✝ (Cross)</option>
           <option value="❀">❀ (Floral)</option><option value="✿">✿ (Lotus)</option>
+          <option value="❁">❁ (Marigold)</option><option value="✦">✦ (Royal Crest)</option>
           <option value="✧">✧ (Royal Star)</option><option value="♥">♥ (Heart)</option>
           <option value="">None</option>
         </select></div>
@@ -383,13 +366,12 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
 <footer><div class="wrap">
   <div class="footergrid">
     <div><div class="logo">Shubh Vivah<small>WEDDING INVITATION STUDIO</small></div><p>4:5 editorial wedding invitation designs crafted for modern couples.</p></div>
-    <div><h3>Explore</h3><p><a href="#templates">12 Cards</a><br><a href="#packages">Packages</a><br><a href="#create">Card Studio</a></p></div>
+    <div><h3>Explore</h3><p><a href="#templates">12 AI Cards</a><br><a href="#packages">Packages</a><br><a href="#create">Card Studio</a></p></div>
     <div><h3>Connect</h3><p><a href="#contact">Guest RSVP</a><br><a href="#events">Wedding Details</a></p></div>
   </div>
   <div class="copy">© 2026 Shubh Vivah Studio. Made with love.</div>
 </div></footer>
 
-<button id="musicBtn" type="button" aria-pressed="false" aria-label="Toggle ambient wedding music"><span class="dot"></span><span id="musicLabel">PLAY MUSIC</span></button>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
@@ -397,23 +379,39 @@ const $ = id => document.getElementById(id);
 const STUDIO_WHATSAPP = ""; // Optional: 91XXXXXXXXXX
 let uploadedPhotoData = "";
 let toastTimer;
+let lastMapQuery = "";
 
 const CARD_PRESETS = [
-  { id:"royal-red", name:"Royal Red & Gold", category:"Traditional", frame:"frame-double", symbol:"ॐ", bg:"linear-gradient(155deg,#650d20,#3a0714 55%,#7c1d34)", text:"#f8dfb0", tagline:"WITH THE BLESSINGS OF OUR FAMILIES", message:"Together with our families, we joyfully invite you to witness our sacred union.", closing:"Shubh Vivah • With love & blessings" },
-  { id:"ivory-grace", name:"Ivory Grace", category:"Minimal", frame:"frame-arch", symbol:"❀", bg:"linear-gradient(155deg,#f8f1e3,#e4cfa8)", text:"#2b121b", tagline:"A CELEBRATION OF LOVE", message:"Join us for an intimate evening of vows, laughter, and timeless blessings.", closing:"Warmly, with all our love" },
-  { id:"emerald-heritage", name:"Emerald Heritage", category:"Heritage", frame:"frame-double", symbol:"✿", bg:"linear-gradient(155deg,#13382e,#071914)", text:"#f5dfb2", tagline:"ONE BEAUTIFUL JOURNEY", message:"Two souls, two families, one royal celebration under the stars.", closing:"Forever grateful for your presence" },
-  { id:"midnight-soiree", name:"Midnight Reception", category:"Modern", frame:"frame-minimal", symbol:"✧", bg:"linear-gradient(155deg,#112240,#284573)", text:"#f5dfb2", tagline:"AN EVENING OF ELEGANCE", message:"Request the pleasure of your company at our wedding reception gala.", closing:"Cocktails, dinner & dancing to follow" },
-  { id:"haldi-sunshine", name:"Haldi Sunshine", category:"Pre-Wedding", frame:"frame-floral", symbol:"❁", bg:"linear-gradient(155deg,#f3b72f,#b87209)", text:"#251204", tagline:"A SPLASH OF TURMERIC & JOY", message:"Come celebrate with marigold, dhol, sunshine, and warm blessings.", closing:"Wear yellow & bring your brightest smile" },
-  { id:"mehendi-couture", name:"Mehendi Couture", category:"Pre-Wedding", frame:"frame-arch", symbol:"❀", bg:"linear-gradient(155deg,#2d5a3c,#14301e)", text:"#f4e6c1", tagline:"HENNA, SONGS & SMILES", message:"Join us as our hands are adorned with love, music, and tradition.", closing:"An afternoon of mehndi & memories" },
-  { id:"blush-romance", name:"Blush Romance", category:"Modern", frame:"frame-minimal", symbol:"♥", bg:"linear-gradient(155deg,#792e49,#30101e)", text:"#fae5dc", tagline:"TWO HEARTS, ONE JOURNEY", message:"Forever starts with your presence, smiles, and prayers.", closing:"With all our heart" },
-  { id:"anand-karaj", name:"Anand Karaj Gold", category:"Heritage", frame:"frame-double", symbol:"ੴ", bg:"linear-gradient(155deg,#4a1c24,#1d0a0f)", text:"#f7dfa8", tagline:"WAHEGURU JI KA KHALSA", message:"With the grace of Waheguru, we warmly invite you to our Anand Karaj.", closing:"Guru Ang Sang Waheguru" },
-  { id:"nikah-noor", name:"Nikah Noor", category:"Heritage", frame:"frame-arch", symbol:"786", bg:"linear-gradient(155deg,#103538,#06181a)", text:"#f3dfb0", tagline:"BISMILLAH-IR-RAHMAN-IR-RAHIM", message:"Seeking your gracious presence and duas on the auspicious occasion of our Nikah.", closing:"With duas & affection" },
-  { id:"regal-plum", name:"Regal Plum", category:"Traditional", frame:"frame-floral", symbol:"✦", bg:"linear-gradient(155deg,#3b1538,#190718)", text:"#f6e1b5", tagline:"ROYAL AFFAIR", message:"An unforgettable celebration of heritage, grace, and togetherness.", closing:"Await your gracious arrival" },
-  { id:"champagne-vows", name:"Champagne Vows", category:"Minimal", frame:"frame-minimal", symbol:"✝", bg:"linear-gradient(155deg,#efe6d8,#cbb99e)", text:"#2a1d17", tagline:"TOGETHER IN GRACE", message:"We joyfully invite you to witness our marriage vows and reception.", closing:"God bless our new beginning" },
-  { id:"sangeet-glam", name:"Sangeet Glam", category:"Modern", frame:"frame-double", symbol:"✧", bg:"linear-gradient(155deg,#5a1638,#230819)", text:"#ffe4b5", tagline:"NIGHTS OF RHYTHM & GLOW", message:"Bring your dancing shoes for a night of choreography, lights & celebration.", closing:"See you on the dance floor" }
-];
+  { slot:1,  id:"card-01", aiCard:"assets/cards/card-01.webp", name:"Royal Red & Gold", category:"Traditional", frame:"frame-double", symbol:"ॐ", bg:"linear-gradient(155deg,#650d20,#3a0714 55%,#7c1d34)", text:"#f8dfb0", tagline:"WITH THE BLESSINGS OF OUR FAMILIES", message:"Together with our families, we joyfully invite you to witness our sacred union.", closing:"Shubh Vivah • With love & blessings" },
+  { slot:2,  id:"card-02", aiCard:"assets/cards/card-02.webp", name:"Ivory Grace", category:"Minimal", frame:"frame-arch", symbol:"❀", bg:"linear-gradient(155deg,#f8f1e3,#e4cfa8)", text:"#2b121b", tagline:"A CELEBRATION OF LOVE", message:"Join us for an intimate evening of vows, laughter, and timeless blessings.", closing:"Warmly, with all our love" },
+  { slot:3,  id:"card-03", aiCard:"assets/cards/card-03.webp", name:"Emerald Heritage", category:"Heritage", frame:"frame-double", symbol:"✿", bg:"linear-gradient(155deg,#13382e,#071914)", text:"#f5dfb2", tagline:"ONE BEAUTIFUL JOURNEY", message:"Two souls, two families, one royal celebration under the stars.", closing:"Forever grateful for your presence" },
+  { slot:4,  id:"card-04", aiCard:"assets/cards/card-04.webp", name:"Midnight Reception", category:"Modern", frame:"frame-minimal", symbol:"✧", bg:"linear-gradient(155deg,#112240,#284573)", text:"#f5dfb2", tagline:"AN EVENING OF ELEGANCE", message:"Request the pleasure of your company at our wedding reception gala.", closing:"Cocktails, dinner & dancing to follow" },
+  { slot:5,  id:"card-05", aiCard:"assets/cards/card-05.webp", name:"Haldi Sunshine", category:"Pre-Wedding", frame:"frame-floral", symbol:"❁", bg:"linear-gradient(155deg,#f3b72f,#b87209)", text:"#251204", tagline:"A SPLASH OF TURMERIC & JOY", message:"Come celebrate with marigold, dhol, sunshine, and warm blessings.", closing:"Wear yellow & bring your brightest smile" },
+  { slot:6,  id:"card-06", aiCard:"assets/cards/card-06.webp", name:"Mehendi Couture", category:"Pre-Wedding", frame:"frame-arch", symbol:"❀", bg:"linear-gradient(155deg,#2d5a3c,#14301e)", text:"#f4e6c1", tagline:"HENNA, SONGS & SMILES", message:"Join us as our hands are adorned with love, music, and tradition.", closing:"An afternoon of mehndi & memories" },
+  { slot:7,  id:"card-07", aiCard:"assets/cards/card-07.webp", name:"Blush Romance", category:"Modern", frame:"frame-minimal", symbol:"♥", bg:"linear-gradient(155deg,#792e49,#30101e)", text:"#fae5dc", tagline:"TWO HEARTS, ONE JOURNEY", message:"Forever starts with your presence, smiles, and prayers.", closing:"With all our heart" },
+  { slot:8,  id:"card-08", aiCard:"assets/cards/card-08.webp", name:"Anand Karaj Gold", category:"Heritage", frame:"frame-double", symbol:"ੴ", bg:"linear-gradient(155deg,#4a1c24,#1d0a0f)", text:"#f7dfa8", tagline:"WAHEGURU JI KA KHALSA", message:"With the grace of Waheguru, we warmly invite you to our Anand Karaj.", closing:"Guru Ang Sang Waheguru" },
+  { slot:9,  id:"card-09", aiCard:"assets/cards/card-09.webp", name:"Nikah Noor", category:"Heritage", frame:"frame-arch", symbol:"786", bg:"linear-gradient(155deg,#103538,#06181a)", text:"#f3dfb0", tagline:"BISMILLAH-IR-RAHMAN-IR-RAHIM", message:"Seeking your gracious presence and duas on the auspicious occasion of our Nikah.", closing:"With duas & affection" },
+  { slot:10, id:"card-10", aiCard:"assets/cards/card-10.webp", name:"Regal Plum", category:"Traditional", frame:"frame-floral", symbol:"✦", bg:"linear-gradient(155deg,#3b1538,#190718)", text:"#f6e1b5", tagline:"ROYAL AFFAIR", message:"An unforgettable celebration of heritage, grace, and togetherness.", closing:"Await your gracious arrival" },
+  { slot:11, id:"card-11", aiCard:"assets/cards/card-11.webp", name:"Champagne Vows", category:"Minimal", frame:"frame-minimal", symbol:"✝", bg:"linear-gradient(155deg,#efe6d8,#cbb99e)", text:"#2a1d17", tagline:"TOGETHER IN GRACE", message:"We joyfully invite you to witness our marriage vows and reception.", closing:"God bless our new beginning" },
+  { slot:12, id:"card-12", aiCard:"assets/cards/card-12.webp", name:"Sangeet Glam", category:"Modern", frame:"frame-double", symbol:"✧", bg:"linear-gradient(155deg,#5a1638,#230819)", text:"#ffe4b5", tagline:"NIGHTS OF RHYTHM & GLOW", message:"Bring your dancing shoes for a night of choreography, lights & celebration.", closing:"See you on the dance floor" }
+].sort((a, b) => a.slot - b.slot);
 
+const aiCardStatus = {};
 let currentPreset = CARD_PRESETS[0];
+
+function checkAiCards(){
+  CARD_PRESETS.forEach(p => {
+    const img = new Image();
+    img.onload = () => {
+      aiCardStatus[p.id] = true;
+      const el = document.querySelector(`.template[data-id="${p.id}"] .art`);
+      if(el){ el.classList.add("has-ai"); el.style.backgroundImage = `url("${p.aiCard}?v=${Date.now()}")`; }
+      if(currentPreset.id === p.id) applyCardAppearance();
+    };
+    img.onerror = () => { aiCardStatus[p.id] = false; };
+    img.src = p.aiCard;
+  });
+}
 
 function notify(message){
   const t = $("toast"); t.textContent = message; t.classList.add("show");
@@ -437,22 +435,26 @@ function makeMonogram(bride, groom){
 
 function renderCardGrid(filter = "All"){
   const grid = $("cardGrid");
-  const list = filter === "All" ? CARD_PRESETS : CARD_PRESETS.filter(p => p.category === filter);
+  const list = (filter === "All" ? CARD_PRESETS : CARD_PRESETS.filter(p => p.category === filter))
+    .slice().sort((a, b) => a.slot - b.slot);
   grid.innerHTML = list.map(p => {
+    const slotLabel = String(p.slot).padStart(2, "0");
     const active = p.id === currentPreset.id ? " active-card" : "";
-    return `<div class="template${active}" data-id="${p.id}">
-      <div class="art" style="background:${p.bg}">
+    const hasAi = aiCardStatus[p.id] ? " has-ai" : "";
+    const bgStyle = aiCardStatus[p.id] ? `background-image:url("${p.aiCard}")` : `background:${p.bg}`;
+    return `<div class="template${active}" data-id="${p.id}" data-slot="${p.slot}">
+      <div class="art${hasAi}" style="${bgStyle}">
         <div class="artinner ${p.frame}" style="color:${p.text}">
           <div class="symbol">${escapeHTML(p.symbol || "✦")}</div>
-          <h3>${escapeHTML(p.name.split(" ")[0])}</h3>
+          <h3>#${slotLabel} ${escapeHTML(p.name.split(" ")[0])}</h3>
           <p>${escapeHTML(p.tagline)}</p>
         </div>
       </div>
       <div class="info">
-        <div class="badge">${escapeHTML(p.category)}</div>
+        <div class="badge">SLOT #${slotLabel} • ${escapeHTML(p.category)}</div>
         <h3>${escapeHTML(p.name)}</h3>
         <p>${escapeHTML(p.message.slice(0, 62))}...</p>
-        <button class="btn small" data-select="${p.id}">USE THIS CARD</button>
+        <button class="btn small" data-select="${p.id}">USE CARD #${slotLabel}</button>
       </div>
     </div>`;
   }).join("");
@@ -460,15 +462,19 @@ function renderCardGrid(filter = "All"){
 }
 
 function populatePresetSelect(){
-  $("presetSelect").innerHTML = CARD_PRESETS.map(p => `<option value="${p.id}">${escapeHTML(p.name)} (${escapeHTML(p.category)})</option>`).join("");
+  $("presetSelect").innerHTML = CARD_PRESETS.map(p => {
+    const slotLabel = String(p.slot).padStart(2, "0");
+    return `<option value="${p.id}">#${slotLabel} — ${escapeHTML(p.name)} (${escapeHTML(p.category)})</option>`;
+  }).join("");
 }
 
 function applyCardAppearance(){
   const frame = $("frameSelect").value;
   const card = $("previewCard");
-  card.className = "preview " + frame;
-  card.style.background = currentPreset.bg;
-  card.style.color = currentPreset.text;
+  const hasAi = Boolean(aiCardStatus[currentPreset.id]);
+  card.className = "preview " + frame + (hasAi ? " has-ai" : "");
+  card.style.background = hasAi ? `url("${currentPreset.aiCard}") center/cover` : currentPreset.bg;
+  card.style.color = hasAi ? "#f8dfb0" : currentPreset.text;
   $("svgDouble").style.display = frame === "frame-double" ? "block" : "none";
   $("svgArch").style.display = frame === "frame-arch" ? "block" : "none";
   $("svgFloral").style.display = frame === "frame-floral" ? "block" : "none";
@@ -487,7 +493,7 @@ function selectPreset(id, scrollToStudio = false){
   applyCardAppearance();
   updatePreview();
   renderCardGrid(document.querySelector(".filter-btn.active")?.dataset.filter || "All");
-  if(scrollToStudio){ $("create").scrollIntoView({ behavior:"smooth" }); notify(found.name + " loaded!"); }
+  if(scrollToStudio){ $("create").scrollIntoView({ behavior:"smooth" }); notify("Card #" + String(found.slot).padStart(2,"0") + " loaded!"); }
 }
 
 document.querySelectorAll("#filterBar .filter-btn").forEach(btn => btn.addEventListener("click", () => {
@@ -538,7 +544,11 @@ function updatePreview(){
 
   $("mapVenueText").textContent = venue;
   $("mapButton").href = getMapUrl();
-  $("mapFrame").src = "https://maps.google.com/maps?q=" + encodeURIComponent(venue || "India") + "&output=embed";
+  const mapQuery = venue || "India";
+  if(mapQuery !== lastMapQuery){
+    lastMapQuery = mapQuery;
+    $("mapFrame").src = "https://maps.google.com/maps?q=" + encodeURIComponent(mapQuery) + "&output=embed";
+  }
 
   updateCountdown();
   return { sym, bride, groom, tagline, venue, message, eventsDetail, closing, date: dateStr };
@@ -569,9 +579,14 @@ $("photo").addEventListener("change", e => {
 });
 
 function buildCardHTML(data){
-  const photo = uploadedPhotoData ? '<img src="' + uploadedPhotoData + '" style="width:118px;height:118px;border-radius:50%;object-fit:cover;border:2px solid currentColor;margin:10px auto;display:block" alt="Couple">' : "";
-  const ev = data.eventsDetail ? '<div style="margin-top:12px;padding:8px 12px;border-top:1px solid currentColor;border-bottom:1px solid currentColor;font-size:12px;white-space:pre-wrap">' + escapeHTML(data.eventsDetail) + '</div>' : "";
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(data.bride)} weds ${escapeHTML(data.groom)}</title></head><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#14080e;padding:24px;font-family:Georgia,serif"><article style="width:min(440px,100%);aspect-ratio:4/5;padding:38px 26px;background:${currentPreset.bg};color:${currentPreset.text};border:3px double currentColor;display:flex;flex-direction:column;justify-content:space-between;text-align:center"><div><div style="font-size:12px;letter-spacing:3px">${escapeHTML(data.symbol)} ${escapeHTML(makeMonogram(data.bride,data.groom))}</div><div style="font-size:10px;letter-spacing:3px;margin-top:8px">${escapeHTML(data.tagline)}</div></div><div>${photo}<h1 style="margin:6px 0;font-weight:500">${escapeHTML(data.bride)}</h1><div style="font-style:italic;opacity:.85">weds</div><h1 style="margin:6px 0;font-weight:500">${escapeHTML(data.groom)}</h1><p style="line-height:1.8">${escapeHTML(data.message)}</p><p>${escapeHTML(data.date)}</p><p>${escapeHTML(data.venue)}</p>${ev}</div><div style="font-style:italic">${escapeHTML(data.closing)}</div></article></body></html>`;
+  const isSquare = $("photoShape").value === "square";
+  const photoStyle = isSquare
+    ? "width:190px;height:122px;border-radius:6px;object-fit:cover;border:2px solid currentColor;margin:10px auto;display:block"
+    : "width:118px;height:118px;border-radius:50%;object-fit:cover;border:2px solid currentColor;margin:10px auto;display:block";
+  const photo = uploadedPhotoData ? `<img src="${uploadedPhotoData}" style="${photoStyle}" alt="Couple">` : "";
+  const ev = data.eventsDetail ? `<div style="margin-top:12px;padding:8px 12px;border-top:1px solid currentColor;border-bottom:1px solid currentColor;font-size:12px;white-space:pre-wrap">${escapeHTML(data.eventsDetail)}</div>` : "";
+  const bgStyle = aiCardStatus[currentPreset.id] ? `background:url('${escapeHTML(currentPreset.aiCard)}') center/cover` : `background:${escapeHTML(currentPreset.bg)}`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(data.bride)} weds ${escapeHTML(data.groom)}</title></head><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#14080e;padding:24px;font-family:Georgia,serif"><article style="width:min(440px,100%);aspect-ratio:4/5;padding:38px 26px;${bgStyle};color:#f8dfb0;border:3px double currentColor;display:flex;flex-direction:column;justify-content:space-between;text-align:center"><div><div style="font-size:12px;letter-spacing:3px">${escapeHTML(data.symbol)} ${escapeHTML(makeMonogram(data.bride,data.groom))}</div><div style="font-size:10px;letter-spacing:3px;margin-top:8px">${escapeHTML(data.tagline)}</div></div><div>${photo}<h1 style="margin:6px 0;font-weight:500">${escapeHTML(data.bride)}</h1><div style="font-style:italic;opacity:.85">weds</div><h1 style="margin:6px 0;font-weight:500">${escapeHTML(data.groom)}</h1><p style="line-height:1.8">${escapeHTML(data.message)}</p><p>${escapeHTML(data.date)}</p><p>${escapeHTML(data.venue)}</p>${ev}</div><div style="font-style:italic">${escapeHTML(data.closing)}</div></article></body></html>`;
 }
 
 $("downloadBtn").addEventListener("click", () => {
@@ -636,44 +651,10 @@ $("copyRsvpBtn").addEventListener("click", async () => {
   try{ await navigator.clipboard.writeText(text); notify("RSVP text copied!"); }catch(e){}
 });
 
-let audioCtx = null, masterGain = null, droneOscs = [], melodyTimer = null, isPlaying = false;
-const ragaNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
-function playPluck(freq, vol = 0.06){
-  if(!audioCtx || !isPlaying) return;
-  const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), osc2 = audioCtx.createOscillator();
-  const filter = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
-  osc.type = "triangle"; osc2.type = "sine"; osc.frequency.setValueAtTime(freq, now); osc2.frequency.setValueAtTime(freq * 2, now);
-  filter.type = "lowpass"; filter.frequency.setValueAtTime(1200, now); filter.frequency.exponentialRampToValueAtTime(420, now + 2.8);
-  g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(vol, now + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
-  osc.connect(filter); osc2.connect(filter); filter.connect(g); g.connect(masterGain); osc.start(now); osc2.start(now); osc.stop(now + 3.3); osc2.stop(now + 3.3);
-}
-function startMusic(){
-  if(!audioCtx){
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)(); masterGain = audioCtx.createGain();
-    const delay = audioCtx.createDelay(), fb = audioCtx.createGain();
-    delay.delayTime.value = 0.42; fb.gain.value = 0.28;
-    masterGain.connect(audioCtx.destination); masterGain.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(audioCtx.destination);
-    masterGain.gain.value = 0.001;
-  }
-  if(audioCtx.state === "suspended") audioCtx.resume();
-  const now = audioCtx.currentTime; masterGain.gain.cancelScheduledValues(now); masterGain.gain.linearRampToValueAtTime(0.35, now + 1.2);
-  [130.81, 196.00].forEach(f => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.value = 0.055; o.connect(g); g.connect(masterGain); o.start(); droneOscs.push(o); });
-  isPlaying = true; let step = 0; const pattern = [0,2,3,4,5,4,3,2,1,2,4,6,5,3,2,0];
-  const tick = () => { if(!isPlaying) return; playPluck(ragaNotes[pattern[step % pattern.length]], 0.07); if(step % 4 === 0) playPluck(ragaNotes[0] / 2, 0.045); step++; melodyTimer = setTimeout(tick, 1300 + Math.random() * 550); };
-  tick(); $("musicBtn").classList.add("playing"); $("musicBtn").setAttribute("aria-pressed","true"); $("musicLabel").textContent = "PAUSE MUSIC";
-}
-function stopMusic(){
-  isPlaying = false; clearTimeout(melodyTimer);
-  if(audioCtx && masterGain){ const now = audioCtx.currentTime; masterGain.gain.cancelScheduledValues(now); masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.5); }
-  setTimeout(() => { droneOscs.forEach(o => { try{ o.stop(); }catch(e){} }); droneOscs = []; }, 550);
-  $("musicBtn").classList.remove("playing"); $("musicBtn").setAttribute("aria-pressed","false"); $("musicLabel").textContent = "PLAY MUSIC";
-}
-$("musicBtn").addEventListener("click", () => isPlaying ? stopMusic() : startMusic());
-
 populatePresetSelect();
 renderCardGrid("All");
 selectPreset(CARD_PRESETS[0].id, false);
+checkAiCards();
 </script>
 </body>
 </html>
-
