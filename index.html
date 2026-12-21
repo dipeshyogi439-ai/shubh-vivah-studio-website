@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#170910">
 <meta name="description" content="Create a luxury digital wedding invitation with Shubh Vivah Studio.">
+<meta property="og:title" content="Shubh Vivah Studio | 4:5 Luxury Wedding Invitations">
+<meta property="og:description" content="12 AI-crafted Indian & luxury wedding card presets with live preview, QR codes, and Supabase cloud links.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <title>Shubh Vivah Studio | 4:5 Luxury Wedding Invitations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,7 +104,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{margin-bottom:13px}
 .field label{display:block;font-size:9px;color:var(--gold);margin-bottom:6px;letter-spacing:1.3px}
-.field input,.field textarea,.field select{width:100%;padding:11px 12px;background:#170a10;border:1px solid var(--line);color:white;border-radius:3px;outline:none}
+  .field input,.field textarea,.field select{width:100%;padding:11px 12px;background:#170a10;border:1px solid var(--line);color:white;border-radius:3px;outline:none}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
 .field textarea{min-height:72px;resize:vertical}
 .hint{font-size:10px;color:var(--muted);line-height:1.6}
@@ -180,6 +184,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
 </style>
 </head>
 <body>
+<noscript><div style="padding:16px;text-align:center;background:#421b2a;color:#f5dfb2">JavaScript is required for live card preview and Supabase sync.</div></noscript>
 <div class="top">✦ THE ART OF A BEAUTIFUL BEGINNING ✦</div>
 <header><div class="wrap nav">
 <a href="#home" class="logo">Shubh Vivah<small>WEDDING INVITATION STUDIO</small></a>
@@ -203,7 +208,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
   <p>12 AI-crafted Indian &amp; luxury wedding card presets with SVG filigree borders, monogram crests, and crisp PNG/HTML export.</p>
   <div class="actions">
     <a class="btn" href="#templates">EXPLORE 12 AI CARDS</a>
-    <a class="btn ghost" href="#create">OPEN CARD STUDIO</a>
+        <a class="btn ghost" href="#create">OPEN CARD STUDIO</a>
   </div>
 </div></section>
 
@@ -253,9 +258,9 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
 <section class="section dark" id="packages"><div class="wrap">
   <div class="heading"><div class="eyebrow">MADE FOR YOUR MOMENT</div><h2>Choose Your Experience</h2><div class="line"></div></div>
   <div class="packages">
-    <div class="package"><div class="eyebrow">ESSENTIAL</div><h3>Classic</h3><div class="price">₹499</div><p>Beautiful essentials for your special day.</p><ul><li>Any of 12 AI card themes</li><li>Name, date &amp; venue edit</li><li>WhatsApp &amp; HTML export</li><li>Countdown timer</li></ul><button class="btn" data-package="Classic">GET STARTED</button></div>
-    <div class="package featured"><div class="eyebrow">MOST POPULAR</div><h3>Premium</h3><div class="price">₹999</div><p>An elevated invitation experience.</p><ul><li>All 12 AI presets + SVG frames</li><li>Couple photo vignette</li><li>Google Maps &amp; QR code</li><li>2.5× PNG download</li></ul><button class="btn" data-package="Premium">CHOOSE PREMIUM</button></div>
-    <div class="package"><div class="eyebrow">ROYAL EXPERIENCE</div><h3>Luxury</h3><div class="price">₹1,999</div><p>A complete digital wedding experience.</p><ul><li>Multi-event schedule strip</li><li>Monogram crest &amp; blessings</li><li>Guest RSVP &amp; copy tools</li><li>Priority studio support</li></ul><button class="btn" data-package="Luxury">GO LUXURY</button></div>
+    <div class="package"><div class="eyebrow">ESSENTIAL • 24H DELIVERY</div><h3>Classic</h3><div class="price">₹499</div><p>Beautiful essentials for your special day.</p><ul><li>Any of 12 AI card themes</li><li>Name, date &amp; venue edit</li><li>WhatsApp &amp; HTML export</li><li>Countdown timer</li><li>1 revision included</li></ul><button class="btn" data-package="Classic">GET STARTED</button></div>
+    <div class="package featured"><div class="eyebrow">MOST POPULAR • 12H DELIVERY</div><h3>Premium</h3><div class="price">₹999</div><p>An elevated invitation experience.</p><ul><li>All 12 AI presets + SVG frames</li><li>Couple photo vignette</li><li>Google Maps &amp; QR code</li><li>2.5× PNG download</li><li>Shareable Supabase guest link</li></ul><button class="btn" data-package="Premium">CHOOSE PREMIUM</button></div>
+    <div class="package"><div class="eyebrow">ROYAL EXPERIENCE • PRIORITY</div><h3>Luxury</h3><div class="price">₹1,999</div><p>A complete digital wedding experience.</p><ul><li>Multi-event schedule strip</li><li>Monogram crest &amp; blessings</li><li>Guest RSVP &amp; copy tools</li><li>Priority studio support</li><li>Unlimited edits via editor.html</li></ul><button class="btn" data-package="Luxury">GO LUXURY</button></div>
   </div>
 </div></section>
 <section class="section creator" id="create"><div class="wrap">
@@ -310,7 +315,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
       <div class="field"><label for="closing">CLOSING LINE</label><input id="closing" value="With love, warmth &amp; blessings"></div>
       <div class="row2">
         <div class="field"><label for="photo">COUPLE PHOTO (MAX 8MB)</label><input id="photo" type="file" accept="image/*"></div>
-        <div class="field"><label for="package">PACKAGE</label><select id="package"><option>Classic</option><option selected>Premium</option><option>Luxury</option></select></div>
+                <div class="field"><label for="package">PACKAGE</label><select id="package"><option>Classic</option><option selected>Premium</option><option>Luxury</option></select></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <button class="btn" id="updateBtn">UPDATE PREVIEW</button>
@@ -426,7 +431,7 @@ let lastMapQuery = "";
 
 const CARD_PRESETS = [
   { slot:1,  id:"card-01", aiCard:"assets/cards/card-01.webp", name:"Royal Red & Gold", category:"Traditional", frame:"frame-double", symbol:"ॐ", bg:"linear-gradient(155deg,#650d20,#3a0714 55%,#7c1d34)", text:"#f8dfb0", tagline:"WITH THE BLESSINGS OF OUR FAMILIES", message:"Together with our families, we joyfully invite you to witness our sacred union.", closing:"Shubh Vivah • With love & blessings" },
-  { slot:2,  id:"card-02", aiCard:"assets/cards/card-02.webp", name:"Ivory Grace", category:"Minimal", frame:"frame-arch", symbol:"❀", bg:"linear-gradient(155deg,#f8f1e3,#e4cfa8)", text:"#2b121b", tagline:"A CELEBRATION OF LOVE", message:"Join us for an intimate evening of vows, laughter, and timeless blessings.", closing:"Warmly, with all our love" },
+    { slot:2,  id:"card-02", aiCard:"assets/cards/card-02.webp", name:"Ivory Grace", category:"Minimal", frame:"frame-arch", symbol:"❀", bg:"linear-gradient(155deg,#f8f1e3,#e4cfa8)", text:"#2b121b", tagline:"A CELEBRATION OF LOVE", message:"Join us for an intimate evening of vows, laughter, and timeless blessings.", closing:"Warmly, with all our love" },
   { slot:3,  id:"card-03", aiCard:"assets/cards/card-03.webp", name:"Emerald Heritage", category:"Heritage", frame:"frame-double", symbol:"✿", bg:"linear-gradient(155deg,#13382e,#071914)", text:"#f5dfb2", tagline:"ONE BEAUTIFUL JOURNEY", message:"Two souls, two families, one royal celebration under the stars.", closing:"Forever grateful for your presence" },
   { slot:4,  id:"card-04", aiCard:"assets/cards/card-04.webp", name:"Midnight Reception", category:"Modern", frame:"frame-minimal", symbol:"✧", bg:"linear-gradient(155deg,#112240,#284573)", text:"#f5dfb2", tagline:"AN EVENING OF ELEGANCE", message:"Request the pleasure of your company at our wedding reception gala.", closing:"Cocktails, dinner & dancing to follow" },
   { slot:5,  id:"card-05", aiCard:"assets/cards/card-05.webp", name:"Haldi Sunshine", category:"Pre-Wedding", frame:"frame-floral", symbol:"❁", bg:"linear-gradient(155deg,#f3b72f,#b87209)", text:"#251204", tagline:"A SPLASH OF TURMERIC & JOY", message:"Come celebrate with marigold, dhol, sunshine, and warm blessings.", closing:"Wear yellow & bring your brightest smile" },
@@ -498,7 +503,7 @@ function renderCardGrid(filter = "All"){
         <h3>${escapeHTML(p.name)}</h3>
         <p>${escapeHTML(p.message.slice(0, 62))}...</p>
         ${p.slot === 1
-  ? `<a class="btn small" href="cards/card-01/" target="_blank" rel="noopener">OPEN LIVE CARD #01</a>`
+  ? `<a class="btn small" href="${escapeHTML(getGuestCardUrl(slugifyInviteId($("inviteSlug")?.value) || "rahul-priya", "card-01"))}" target="_blank" rel="noopener">OPEN LIVE CARD #01</a>`
   : `<button class="btn small" data-select="${p.id}">USE CARD #${slotLabel}</button>`
         }
       </div>
@@ -509,8 +514,8 @@ function renderCardGrid(filter = "All"){
 
 function populatePresetSelect(){
   $("presetSelect").innerHTML = CARD_PRESETS.map(p => {
-    const slotLabel = String(p.slot).padStart(2, "0");
-    return `<option value="${p.id}">#${slotLabel} — ${escapeHTML(p.name)} (${escapeHTML(p.category)})</option>`;
+    const slotLabel
+        return `<option value="${p.id}">#${slotLabel} — ${escapeHTML(p.name)} (${escapeHTML(p.category)})</option>`;
   }).join("");
 }
 
@@ -614,14 +619,57 @@ $("sampleBtn").addEventListener("click", () => {
   updatePreview(); notify("Sample couple details filled!");
 });
 
-$("photo").addEventListener("change", e => {
+function compressPhotoFile(file, maxW = 900, quality = 0.72){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxW / (img.width || maxW));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
+        canvas.height = Math.max(1, Math.round((img.height || maxW) * scale));
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadPhotoToStorage(file, slug){
+  const compressed = await compressPhotoFile(file);
+  if(!sb || !sb.storage) return compressed;
+  const folder = slugifyInviteId(slug) || "studio";
+  const path = folder + "/studio-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7) + ".jpg";
+  try{
+    const blob = await (await fetch(compressed)).blob();
+    const { error } = await sb.storage.from("invitation-media").upload(path, blob, { contentType: "image/jpeg", upsert: true });
+    if(!error){
+      const { data } = sb.storage.from("invitation-media").getPublicUrl(path);
+      if(data && data.publicUrl) return data.publicUrl;
+    }
+  }catch(_){}
+  return compressed;
+}
+
+$("photo").addEventListener("change", async e => {
   const file = e.target.files && e.target.files[0];
   if(!file) return;
   if(!file.type.startsWith("image/")){ notify("Please choose an image file."); e.target.value = ""; return; }
   if(file.size > 8 * 1024 * 1024){ notify("Photo must be smaller than 8 MB."); e.target.value = ""; return; }
-  const reader = new FileReader();
-  reader.onload = ev => { uploadedPhotoData = ev.target.result; $("previewPhoto").src = uploadedPhotoData; $("previewPhoto").style.display = "block"; notify("Photo added!"); };
-  reader.readAsDataURL(file);
+  notify("Processing photo...");
+  try{
+    uploadedPhotoData = await uploadPhotoToStorage(file, $("inviteSlug")?.value);
+    $("previ
+          $("previewPhoto").style.display = "block";
+    notify(uploadedPhotoData.startsWith("http") ? "Photo uploaded to Storage!" : "Photo compressed & added!");
+  }catch(_){
+    notify("Could not read photo.");
+  }
 });
 
 function buildCardHTML(data){
@@ -664,6 +712,7 @@ $("shareBtn").addEventListener("click", async () => {
 $("qrBtn").addEventListener("click", () => {
   const img = $("qrImage");
   img.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(getMapUrl());
+  img.onerror = () => { img.style.display = "none"; $("qrHint").textContent = "QR service unavailable. Share the Google Maps link directly."; };
   img.style.display = "block"; $("qrHint").textContent = "Scan to open venue in Google Maps."; notify("QR code generated.");
 });
 
@@ -686,8 +735,21 @@ function getRsvpMessage(){
   const count = Math.max(1, Math.min(99, Number($("guestCount").value) || 1));
   return "Wedding RSVP\nName: " + name + "\nResponse: " + $("attendance").value + "\nGuests: " + count + "\nMessage: " + $("guestMessage").value.trim();
 }
-$("rsvpBtn").addEventListener("click", () => {
+$("rsvpBtn").addEventListener("click", async () => {
   const text = getRsvpMessage(); if(!text) return;
+  const slug = slugifyInviteId($("inviteSlug")?.value) || "default";
+  const count = Math.max(1, Math.min(99, Number($("guestCount").value) || 1));
+  if(sb){
+    try{
+      await sb.from("rsvps").insert({
+        invitation_id: slug,
+        guest_name: $("guestName").value.trim(),
+        attendance: $("attendance").value,
+        guest_count: count,
+        message: $("guestMessage").value.trim()
+      });
+    }catch(_){}
+  }
   window.open((STUDIO_WHATSAPP ? "https://wa.me/" + STUDIO_WHATSAPP : "https://wa.me/") + "?text=" + encodeURIComponent(text), "_blank", "noopener");
 });
 $("copyRsvpBtn").addEventListener("click", async () => {
@@ -707,12 +769,13 @@ const sb = (window.supabase && window.supabase.createClient)
   : null;
 
 function slugifyInviteId(raw){
-  return String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
-}
+  return String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_-
+    }
 
-function getGuestCardUrl(id){
+function getGuestCardUrl(id, template){
   const base = window.location.href.replace(/[^/?#]*([?#].*)?$/, "");
-  return base + "cards/card-01/index.html?id=" + encodeURIComponent(id);
+  const tpl = slugifyInviteId(template) || "card-01";
+  return base + "cards/card-01/index.html?id=" + encodeURIComponent(id) + "&template=" + encodeURIComponent(tpl);
 }
 
 function getEditorCardUrl(id){
@@ -728,15 +791,7 @@ function syncEditorLink(){
 
 function orderCardsPositionOne(rows){
   const list = Array.isArray(rows) ? rows.slice() : [];
-  const localOrder = JSON.parse(localStorage.getItem("svs_pos1_order") || "[]");
   list.sort((a, b) => {
-    const aIdx = localOrder.indexOf(a.id);
-    const bIdx = localOrder.indexOf(b.id);
-    if(aIdx !== -1 || bIdx !== -1){
-      if(aIdx === -1) return 1;
-      if(bIdx === -1) return -1;
-      return aIdx - bIdx;
-    }
     const aTime = Date.parse(a.updated_at || a.created_at || 0) || 0;
     const bTime = Date.parse(b.updated_at || b.created_at || 0) || 0;
     return bTime - aTime;
@@ -768,7 +823,7 @@ function renderSavedCards(rows){
     const bride = data.bride?.name || data.brideName || "Bride";
     const dateLabel = data.weddingDateLabel || data.weddingDateISO || "Date TBA";
     const cityLabel = data.cityLabel || data.venue || "Venue TBA";
-    const guestUrl = getGuestCardUrl(row.id);
+    const guestUrl = getGuestCardUrl(row.id, row.template);
     const editUrl = getEditorCardUrl(row.id);
     return `<article class="saved-card${pos === 1 ? " pos-1" : ""}">
       <span class="pos-pill">Position #${pos}${pos === 1 ? " • Featured" : ""}</span>
@@ -802,7 +857,8 @@ async function loadSavedCardsFromSupabase(){
     return;
   }
   if(status) status.textContent = "Loading saved cards from Supabase...";
-  const res = await sb.from("invitations").select("*").limit(30);
+  let res = await sb.from("invitations").select("*").order("updated_at", { ascending: false }).limit(30);
+  if(res.error) res = await sb.from("invitations").select("*").limit(30);
   if(res.error){
     if(status) status.textContent = "Supabase error: " + res.error.message;
     return;
@@ -821,6 +877,7 @@ async function saveStudioCardToSupabase(){
   const payload = {
     id,
     template: currentPreset.id || "card-01",
+    updated_at: new Date().toISOString(),
     data: {
       inviteId: id,
       weddingDateISO: $("weddingDate")?.value || "2027-02-14T19:00",
@@ -836,11 +893,11 @@ async function saveStudioCardToSupabase(){
         name: d.bride,
         parents: "",
         bio: d.closing,
-        photos: uploadedPhotoData ? [uploadedPhotoData] : []
+        photos: []
       },
       story: [],
       functions: d.eventsDetail ? [{ name: "Schedule", date: d.date, venue: d.venue, map: getMapUrl(), image: "" }] : [],
-      gallery: uploadedPhotoData ? [uploadedPhotoData] : []
+      gallery: []
     }
   };
 
@@ -884,5 +941,3 @@ $("refreshSavedBtn")?.addEventListener("click", loadSavedCardsFromSupabase);
 </script>
 </body>
 </html>
-
-  
