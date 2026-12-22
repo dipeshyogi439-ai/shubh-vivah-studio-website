@@ -222,32 +222,55 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
     <div class="line"></div>
     <p>Open Card-01 or Card-02 live, or customize names, date, venue, and photo directly in the studio below.</p>
   </div>
-  <div class="panel" style="max-width:780px;margin:0 auto 38px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center">
-    <div class="preview frame-double" id="showcaseCard" style="background:linear-gradient(155deg,#650d20,#3a0714 55%,#7c1d34);color:#f8dfb0;aspect-ratio:4/5;box-shadow:0 20px 50px #0008">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:920px;margin:0 auto 38px;">
+  <!-- Card-01 -->
+  <div class="panel" style="display:grid;gap:16px;padding:22px;">
+    <div class="preview frame-double" id="showcaseCard" style="min-height:220px;">
       <div class="preview-inner">
-        <div class="crest-box"><span>ॐ</span><span id="showcaseSlotLabel">LIVE CARD #01</span></div>
+        <div class="crest-box"><span>ॐ</span><span id="showcaseMonogram"></span></div>
         <div>
           <div class="card-tagline" id="showcaseTagline">ROYAL PALACE DOORS</div>
-          <h2 id="showcaseTitle" style="font-size:36px;margin:8px 0;font-weight:500">Interactive Invite</h2>
+          <h3 id="showcaseTitle" style="font-size:28px;margin:6px 0;">Card-01 Live</h3>
           <div class="gold-rule"></div>
-          <p style="font:12.5px/1.75 Georgia,serif">Tap to open the live invitation with venue map, countdown, and shareable link.</p>
+          <div class="card-closing">Shubh Vivah Studio</div>
         </div>
-        <div class="card-closing">Shubh Vivah Studio</div>
       </div>
     </div>
     <div>
-      <div class="badge" style="margin-bottom:8px">FEATURED • READY TO CUSTOMIZE</div>
-      <h3 style="font-size:32px;color:var(--gold2);margin:0 0 10px">Card-01 &amp; Card-02 Live Editions</h3>
-      <p style="color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 18px">Clean, fast, and distraction-free. Open Card-01 or Card-02 directly, or select any preset below to preview and share.</p>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <a class="btn" id="showcaseOpenBtn" href="cards/card-01/index.html?id=rahul-priya&template=card-01" target="_blank" rel="noopener">OPEN LIVE CARD #01</a>
-        <a class="btn ghost" id="showcaseCard2Btn" href="cards/card-02/index.html" target="_blank" rel="noopener">OPEN LIVE CARD #02</a>
+      <div class="badge" style="margin-bottom:8px;">CARD #01 • LIVE EDITION</div>
+      <h3 style="font-size:26px;color:var(--gold2);margin:0 0 6px;">Royal Palace Invite</h3>
+      <p style="color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 12px;">Interactive doors, Ujjain venues &amp; classic royal layout.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a class="btn" id="showcaseOpenBtn" href="cards/card-01/index.html">OPEN LIVE CARD #01</a>
         <a class="btn ghost" href="#create">CUSTOMIZE IN STUDIO</a>
-        <a class="btn ghost" href="editor.html">OPEN FULL EDITOR</a>
       </div>
     </div>
   </div>
 
+  <!-- Card-02 -->
+  <div class="panel" style="display:grid;gap:16px;padding:22px;">
+    <div class="preview frame-double" id="showcaseCard2" style="min-height:220px;">
+      <div class="preview-inner">
+        <div class="crest-box"><span>ॐ</span><span>A&amp;P</span></div>
+        <div>
+          <div class="card-tagline">VELVET COUTURE</div>
+          <h3 style="font-size:28px;margin:6px 0;">Card-02 Live</h3>
+          <div class="gold-rule"></div>
+          <div class="card-closing">Shubh Vivah Studio</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="badge" style="margin-bottom:8px;">CARD #02 • UPDATE / LIVE</div>
+      <h3 style="font-size:26px;color:var(--gold2);margin:0 0 6px;">Aarav &amp; Priya Couture</h3>
+      <p style="color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 12px;">18-fold velvet curtain, 8 themes, QR pass &amp; RSVP.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a class="btn" id="showcaseCard2Btn" href="cards/card-02/index.html">OPEN LIVE CARD #02</a>
+        <a class="btn ghost" href="editor.html?template=card-02">UPDATE / OPEN EDITOR</a>
+      </div>
+    </div>
+  </div>
+  </div>
   <div class="filters" id="filterBar">
     <button class="filter-btn active" type="button" data-filter="All">All</button>
     <button class="filter-btn" type="button" data-filter="Traditional">Traditional</button>
