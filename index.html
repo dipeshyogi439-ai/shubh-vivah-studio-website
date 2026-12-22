@@ -2,342 +2,1047 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#170910">
-<meta name="description" content="Shubh Vivah Studio — Live luxury digital wedding invitations and dedicated editors.">
-<title>Shubh Vivah Studio | Live Wedding Invitations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b10">
+<title>Shubh Vivah Studio | Luxury Digital Wedding Invitations</title>
+<meta name="description" content="Create unforgettable luxury digital wedding invitations with Shubh Vivah Studio. Explore royal wedding invitation designs.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{
-  --bg:#170910;--panel:#26121c;--gold:#d9b879;--gold2:#f5dfb2;
-  --cream:#fff7ed;--muted:#c2adb5;--line:#674352;
+  --bg:#160b10;
+  --panel:#211117;
+  --panel2:#2a1720;
+  --gold:#d9b878;
+  --gold2:#f0d9a5;
+  --cream:#f8efe2;
+  --muted:#bcaeaa;
+  --line:rgba(217,184,120,.22);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'DM Sans',sans-serif;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:var(--bg);color:var(--cream);font-family:"DM Sans",sans-serif}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:var(--sans);
+  line-height:1.6;
+}
 a{color:inherit;text-decoration:none}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.wrap{width:min(1140px,92%);margin:auto}
-
-.top{padding:10px;text-align:center;background:#421b2a;color:var(--gold2);font-size:10px;letter-spacing:3px}
-header{position:sticky;top:0;z-index:20;background:#170910f2;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.logo{font:28px Georgia,serif;color:var(--gold2);white-space:nowrap}
-.logo small{display:block;text-align:center;font:9px "DM Sans";letter-spacing:3px;margin-top:5px}
-nav{display:flex;align-items:center;gap:20px}
-nav a{font-size:10px;letter-spacing:1.2px;color:#eadbdc}
-nav a:hover{color:var(--gold)}
-.menu{display:none;background:none;border:1px solid var(--line);color:var(--gold2);padding:10px;border-radius:4px}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#24101a;border:1px solid var(--gold);padding:12px 18px;font-size:10px;font-weight:700;letter-spacing:1.2px;border-radius:3px;transition:.2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
-.btn.ghost{background:transparent;color:var(--gold2)}
-.btn.small{padding:9px 12px;font-size:9px}
-
-.hero{min-height:460px;display:grid;place-items:center;text-align:center;background:linear-gradient(90deg,#170910e8,#1709109c,#170910e8),url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85") center/cover}
-.hero-inner{padding:68px 10px}
-.eyebrow{font-size:10px;letter-spacing:4px;font-weight:700;color:var(--gold)}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif}
-.hero h1{font-size:clamp(44px,7vw,78px);font-weight:500;line-height:1;color:var(--gold2);margin:16px 0}
-.hero p{max-width:600px;margin:16px auto 24px;color:#f0e2df;font-size:14px;line-height:1.85}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-
-.section{padding:72px 0}
-.dark{background:#21101a}
-.heading{text-align:center;margin:0 auto 36px}
-.heading h2{font-size:clamp(34px,5vw,52px);font-weight:500;color:var(--gold2);margin:10px 0}
-.heading p{font-size:13px;line-height:1.8;color:var(--muted)}
-.line{height:1px;width:68px;background:var(--gold);margin:16px auto}
-
-.live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;max-width:940px;margin:0 auto}
-.panel{padding:22px;background:var(--panel);border:1px solid var(--line);display:grid;gap:14px;border-radius:4px}
-.preview{width:100%;min-height:220px;padding:24px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);background:linear-gradient(155deg,#421b2a,#1e0b13);color:var(--gold2)}
-.preview-inner{width:100%;display:grid;gap:10px;justify-items:center}
-.crest-box{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid currentColor;border-radius:999px;font-size:11px;letter-spacing:2.5px}
-.card-tagline{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
-.gold-rule{width:64px;height:1px;background:currentColor;opacity:.6;margin:4px auto}
-.card-closing{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:15px}
-.badge{font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
-.btn-stack{display:grid;gap:8px}
-
-.saved-section{background:#1b0c14;border-block:1px solid var(--line)}
-.saved-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
-.saved-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.saved-card{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:4px;display:flex;flex-direction:column;gap:10px}
-.saved-card.pos-1{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),0 10px 26px #0007}
-.pos-pill{display:inline-flex;font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:#24101a;background:linear-gradient(135deg,var(--gold2),var(--gold));padding:4px 9px;border-radius:999px;font-weight:700;align-self:flex-start}
-.saved-card h3{margin:0;font-size:24px;color:var(--gold2)}
-.saved-meta{font-size:11px;color:var(--muted);line-height:1.6}
-.saved-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
-.saved-actions .wide{grid-column:1/-1}
-.saved-empty{background:var(--panel);border:1px dashed var(--line);padding:26px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}
-
-.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.package{padding:26px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
-.package.featured{border-color:var(--gold);background:#391a28}
-.package h3{font-size:32px;color:var(--gold2);margin:10px 0}
-.price{font:42px Georgia;color:var(--gold)}
-.package p,.package li{font-size:12px;color:var(--muted);line-height:2}
-.package ul{padding-left:18px;flex:1}
-.package .btn{width:100%;margin-top:12px}
-
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:650px;margin:28px auto}
-.time{background:var(--panel);border:1px solid var(--line);padding:17px 5px;text-align:center}
-.time strong{display:block;font:32px Georgia;color:var(--gold)}
-.time span{font-size:9px;letter-spacing:2px;color:var(--muted)}
-.mapbox,.rsvp{background:var(--panel);border:1px solid var(--line);padding:22px;text-align:center}
-.mapbox iframe{width:100%;height:280px;border:0;margin-top:16px}
-.field{margin-bottom:13px;text-align:left}
-.field label{display:block;font-size:9px;color:var(--gold);margin-bottom:6px;letter-spacing:1.3px}
-.field input,.field textarea,.field select{width:100%;padding:11px 12px;background:#170a10;border:1px solid var(--line);color:#fff;border-radius:3px}
-.hint{font-size:11px;color:var(--muted)}
-
-footer{padding:42px 0 20px;background:#10070c;border-top:1px solid var(--line)}
-.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
-footer h3{color:var(--gold2)}
-footer p,footer a{font-size:12px;color:var(--muted);line-height:2}
-.copy{text-align:center;border-top:1px solid var(--line);margin-top:24px;padding-top:16px;color:var(--muted);font-size:10px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);z-index:100;background:var(--gold2);color:#210d17;padding:12px 18px;font-size:12px;border-radius:4px;opacity:0;pointer-events:none;transition:.25s}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-
-@media(max-width:850px){
-  nav{display:none;position:absolute;top:76px;left:0;right:0;background:#1d0c14;padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
-  nav.open{display:flex}.menu{display:block}.nav>.btn{display:none}
-  .packages,.saved-grid{grid-template-columns:1fr 1fr}
+button{font:inherit}
+.container{
+  width:min(1160px,calc(100% - 40px));
+  margin:auto;
 }
-@media(max-width:560px){
-  .packages,.saved-grid,.footergrid{grid-template-columns:1fr}
+
+.announcement{
+  background:#28151c;
+  color:var(--gold2);
+  text-align:center;
+  padding:8px 12px;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(22,11,16,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:42px;
+  height:42px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-family:var(--serif);
+  font-size:25px;
+}
+.brand-name{
+  display:block;
+  font-family:var(--serif);
+  font-size:22px;
+  line-height:1.05;
+  color:var(--gold2);
+}
+.brand-sub{
+  display:block;
+  font-size:9px;
+  letter-spacing:2.5px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:25px;
+  font-size:12px;
+  color:#e5d8d0;
+}
+.nav-links a:hover{color:var(--gold)}
+
+.nav-cta,.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--gold);
+  padding:12px 19px;
+  color:#1a0e12;
+  background:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.25s;
+}
+.nav-cta:hover,.btn:hover{
+  background:var(--gold2);
+  transform:translateY(-2px);
+}
+
+.menu-btn{
+  display:none;
+  background:none;
+  border:1px solid var(--line);
+  color:var(--gold);
+  padding:8px 12px;
+  font-size:20px;
+}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:105px 0 90px;
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,#4a202b 0%,#241019 48%,#160b10 78%);
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  border:1px solid rgba(217,184,120,.12);
+  border-radius:50%;
+  top:70px;
+}
+.hero:before{left:-160px}
+.hero:after{right:-160px}
+
+.eyebrow{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(48px,8vw,88px);
+  font-weight:500;
+  line-height:.98;
+  max-width:850px;
+  margin:0 auto 22px;
+}
+.hero h1 em{color:var(--gold2);font-weight:400}
+.hero p{
+  max-width:590px;
+  margin:0 auto 30px;
+  color:#d2c2bd;
+  font-size:14px;
+}
+.hero-actions{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.btn-outline{background:transparent;color:var(--gold2)}
+.hero-note{
+  margin-top:42px;
+  color:#bda9a2;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.trust{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:#1d1016;
+}
+.trust-inner{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  padding:20px 0;
+  text-align:center;
+}
+.trust-item{
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#d6c5bc;
+}
+.trust-item strong{
+  display:block;
+  color:var(--gold);
+  font-size:12px;
+  margin-bottom:3px;
+}
+
+section{padding:86px 0}
+.section-head{
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 42px;
+}
+.kicker{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.section-head h2{
+  font:500 clamp(36px,5vw,52px)/1.05 var(--serif);
+  margin:10px 0;
+  color:var(--cream);
+}
+.section-head p{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.design-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+}
+.design-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  overflow:hidden;
+  transition:.25s;
+}
+.design-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(217,184,120,.55);
+}
+.design-visual{
+  height:280px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:linear-gradient(135deg,#4a1b27,#170b11);
+}
+.design-visual:before,.design-visual:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(229,194,132,.5);
+}
+.design-visual:before{inset:15px}
+.design-visual:after{
+  inset:23px;
+  border-color:rgba(229,194,132,.2);
+}
+.design-visual.rose{background:linear-gradient(135deg,#6b2532,#210d16)}
+.design-visual.emerald{background:linear-gradient(135deg,#174638,#0b201b)}
+.design-visual.ivory{background:linear-gradient(135deg,#aa8c64,#3a261d)}
+.design-visual.midnight{background:linear-gradient(135deg,#252c45,#0d101c)}
+
+.visual-copy{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:25px;
+}
+.visual-copy small{
+  display:block;
+  color:var(--gold2);
+  font-size:9px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.visual-copy strong{
+  display:block;
+  font:500 42px/.95 var(--serif);
+  color:#f6dfb2;
+  margin:13px 0;
+}
+.visual-copy span{
+  font:italic 15px var(--serif);
+  color:#e8d5c0;
+}
+
+.design-info{
+  padding:22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.design-info h3{
+  font:600 25px var(--serif);
+  color:var(--gold2);
+}
+.design-info p{
+  font-size:11px;
+  color:var(--muted);
+}
+.text-link{
+  font-size:10px;
+  color:var(--gold);
+  letter-spacing:1px;
+  text-transform:uppercase;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:4px;
+  white-space:nowrap;
+}
+  
+.saved-wrap{margin-top:45px}
+.saved-title{
+  font:500 30px var(--serif);
+  color:var(--gold2);
+  margin-bottom:18px;
+}
+.saved-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.saved-card{
+  background:var(--panel2);
+  padding:18px;
+  border:1px solid var(--line);
+  overflow-wrap:anywhere;
+}
+.saved-card h4{
+  font:600 22px var(--serif);
+  color:var(--gold2);
+}
+.saved-card p{
+  font-size:11px;
+  color:var(--muted);
+  margin:5px 0 12px;
+}
+.status{font-size:10px;color:#d7c7a4}
+.empty-state{
+  border:1px dashed var(--line);
+  padding:22px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.package-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.package-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:28px 23px;
+  position:relative;
+}
+.package-card.featured{
+  border-color:var(--gold);
+  background:linear-gradient(160deg,#35202a,#211117);
+}
+.package-label{
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.package-card h3{
+  font:500 37px var(--serif);
+  color:var(--gold2);
+  margin:8px 0;
+}
+.package-card p{
+  font-size:12px;
+  color:var(--muted);
+  min-height:58px;
+}
+.package-card ul{
+  list-style:none;
+  margin:20px 0 25px;
+}
+.package-card li{
+  font-size:11px;
+  color:#e0d3cb;
+  padding:8px 0;
+  border-bottom:1px solid rgba(217,184,120,.12);
+}
+.package-card li:before{
+  content:"✦";
+  color:var(--gold);
+  margin-right:9px;
+}
+.package-card .btn{width:100%}
+
+.steps-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.step-card{
+  padding:26px;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+.step-card span{
+  font:500 36px var(--serif);
+  color:var(--gold);
+}
+.step-card h3{
+  font:600 24px var(--serif);
+  color:var(--gold2);
+  margin:8px 0;
+}
+.step-card p{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.contact{
+  background:radial-gradient(ellipse at center,#48202a,#1a0d13 70%);
+  text-align:center;
+}
+.contact h2{
+  font:500 clamp(38px,6vw,56px)/1.05 var(--serif);
+  margin:12px 0;
+  color:var(--gold2);
+}
+.contact p{
+  font-size:13px;
+  color:#d1c1ba;
+  max-width:540px;
+  margin:0 auto 25px;
+}
+footer{
+  border-top:1px solid var(--line);
+  padding:30px 0;
+  background:#10080c;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.footer-brand{
+  font:500 24px var(--serif);
+  color:var(--gold2);
+}
+.footer-copy{
+  font-size:10px;
+  color:var(--muted);
+}
+.footer-links{
+  display:flex;
+  gap:18px;
+  font-size:11px;
+  color:#d3c4bd;
+}
+.footer-links a:hover{color:var(--gold)}
+
+#toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:var(--gold);
+  color:#160b10;
+  padding:12px 20px;
+  font-size:12px;
+  z-index:100;
+  opacity:0;
+  visibility:hidden;
+  transition:.25s;
+}
+#toast.show{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+
+@media(max-width:760px){
+  .nav{min-height:68px}
+  .nav-cta{display:none}
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    background:#1b0e14;
+    padding:18px 25px;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:17px;
+  }
+  .nav-links.open{display:flex}
+  .hero{padding:80px 0 68px}
+  .trust-inner{grid-template-columns:1fr;gap:16px}
+  .design-grid{grid-template-columns:1fr}
+  .design-visual{height:240px}
+  .saved-grid{grid-template-columns:1fr}
+  .package-grid,.steps-grid{grid-template-columns:1fr}
+  section{padding:65px 0}
+  .package-card p{min-height:0}
+  .footer-inner{justify-content:center;text-align:center}
+  .footer-links{justify-content:center}
 }
 </style>
 </head>
+
 <body>
-<div class="top">✦ SHUBH VIVAH STUDIO • LIVE INVITATIONS ✦</div>
-<header><div class="wrap nav">
-  <a href="#home" class="logo">Shubh Vivah<small>WEDDING INVITATION STUDIO</small></a>
-  <nav id="nav">
-    <a href="#home">HOME</a>
-    <a href="#live-cards">LIVE CARDS</a>
-    <a href="#saved">SAVED CARDS</a>
-    <a href="#packages">PACKAGES</a>
-    <a href="#events">EVENTS</a>
-    <a href="#contact">RSVP</a>
-  </nav>
-  <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
-  <a href="#live-cards" class="btn">OPEN CARDS</a>
-</div></header>
+
+<div class="announcement">
+  A beautiful beginning deserves an unforgettable invitation
+</div>
+
+<header>
+  <div class="container nav">
+
+    <a class="brand" href="#home">
+      <span class="brand-mark">शु</span>
+      <span>
+        <span class="brand-name">Shubh Vivah Studio</span>
+        <span class="brand-sub">Luxury Digital Invitations</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#designs">Invitations</a>
+      <a href="#packages">Packages</a>
+      <a href="#how">How It Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="nav-cta" href="#designs">Explore Designs</a>
+
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Open menu"
+      aria-expanded="false"
+      type="button">☰</button>
+
+  </div>
+</header>
 
 <main>
-<section class="hero" id="home"><div class="hero-inner wrap">
-  <div class="eyebrow">DEDICATED LIVE EDITIONS</div>
-  <h1>Your Love Story,<br>Beautifully Invited.</h1>
-  <p>Direct live wedding invitations and dedicated editors for Card-01 and Card-02 — no extra preset clutter.</p>
-  <div class="actions">
-    <a class="btn" href="cards/card-02/index.html">OPEN LIVE CARD #02</a>
-    <a class="btn ghost" href="cards/card-02/editor.html">EDIT CARD #02</a>
-  </div>
-</div></section>
 
-<section class="section" id="live-cards"><div class="wrap">
-  <div class="heading">
-    <div class="eyebrow">ACTIVE EDITIONS</div>
-    <h2>Live Cards &amp; Dedicated Editors</h2>
-    <div class="line"></div>
-    <p>Har card ka apna alag editor hai taaki fields mix na hon.</p>
+<section class="hero" id="home">
+  <div class="container">
+
+    <div class="eyebrow">The Art of a Grand Beginning</div>
+
+    <h1>Your Wedding Story,<br>
+      <em>Beautifully Invited.</em>
+    </h1>
+
+    <p>
+      Discover royal, elegant and beautifully animated digital wedding
+      invitations crafted to make your special announcement unforgettable.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn" href="#designs">Explore Invitations</a>
+      <a class="btn btn-outline" href="#how">How It Works</a>
+    </div>
+
+    <div class="hero-note">
+      Made with elegance · Shared with love · Remembered forever
+    </div>
+
   </div>
-  <div class="live-grid">
-    <div class="panel">
-      <div class="preview">
-        <div class="preview-inner">
-          <div class="crest-box"><span>ॐ</span><span>ROYAL</span></div>
-          <div class="card-tagline">ROYAL PALACE DOORS</div>
-          <h3 style="font-size:28px;margin:0;">Card-01 Live</h3>
-          <div class="gold-rule"></div>
-          <div class="card-closing">Shubh Vivah Studio</div>
+</section>
+
+<div class="trust">
+  <div class="container trust-inner">
+
+    <div class="trust-item">
+      <strong>Royal Designs</strong>
+      Elegant visual experiences
+    </div>
+
+    <div class="trust-item">
+      <strong>Personalised Details</strong>
+      Your story, your way
+    </div>
+
+    <div class="trust-item">
+      <strong>Easy to Share</strong>
+      Perfect for every phone
+    </div>
+
+  </div>
+</div>
+<section id="designs">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="kicker">The Signature Collection</div>
+      <h2>Invitations Made to Impress</h2>
+      <p>
+        Explore our invitation experiences and choose the design
+        that feels right for your celebration.
+      </p>
+    </div>
+
+    <div class="design-grid">
+
+      <article class="design-card">
+        <div class="design-visual rose">
+          <div class="visual-copy">
+            <small>A Royal Celebration</small>
+            <strong>Forever<br>Begins</strong>
+            <span>With love & blessings</span>
+          </div>
         </div>
-      </div>
-      <div>
-        <div class="badge">CARD #01 • LIVE EDITION</div>
-        <h3 style="font-size:26px;color:var(--gold2);margin:4px 0;">Royal Palace Invite</h3>
-        <p class="hint" style="margin:0 0 12px;">Interactive doors, Ujjain venues &amp; dedicated Card-01 editor.</p>
-        <div class="btn-stack">
-          <a class="btn" href="cards/card-01/index.html">OPEN LIVE CARD #01</a>
-          <a class="btn ghost" href="cards/card-01/editor.html">OPEN CARD #01 EDITOR</a>
+
+        <div class="design-info">
+          <div>
+            <h3>Royal Red</h3>
+            <p>Classic royal wedding experience</p>
+          </div>
+          <a class="text-link" href="cards/card-01/index.html">
+            View Card ↗
+          </a>
+        </div>
+      </article>
+
+      <article class="design-card">
+        <div class="design-visual emerald">
+          <div class="visual-copy">
+            <small>Our Wedding Invitation</small>
+            <strong>A Royal<br>Promise</strong>
+            <span>Two hearts, one journey</span>
+          </div>
+        </div>
+
+        <div class="design-info">
+          <div>
+            <h3>Royal Emerald</h3>
+            <p>Elegant palace-inspired invitation</p>
+          </div>
+          <a class="text-link" href="cards/card-02/index.html">
+            View Card ↗
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="saved-wrap">
+      <div class="saved-title">Your Saved Invitations</div>
+
+      <div id="savedInvitations" class="saved-grid">
+        <div class="empty-state">
+          Loading your saved invitations...
         </div>
       </div>
     </div>
 
-    <div class="panel">
-      <div class="preview">
-        <div class="preview-inner">
-          <div class="crest-box"><span>ॐ</span><span>A&amp;P</span></div>
-          <div class="card-tagline">VELVET COUTURE</div>
-          <h3 style="font-size:28px;margin:0;">Card-02 Live</h3>
-          <div class="gold-rule"></div>
-          <div class="card-closing">Shubh Vivah Studio</div>
-        </div>
-      </div>
-      <div>
-        <div class="badge">CARD #02 • LIVE EDITION</div>
-        <h3 style="font-size:26px;color:var(--gold2);margin:4px 0;">Aarav &amp; Priya Couture</h3>
-        <p class="hint" style="margin:0 0 12px;">Velvet curtain, 8 themes, 5 ceremonies, MP4 film &amp; dedicated Card-02 editor.</p>
-        <div class="btn-stack">
-          <a class="btn" href="cards/card-02/index.html">OPEN LIVE CARD #02</a>
-          <a class="btn ghost" href="cards/card-02/editor.html">OPEN CARD #02 EDITOR</a>
-        </div>
-      </div>
+  </div>
+</section>
+<section id="packages" style="background:#1b0e14;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="kicker">Choose Your Experience</div>
+      <h2>A Package for Every Celebration</h2>
+      <p>
+        From beautifully simple to truly royal, find the invitation
+        experience that matches your vision.
+      </p>
+    </div>
+
+    <div class="package-grid">
+
+      <article class="package-card">
+        <div class="package-label">The Essential</div>
+        <h3>Classic</h3>
+        <p>Elegant digital invitation for a beautiful announcement.</p>
+
+        <ul>
+          <li>Personalised wedding details</li>
+          <li>Elegant invitation design</li>
+          <li>Easy sharing with family</li>
+        </ul>
+
+        <a class="btn btn-outline" href="#contact">Enquire Now</a>
+      </article>
+
+      <article class="package-card featured">
+        <div class="package-label">Most Loved Experience</div>
+        <h3>Premium</h3>
+        <p>A richer invitation experience for your special day.</p>
+
+        <ul>
+          <li>Premium visual styling</li>
+          <li>Personalised couple details</li>
+          <li>Event information section</li>
+          <li>Mobile-friendly experience</li>
+        </ul>
+
+        <a class="btn" href="#contact">Enquire Now</a>
+      </article>
+
+      <article class="package-card">
+        <div class="package-label">The Grand Experience</div>
+        <h3>Luxury</h3>
+        <p>A statement-making invitation inspired by royal celebrations.</p>
+
+        <ul>
+          <li>Luxury invitation styling</li>
+          <li>Personalised visual experience</li>
+          <li>Wedding events and details</li>
+          <li>Premium presentation</li>
+        </ul>
+
+        <a class="btn btn-outline" href="#contact">Enquire Now</a>
+      </article>
+
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="section saved-section" id="saved"><div class="wrap">
-  <div class="heading">
-    <div class="eyebrow">CLOUD SYNC</div>
-    <h2>Saved Invitations (Position #1 First)</h2>
-    <div class="line"></div>
-  </div>
-  <div class="saved-toolbar">
-    <div class="hint" id="savedStatus">Loading saved cards from Supabase...</div>
-    <button class="btn small" id="refreshSavedBtn" type="button">REFRESH SAVED CARDS</button>
-  </div>
-  <div class="saved-grid" id="savedCardsGrid">
-    <div class="saved-empty">Loading saved cards from Supabase...</div>
-  </div>
-</div></section>
+<section id="how">
+  <div class="container">
 
-<section class="section dark" id="packages"><div class="wrap">
-  <div class="heading"><div class="eyebrow">PACKAGES</div><h2>Choose Your Experience</h2><div class="line"></div></div>
-  <div class="packages">
-    <div class="package"><div class="eyebrow">ESSENTIAL</div><h3>Classic</h3><div class="price">₹499</div><ul><li>Live card link</li><li>Name, date &amp; venue edit</li><li>Countdown timer</li></ul><a class="btn" href="#contact">ENQUIRE</a></div>
-    <div class="package featured"><div class="eyebrow">POPULAR</div><h3>Premium</h3><div class="price">₹999</div><ul><li>Dedicated editor access</li><li>Couple photos &amp; ceremonies</li><li>Google Maps &amp; QR pass</li></ul><a class="btn" href="#contact">CHOOSE PREMIUM</a></div>
-    <div class="package"><div class="eyebrow">ROYAL</div><h3>Luxury</h3><div class="price">₹1,999</div><ul><li>Our Story &amp; MP4 film</li><li>Supabase cloud link</li><li>Priority studio support</li></ul><a class="btn" href="#contact">GO LUXURY</a></div>
-  </div>
-</div></section>
-<section class="section" id="events"><div class="wrap">
-  <div class="heading"><div class="eyebrow">COUNTDOWN</div><h2>Wedding Date &amp; Venue</h2><div class="line"></div></div>
-  <div class="countdown">
-    <div class="time"><strong id="days">00</strong><span>DAYS</span></div>
-    <div class="time"><strong id="hours">00</strong><span>HOURS</span></div>
-    <div class="time"><strong id="minutes">00</strong><span>MINUTES</span></div>
-    <div class="time"><strong id="seconds">00</strong><span>SECONDS</span></div>
-  </div>
-  <div class="mapbox">
-    <div class="eyebrow">UJJAIN, MADHYA PRADESH</div>
-    <h3 style="font-size:32px;color:var(--gold2);margin:6px 0;">Mahakal Heritage Palace</h3>
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Mahakal+Heritage+Palace+Ujjain+Madhya+Pradesh" target="_blank" rel="noopener">OPEN GOOGLE MAPS</a>
-    <iframe title="Wedding venue map" loading="lazy" src="https://maps.google.com/maps?q=Ujjain,Madhya+Pradesh&output=embed"></iframe>
-  </div>
-</div></section>
+    <div class="section-head">
+      <div class="kicker">Simple & Personal</div>
+      <h2>Your Invitation in Three Steps</h2>
+      <p>
+        A smooth process from choosing a design to sharing your invitation.
+      </p>
+    </div>
 
-<section class="section" id="contact"><div class="wrap">
-  <div class="heading"><div class="eyebrow">RSVP</div><h2>Guest RSVP</h2><div class="line"></div></div>
-  <div class="rsvp">
-    <div class="field"><label for="guestName">YOUR NAME</label><input id="guestName" placeholder="Your name"></div>
-    <div class="field"><label for="attendance">ATTENDANCE</label><select id="attendance"><option>Joyfully Accept</option><option>Regretfully Decline</option></select></div>
-    <div class="field"><label for="guestCount">GUESTS</label><input id="guestCount" type="number" min="1" max="99" value="1"></div>
-    <div class="field"><label for="guestMessage">MESSAGE</label><textarea id="guestMessage" placeholder="Your wishes..."></textarea></div>
-    <button class="btn" id="rsvpBtn" type="button">SEND RSVP ON WHATSAPP</button>
+    <div class="steps-grid">
+
+      <article class="step-card">
+        <span>01</span>
+        <h3>Choose Your Design</h3>
+        <p>
+          Explore our collection and select the invitation style you love.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <span>02</span>
+        <h3>Share Your Details</h3>
+        <p>
+          Provide names, wedding dates, event details and photos.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <span>03</span>
+        <h3>Receive & Share</h3>
+        <p>
+          Your personalised invitation is prepared for you to share
+          with loved ones.
+        </p>
+      </article>
+
+    </div>
   </div>
-</div></section>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="kicker">Let’s Create Something Beautiful</div>
+
+    <h2>Your Story Deserves<br>A Grand Invitation.</h2>
+
+    <p>
+      Tell us about your celebration and let Shubh Vivah Studio
+      help you create an invitation your guests will remember.
+    </p>
+
+    <a class="btn"
+       href="https://www.instagram.com/shubhvivahstudio/"
+       target="_blank"
+       rel="noopener noreferrer">
+      Contact on Instagram
+    </a>
+
+  </div>
+</section>
+
 </main>
 
-<footer><div class="wrap">
-  <div class="footergrid">
-    <div><div class="logo">Shubh Vivah<small>WEDDING INVITATION STUDIO</small></div></div>
-    <div><h3>Live Cards</h3><p><a href="cards/card-01/index.html">Card-01 Live</a><br><a href="cards/card-02/index.html">Card-02 Live</a></p></div>
-    <div><h3>Editors</h3><p><a href="cards/card-01/editor.html">Card-01 Editor</a><br><a href="cards/card-02/editor.html">Card-02 Editor</a></p></div>
+<footer>
+  <div class="container footer-inner">
+
+    <div>
+      <div class="footer-brand">Shubh Vivah Studio</div>
+      <div class="footer-copy">Luxury Digital Wedding Invitations</div>
+    </div>
+
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#designs">Designs</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-copy">
+      © <span id="year"></span> Shubh Vivah Studio
+    </div>
+
   </div>
-  <div class="copy">© 2026 Shubh Vivah Studio.</div>
-</div></footer>
+</footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 "use strict";
-const $ = id => document.getElementById(id);
-const SUPABASE_URL = "https://grrnhomwlcwpamgtyhvk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM";
-const sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-function notify(msg){
-  const t = $("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove("show"), 2600);
-}
-function esc(v){ return String(v || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
-function baseUrl(){ return window.location.href.replace(/[^/?#]*([?#].*)?$/, ""); }
-function guestUrl(id, tpl){
-  const t = (tpl === "card-02" || (id && id.includes("card-02"))) ? "card-02" : "card-01";
-  return `${baseUrl()}cards/${t}/index.html?id=${encodeURIComponent(id)}`;
-}
-function editorUrl(id, tpl){
-  const t = (tpl === "card-02" || (id && id.includes("card-02"))) ? "card-02" : "card-01";
-  return `${baseUrl()}cards/${t}/editor.html?id=${encodeURIComponent(id)}`;
-}
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
 
-$("menuBtn").addEventListener("click", () => $("nav").classList.toggle("open"));
-$("nav").querySelectorAll("a").forEach(a => a.addEventListener("click", () => $("nav").classList.remove("open")));
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-function updateCountdown(){
-  const target = new Date("2028-01-22T11:30:00+05:30").getTime();
-  const diff = Math.max(0, target - Date.now());
-  $("days").textContent = Math.floor(diff / 86400000);
-  $("hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
-  $("minutes").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-  $("seconds").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-}
-setInterval(updateCountdown, 1000);
-updateCountdown();
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
 
-$("rsvpBtn").addEventListener("click", () => {
-  const name = $("guestName").value.trim();
-  if(!name){ notify("Please enter your name."); return; }
-  const txt = `Wedding RSVP\nName: ${name}\nAttendance: ${$("attendance").value}\nGuests: ${$("guestCount").value || 1}\nMessage: ${$("guestMessage").value.trim()}`;
-  window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+  menuBtn.setAttribute(
+    "aria-label",
+    isOpen ? "Close menu" : "Open menu"
+  );
+  menuBtn.textContent = isOpen ? "✕" : "☰";
 });
 
-function renderSaved(rows){
-  const grid = $("savedCardsGrid");
-  const status = $("savedStatus");
-  const list = Array.isArray(rows) ? rows.slice().sort((a,b) => (Date.parse(b.updated_at||b.created_at||0)||0) - (Date.parse(a.updated_at||a.created_at||0)||0)) : [];
-  if(!list.length){
-    grid.innerHTML = '<div class="saved-empty">No saved cards in Supabase yet.</div>';
-    status.textContent = "0 saved cards.";
-    return;
-  }
-  status.textContent = `${list.length} saved card(s) • Top card is Position #1.`;
-  grid.innerHTML = list.map((row, i) => {
-    const d = row.data || {};
-    const tpl = d.template || row.template || "card-02";
-    const gUrl = guestUrl(row.id, tpl);
-    const eUrl = editorUrl(row.id, tpl);
-    return `<article class="saved-card${i === 0 ? " pos-1" : ""}">
-      <span class="pos-pill">Position #${i + 1}${i === 0 ? " • Featured" : ""}</span>
-      <h3>${esc(d.groom?.name || "Groom")} &amp; ${esc(d.bride?.name || "Bride")}</h3>
-      <div class="saved-meta">ID: ${esc(row.id)}<br>Template: ${esc(tpl)}<br>Date: ${esc(d.weddingDateLabel || "TBA")}</div>
-      <div class="saved-actions">
-        <a class="btn small" href="${esc(gUrl)}" target="_blank" rel="noopener">OPEN GUEST</a>
-        <a class="btn small ghost" href="${esc(eUrl)}">EDIT CARD</a>
-        <button class="btn small ghost wide" type="button" data-copy="${esc(gUrl)}">COPY GUEST LINK</button>
-      </div>
-    </article>`;
-  }).join("");
-  grid.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
-    try{ await navigator.clipboard.writeText(btn.dataset.copy); notify("Guest link copied!"); }catch(_){ notify(btn.dataset.copy); }
-  }));
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Open menu");
+    menuBtn.textContent = "☰";
+  });
+});
+
+/* =====================================
+   FOOTER YEAR
+===================================== */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* =====================================
+   SUPABASE CONFIGURATION
+===================================== */
+
+const SUPABASE_URL =
+  "https://grrnhomwlcwpamgtyhvk.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM";
+
+const savedContainer =
+  document.getElementById("savedInvitations");
+
+let supabaseClient = null;
+
+/* =====================================
+   SAFE TEXT
+===================================== */
+
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
-async function loadSaved(){
-  const status = $("savedStatus");
-  if(!sb){ status.textContent = "Supabase SDK not loaded."; return; }
-  let res = await sb.from("invitations").select("*").order("updated_at", { ascending:false }).limit(24);
-  if(res.error) res = await sb.from("invitations").select("*").limit(24);
-  if(res.error){ status.textContent = "Error: " + res.error.message; return; }
-  renderSaved(res.data || []);
+/* =====================================
+   INVITATION NAME
+===================================== */
+
+function getInvitationName(row) {
+  const data =
+    row.data && typeof row.data === "object"
+      ? row.data
+      : {};
+
+  if (data.coupleNames) return data.coupleNames;
+  if (data.coupleName) return data.coupleName;
+  if (data.title) return data.title;
+
+  if (data.brideName && data.groomName) {
+    return `${data.brideName} & ${data.groomName}`;
+  }
+
+  return "Your Wedding Invitation";
 }
-$("refreshSavedBtn").addEventListener("click", loadSaved);
-loadSaved();
+  
+/* =====================================
+   RENDER SAVED INVITATIONS
+===================================== */
+
+function renderInvitations(rows) {
+
+  if (!Array.isArray(rows) || rows.length === 0) {
+    savedContainer.innerHTML = `
+      <div class="empty-state">
+        No saved invitations found yet.
+        Your saved invitations will appear here.
+      </div>
+    `;
+    return;
+  }
+
+  savedContainer.innerHTML = rows.map(row => {
+
+    const name = safeText(getInvitationName(row));
+
+    const template =
+      String(row.template || "card-01").toLowerCase();
+
+    const cardFolder =
+      template.includes("02") ||
+      template.includes("card-02")
+        ? "card-02"
+        : "card-01";
+
+    const editorUrl =
+      `cards/${cardFolder}/editor.html`;
+
+    return `
+      <article class="saved-card">
+
+        <h4>${name}</h4>
+
+        <p>Saved invitation</p>
+
+        <span class="status">
+          Invitation ID: ${safeText(row.id || "—")}
+        </span>
+
+        <p>
+          <a class="text-link" href="${editorUrl}">
+            Open Editor ↗
+          </a>
+        </p>
+
+      </article>
+    `;
+
+  }).join("");
+}
+
+/* =====================================
+   LOAD SAVED INVITATIONS
+===================================== */
+
+async function loadSavedInvitations() {
+
+  if (
+    !window.supabase ||
+    !window.supabase.createClient
+  ) {
+    savedContainer.innerHTML = `
+      <div class="empty-state">
+        Saved invitations are temporarily unavailable.
+      </div>
+    `;
+    return;
+  }
+
+  try {
+
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    let result = await supabaseClient
+      .from("invitations")
+      .select("*")
+      .order("updated_at", {
+        ascending: false
+      })
+      .limit(24);
+
+    // Fallback when updated_at is unavailable
+
+    if (result.error) {
+
+      result = await supabaseClient
+        .from("invitations")
+        .select("*")
+        .limit(24);
+
+    }
+
+    if (result.error) {
+      throw result.error;
+    }
+
+    renderInvitations(result.data || []);
+
+  } catch (error) {
+
+    console.error(
+      "Could not load saved invitations:",
+      error
+    );
+
+    savedContainer.innerHTML = `
+      <div class="empty-state">
+        Saved invitations could not be loaded right now.
+        Please try again later.
+      </div>
+    `;
+
+  }
+}
+
+/* =====================================
+   INITIALIZE WEBSITE
+===================================== */
+
+loadSavedInvitations();
+
 </script>
+
 </body>
 </html>
