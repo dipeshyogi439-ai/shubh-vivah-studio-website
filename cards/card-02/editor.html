@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card-02 Editor — Shubh Vivah Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #12060b;
+      --surface: #1e0b13;
+      --surface-2: #2a101b;
+      --text: #fbf3e4;
+      --muted: #d6c0c6;
+      --gold: #dfb974;
+      --gold-light: #f6e2b6;
+      --border: rgba(223, 185, 116, 0.34);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #2d0c19 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      padding: 20px 14px 80px;
+    }
+    .font-editorial { font-family: "Cormorant Garamond", Georgia, serif; }
+    .font-crest { font-family: "Cinzel", Georgia, serif; }
+    .wrap { max-width: 820px; margin: 0 auto; display: grid; gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    }
+    h1 { margin: 4px 0 0; font-size: clamp(2rem, 6vw, 2.8rem); color: var(--gold-light); font-weight: 500; }
+    h2 { margin: 0 0 12px; font-size: 1.65rem; color: var(--gold-light); font-weight: 500; }
+    .eyebrow { font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); }
+    .muted { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 4px 0 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    select option { background: #1e0b13; color: #fbf3e4; }
+    textarea { min-height: 68px; resize: vertical; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f6e2b6, #c99b49);
+      color: #1c0810;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-ghost { background: transparent; color: var(--gold-light); border: 1px solid var(--border); }
+    .sub-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .status { padding: 11px 14px; border-radius: 12px; font-size: 12px; display: none; }
+    .status.show { display: block; }
+    .status.ok { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.5); color: #bbf7d0; }
+    .status.err { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.55); color: #fecaca; }
+    .link-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed var(--border);
+      font-size: 12px;
+      word-break: break-all;
+      color: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="eyebrow font-crest">Shubh Vivah Studio • Dedicated Editor</div>
+      <h1 class="font-editorial">Card-02 Couture Editor</h1>
+      <p class="muted">Single groom/bride photo, Mantra, Default Theme, Our Story timeline, 5 ceremonies, MP4 film URL, aur Supabase guest link.</p>
+      <div class="row" style="margin-top:14px;">
+        <a id="openGuestBtn" href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Open Guest Card-02 ↗</a>
+        <a href="../../index.html" class="btn btn-ghost">Back to Studio Home</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="font-editorial">1. Invitation ID, Mantra &amp; Theme</h2>
+      <div class="grid-3">
+        <div>
+          <label for="invId">Slug / Invitation ID</label>
+          <input id="invId" type="text" placeholder="e.g. aarav-priya" />
+        </div>
+        <div>
+          <label for="weddingDateISO">Countdown Date &amp; Time (ISO)</label>
+          <input id="weddingDateISO" type="text" placeholder="2028-01-22T11:30:00+05:30" />
+        </div>
+        <div>
+          <label for="weddingDateLabel">Display Date</label>
+          <input id="weddingDateLabel" type="text" placeholder="22 January 2028" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div>
+          <label for="cityLabel">City / State</label>
+          <input id="cityLabel" type="text" placeholder="Ujjain, Madhya Pradesh" />
+        </div>
+        <div>
+          <label for="videoUrl">Save The Date MP4 URL (Optional)</label>
+          <input id="videoUrl" type="url" placeholder="https://.../film.mp4" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div>
+          <label for="mantraText">Top Mantra / Blessing</label>
+          <input id="mantraText" type="text" placeholder="॥ श्री गणेशाय नमः ॥" />
+        </div>
+        <div>
+          <label for="defaultTheme">Default Theme</label>
+          <select id="defaultTheme">
+            <option value="emerald">Emerald &amp; Gold</option>
+            <option value="burgundy">Burgundy &amp; Gold</option>
+            <option value="ivory">Ivory &amp; Champagne</option>
+            <option value="midnight">Midnight Blue</option>
+            <option value="rosegold">Rose Gold</option>
+            <option value="pastel">Pastel Floral</option>
+            <option value="redpalace">Red Palace</option>
+            <option value="classic">Classic Indian</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <button id="loadBtn" type="button" class="btn btn-ghost">Load Existing ID from Supabase</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="font-editorial">2. Groom &amp; Bride (Single Photo Each)</h2>
+      <div class="grid-2">
+        <div class="sub-card">
+          <div class="eyebrow">Groom</div>
+          <div><label for="groomName">Name</label><input id="groomName" type="text" /></div>
+          <div><label for="groomParents">Parents Line</label><input id="groomParents" type="text" /></div>
+          <div><label for="groomPhoto">Single Portrait URL</label><input id="groomPhoto" type="url" /></div>
+          <div><label for="groomBio">Short Bio</label><textarea id="groomBio"></textarea></div>
+        </div>
+        <div class="sub-card">
+          <div class="eyebrow">Bride</div>
+          <div><label for="brideName">Name</label><input id="brideName" type="text" /></div>
+          <div><label for="brideParents">Parents Line</label><input id="brideParents" type="text" /></div>
+          <div><label for="bridePhoto">Single Portrait URL</label><input id="bridePhoto" type="url" /></div>
+          <div><label for="brideBio">Short Bio</label><textarea id="brideBio"></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <h2 class="font-editorial" style="margin:0;">3. Our Story Timeline</h2>
+        <button id="addStoryBtn" type="button" class="btn btn-ghost">+ Add Milestone</button>
+      </div>
+      <div id="storyList"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="font-editorial">4. 5 Wedding Ceremonies (Maps + Dress Swatch + Photo)</h2>
+      <div id="functionsList"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="font-editorial">5. Publish Guest Link</h2>
+      <div id="statusBox" class="status" role="status" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px;">
+        <button id="saveBtn" type="button" class="btn">Save &amp; Publish to Supabase</button>
+        <button id="copyGuestBtn" type="button" class="btn btn-ghost">Copy Guest Link</button>
+      </div>
+      <div style="margin-top:12px;">
+        <label>Customer Guest Link (No Edit Controls)</label>
+        <div id="guestLinkBox" class="link-box"></div>
+      </div>
+    </div>
+  </div>
+    <script>
+    (function () {
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+
+      const SUPABASE_CONFIG = {
+        SUPABASE_URL: "https://grrnhomwlcwpamgtyhvk.supabase.co",
+        SUPABASE_PUBLISHABLE_KEY: "sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM"
+      };
+
+      const DEFAULTS = {
+        id: "aarav-priya",
+        weddingDateISO: "2028-01-22T11:30:00+05:30",
+        weddingDateLabel: "22 January 2028",
+        cityLabel: "Ujjain, Madhya Pradesh",
+        videoUrl: "",
+        mantra: "॥ श्री गणेशाय नमः ॥",
+        theme: "emerald",
+        groom: {
+          name: "Aarav Sharma",
+          parents: "Son of Mr. Rajesh & Mrs. Kavita Sharma",
+          bio: "An architect by craft and a storyteller at heart, bringing warmth, devotion, and quiet grace.",
+          photo: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=85"
+        },
+        bride: {
+          name: "Priya Verma",
+          parents: "Daughter of Mr. Anil & Mrs. Meera Verma",
+          bio: "Radiant, poised, and rooted in sacred Indian heritage, turning every celebration into a memory.",
+          photo: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85"
+        },
+        story: [
+          { year: "2023", tag: "Chapter I", title: "First Meeting", text: "A quiet evening over monsoon coffee turned into four effortless hours of laughter." },
+          { year: "2024", tag: "Chapter II", title: "First Date", text: "Golden hour walks, shared playlists, and the quiet certainty of forever." },
+          { year: "2026", tag: "Chapter III", title: "Proposal", text: "Beneath warm palace lanterns, one heartfelt question united two journeys." },
+          { year: "2026", tag: "Chapter IV", title: "Engagement", text: "Surrounded by blessings from both families, we exchanged rings in joy." }
+        ],
+        functions: [
+          { name: "Haldi", date: "20 Jan 2028 · 10:00 AM", startISO: "2028-01-20T10:00:00+05:30", endISO: "2028-01-20T13:00:00+05:30", venue: "Anjushree Courtyard Lawn, Ujjain", dress: "Sunshine Yellow & Ivory", swatch: "#eab308", img: "https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?auto=format&fit=crop&w=1000&q=80", map: "https://www.google.com/maps/search/?api=1&query=Anjushree+Hotel+Ujjain+Madhya+Pradesh" },
+          { name: "Mehendi", date: "20 Jan 2028 · 03:30 PM", startISO: "2028-01-20T15:30:00+05:30", endISO: "2028-01-20T18:30:00+05:30", venue: "Lotus Poolside Gardens, Ujjain", dress: "Emerald & Sage Florals", swatch: "#15803d", img: "https://images.unsplash.com/photo-1595407756034-5429145a33a5?auto=format&fit=crop&w=1000&q=80", map: "https://www.google.com/maps/search/?api=1&query=Lotus+Poolside+Gardens+Ujjain+Madhya+Pradesh" },
+          { name: "Sangeet", date: "21 Jan 2028 · 07:30 PM", startISO: "2028-01-21T19:30:00+05:30", endISO: "2028-01-21T23:30:00+05:30", venue: "Grand Darbar Ballroom, Ujjain", dress: "Gold Shimmer & Couture", swatch: "#c99b49", img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80", map: "https://www.google.com/maps/search/?api=1&query=Hotel+Imperial+Ujjain+Madhya+Pradesh" },
+          { name: "Wedding", date: "22 Jan 2028 · 11:30 AM", startISO: "2028-01-22T11:30:00+05:30", endISO: "2028-01-22T15:00:00+05:30", venue: "Mahakal Heritage Palace, Ujjain", dress: "Royal Maroon & Gold", swatch: "#7f1d1d", img: "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=1000&q=80", map: "https://www.google.com/maps/search/?api=1&query=Mahakal+Heritage+Palace+Ujjain+Madhya+Pradesh" },
+          { name: "Reception", date: "22 Jan 2028 · 07:30 PM", startISO: "2028-01-22T19:30:00+05:30", endISO: "2028-01-22T23:30:00+05:30", venue: "Royal Palace Terrace Greens, Ujjain", dress: "Midnight Black Tie & Gold", swatch: "#1e3a8a", img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80", map: "https://www.google.com/maps/search/?api=1&query=Dewas+Road+Ujjain+Madhya+Pradesh" }
+        ]
+      };
+
+      function esc(v) {
+        return String(v || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      function slugify(v) {
+        return String(v || "").toLowerCase().trim().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "card-02-invite";
+      }
+
+      function setStatus(msg, isErr) {
+        const box = $("statusBox");
+        box.textContent = msg;
+        box.className = "status show " + (isErr ? "err" : "ok");
+      }
+
+      function guestUrlFor(id) {
+        const base = window.location.href.replace(/editor\.html(?:\?.*)?$/i, "index.html");
+        return `${base}?id=${encodeURIComponent(id)}`;
+      }
+
+      function refreshGuestLink() {
+        const id = slugify($("invId").value);
+        const url = guestUrlFor(id);
+        $("guestLinkBox").textContent = url;
+        $("openGuestBtn").href = url;
+      }
+
+      function renderStory(items) {
+        const list = $("storyList");
+        list.innerHTML = "";
+        items.forEach((m, idx) => {
+          const box = document.createElement("div");
+          box.className = "sub-card";
+          box.innerHTML = `
+            <div class="grid-3">
+              <div><label>Year</label><input data-s="year" value="${esc(m.year)}" /></div>
+              <div><label>Tag</label><input data-s="tag" value="${esc(m.tag)}" /></div>
+              <div><label>Title</label><input data-s="title" value="${esc(m.title)}" /></div>
+            </div>
+            <div><label>Story Text</label><textarea data-s="text">${esc(m.text)}</textarea></div>
+            ${items.length > 1 ? `<div class="row"><button type="button" data-del="${idx}" class="btn btn-ghost" style="padding:7px 14px;">Remove</button></div>` : ""}
+          `;
+          const del = box.querySelector("[data-del]");
+          if (del) {
+            del.addEventListener("click", () => {
+              const cur = collectStory();
+              cur.splice(idx, 1);
+              renderStory(cur);
+            });
+          }
+          list.appendChild(box);
+        });
+      }
+
+      function collectStory() {
+        return Array.from($("storyList").querySelectorAll(".sub-card")).map((card) => ({
+          year: card.querySelector('[data-s="year"]').value.trim(),
+          tag: card.querySelector('[data-s="tag"]').value.trim(),
+          title: card.querySelector('[data-s="title"]').value.trim(),
+          text: card.querySelector('[data-s="text"]').value.trim()
+        }));
+      }
+
+      function renderFunctions(items) {
+        const list = $("functionsList");
+        list.innerHTML = "";
+        items.forEach((ev, idx) => {
+          const box = document.createElement("div");
+          box.className = "sub-card";
+          box.dataset.fnIdx = String(idx);
+          box.innerHTML = `
+            <div class="grid-2">
+              <div><label>Ceremony Name</label><input data-f="name" value="${esc(ev.name)}" /></div>
+              <div><label>Date &amp; Time Label</label><input data-f="date" value="${esc(ev.date)}" /></div>
+            </div>
+            <div class="grid-2">
+              <div><label>Venue</label><input data-f="venue" value="${esc(ev.venue)}" /></div>
+              <div><label>Dress Code</label><input data-f="dress" value="${esc(ev.dress)}" /></div>
+            </div>
+            <div class="grid-3">
+              <div><label>Swatch Hex</label><input data-f="swatch" value="${esc(ev.swatch || "#d9b879")}" /></div>
+              <div><label>Photo URL</label><input data-f="img" value="${esc(ev.img || "")}" /></div>
+              <div><label>Google Maps URL</label><input data-f="map" value="${esc(ev.map || "")}" /></div>
+            </div>
+          `;
+          list.appendChild(box);
+        });
+      }
+            function fillForm(d) {
+        $("invId").value = d.id || DEFAULTS.id;
+        $("weddingDateISO").value = d.weddingDateISO || DEFAULTS.weddingDateISO;
+        $("weddingDateLabel").value = d.weddingDateLabel || DEFAULTS.weddingDateLabel;
+        $("cityLabel").value = d.cityLabel || DEFAULTS.cityLabel;
+        $("videoUrl").value = d.videoUrl || "";
+        $("mantraText").value = d.mantra || DEFAULTS.mantra;
+        $("defaultTheme").value = d.theme || DEFAULTS.theme;
+        $("groomName").value = (d.groom && d.groom.name) || DEFAULTS.groom.name;
+        $("groomParents").value = (d.groom && d.groom.parents) || DEFAULTS.groom.parents;
+        $("groomPhoto").value = (d.groom && d.groom.photo) || DEFAULTS.groom.photo;
+        $("groomBio").value = (d.groom && d.groom.bio) || DEFAULTS.groom.bio;
+        $("brideName").value = (d.bride && d.bride.name) || DEFAULTS.bride.name;
+        $("brideParents").value = (d.bride && d.bride.parents) || DEFAULTS.bride.parents;
+        $("bridePhoto").value = (d.bride && d.bride.photo) || DEFAULTS.bride.photo;
+        $("brideBio").value = (d.bride && d.bride.bio) || DEFAULTS.bride.bio;
+        renderStory(Array.isArray(d.story) && d.story.length ? d.story : DEFAULTS.story);
+        renderFunctions(Array.isArray(d.functions) && d.functions.length ? d.functions : DEFAULTS.functions);
+        refreshGuestLink();
+      }
+
+      function collectPayload() {
+        const id = slugify($("invId").value);
+        const baseFns = DEFAULTS.functions;
+        const functions = Array.from($("functionsList").querySelectorAll(".sub-card")).map((card, i) => {
+          const base = baseFns[i] || baseFns[0];
+          return {
+            name: card.querySelector('[data-f="name"]').value.trim() || base.name,
+            date: card.querySelector('[data-f="date"]').value.trim() || base.date,
+            startISO: base.startISO,
+            endISO: base.endISO,
+            venue: card.querySelector('[data-f="venue"]').value.trim() || base.venue,
+            dress: card.querySelector('[data-f="dress"]').value.trim() || base.dress,
+            swatch: card.querySelector('[data-f="swatch"]').value.trim() || base.swatch,
+            img: card.querySelector('[data-f="img"]').value.trim() || base.img,
+            map: card.querySelector('[data-f="map"]').value.trim() || base.map
+          };
+        });
+        return {
+          id,
+          data: {
+            template: "card-02",
+            weddingDateISO: $("weddingDateISO").value.trim() || DEFAULTS.weddingDateISO,
+            weddingDateLabel: $("weddingDateLabel").value.trim() || DEFAULTS.weddingDateLabel,
+            cityLabel: $("cityLabel").value.trim() || DEFAULTS.cityLabel,
+            videoUrl: $("videoUrl").value.trim(),
+            mantra: $("mantraText").value.trim() || DEFAULTS.mantra,
+            theme: $("defaultTheme").value || DEFAULTS.theme,
+            groom: {
+              name: $("groomName").value.trim() || DEFAULTS.groom.name,
+              parents: $("groomParents").value.trim(),
+              photo: $("groomPhoto").value.trim() || DEFAULTS.groom.photo,
+              bio: $("groomBio").value.trim()
+            },
+            bride: {
+              name: $("brideName").value.trim() || DEFAULTS.bride.name,
+              parents: $("brideParents").value.trim(),
+              photo: $("bridePhoto").value.trim() || DEFAULTS.bride.photo,
+              bio: $("brideBio").value.trim()
+            },
+            story: collectStory(),
+            functions
+          }
+        };
+      }
+
+      async function loadFromSupabase() {
+        const id = slugify($("invId").value);
+        $("loadBtn").disabled = true;
+        try {
+          const res = await fetch(`${SUPABASE_CONFIG.SUPABASE_URL}/rest/v1/invitations?id=eq.${encodeURIComponent(id)}&select=data`, {
+            headers: {
+              apikey: SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY}`
+            }
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const rows = await res.json();
+          if (!rows || !rows[0] || !rows[0].data) throw new Error("Not found");
+          fillForm({ id, ...rows[0].data });
+          setStatus(`Loaded "${id}" from Supabase.`, false);
+        } catch (_) {
+          setStatus(`"${id}" Supabase mein nahi mila. Naya data bhar kar Save kar sakte ho.`, true);
+        } finally {
+          $("loadBtn").disabled = false;
+        }
+      }
+
+      async function saveToSupabase() {
+        const payload = collectPayload();
+        $("saveBtn").disabled = true;
+        $("saveBtn").textContent = "Saving…";
+        try {
+          const res = await fetch(`${SUPABASE_CONFIG.SUPABASE_URL}/rest/v1/invitations?on_conflict=id`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Prefer: "resolution=merge-duplicates,return=minimal",
+              apikey: SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY}`
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) {
+            const txt = await res.text().catch(() => "");
+            throw new Error(txt || `HTTP ${res.status}`);
+          }
+          refreshGuestLink();
+          setStatus(`Saved "${payload.id}"! Customer ko neeche diya gaya guest link bhej sakte ho.`, false);
+        } catch (_) {
+          setStatus("Save fail hua. Supabase invitations table par INSERT/UPDATE RLS policy check karo.", true);
+        } finally {
+          $("saveBtn").disabled = false;
+          $("saveBtn").textContent = "Save & Publish to Supabase";
+        }
+      }
+
+      $("addStoryBtn").addEventListener("click", () => {
+        const cur = collectStory();
+        cur.push({ year: "2027", tag: `Chapter ${cur.length + 1}`, title: "New Moment", text: "" });
+        renderStory(cur);
+      });
+      $("invId").addEventListener("input", refreshGuestLink);
+      $("loadBtn").addEventListener("click", loadFromSupabase);
+      $("saveBtn").addEventListener("click", saveToSupabase);
+      $("copyGuestBtn").addEventListener("click", async () => {
+        const url = $("guestLinkBox").textContent;
+        try { await navigator.clipboard.writeText(url); setStatus("Guest link copied!", false); }
+        catch (_) { setStatus("URL box se manually copy kar lo.", true); }
+      });
+
+      fillForm(DEFAULTS);
+      const qId = new URLSearchParams(window.location.search).get("id");
+      if (qId) {
+        $("invId").value = qId;
+        refreshGuestLink();
+        loadFromSupabase();
+      }
+    })();
+  </script>
+</body>
+</html>
