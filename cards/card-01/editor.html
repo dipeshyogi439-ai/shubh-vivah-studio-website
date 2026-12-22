@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shubh Vivah Studio — Card Editor Panel</title>
+  <title>Shubh Vivah Studio — Card-01 Editor</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -31,26 +31,35 @@
 <body class="bg-[#0f0204] text-[#fdf8ec] min-h-screen py-6 px-3 flex justify-center">
 
   <div class="w-full max-w-lg space-y-5">
-    <!-- Header -->
     <div class="royal-card rounded-2xl p-5 text-center">
-      <p class="text-[10px] tracking-[0.3em] uppercase text-[#d4af37] font-semibold">Shubh Vivah Studio</p>
-      <h1 class="font-serif text-2xl font-bold text-white mt-1">Supabase Card Editor</h1>
-      <p class="text-xs text-[#f3e5ab]/75 mt-1">Edit card &amp; save to Cloud — works on every guest's phone!</p>
+      <p class="text-[10px] tracking-[0.3em] uppercase text-[#d4af37] font-semibold">Shubh Vivah Studio · Card-01</p>
+      <h1 class="font-serif text-2xl font-bold text-white mt-1">Royal Palace Editor</h1>
+      <p class="text-xs text-[#f3e5ab]/75 mt-1">Edit Card-01 &amp; save to Supabase — synced with guest link.</p>
     </div>
 
     <!-- 0. Invitation ID -->
     <div class="royal-card rounded-2xl p-5 space-y-3">
-      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">0. Unique Invitation ID (Link Name)</h2>
+      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">0. Unique Invitation ID</h2>
       <div class="flex gap-2">
         <input id="edInviteId" type="text" placeholder="e.g. rahul-priya" class="editor-input flex-1" />
         <button type="button" onclick="loadExistingCard()" class="px-4 py-2 rounded-xl border border-[#d4af37] text-[#d4af37] text-xs font-semibold uppercase">Load</button>
       </div>
-      <p class="text-[10px] text-[#f3e5ab]/70">Isse aapki Guest Link banegi: <b>index.html?id=rahul-priya</b></p>
+      <p class="text-[10px] text-[#f3e5ab]/70">Guest link: <b>index.html?id=rahul-priya</b></p>
     </div>
 
-    <!-- 1. Couple & Date -->
+    <!-- 1. Gate, Hero & Closing Text -->
     <div class="royal-card rounded-2xl p-5 space-y-3">
-      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">1. Couple &amp; Wedding Date</h2>
+      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">1. Gate, Hero &amp; Closing Text</h2>
+      <div><label class="editor-label">Mantra / Top Line</label><input id="edMantra" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Blessing Line</label><input id="edBlessing" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Hero Heading</label><input id="edHeroHeading" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Footer Thank You Heading</label><input id="edThankYouTitle" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Footer Closing Note</label><input id="edThankYouNote" type="text" class="editor-input" /></div>
+    </div>
+
+    <!-- 2. Couple & Date -->
+    <div class="royal-card rounded-2xl p-5 space-y-3">
+      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">2. Couple &amp; Wedding Date</h2>
       <div><label class="editor-label">Groom Name</label><input id="edGroomName" type="text" class="editor-input" /></div>
       <div><label class="editor-label">Groom Parents</label><input id="edGroomParents" type="text" class="editor-input" /></div>
       <div><label class="editor-label">Groom Bio</label><input id="edGroomBio" type="text" class="editor-input" /></div>
@@ -61,37 +70,39 @@
       <div><label class="editor-label">City / Location</label><input id="edCity" type="text" class="editor-input" /></div>
       <div><label class="editor-label">Countdown Date &amp; Time</label><input id="edDateISO" type="datetime-local" class="editor-input" /></div>
     </div>
-
-    <!-- 2. Photos Upload -->
-    <div class="royal-card rounded-2xl p-5 space-y-3">
-      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">2. Upload Photos From Phone</h2>
+        <!-- 3. Photos & Previews -->
+    <div class="royal-card rounded-2xl p-5 space-y-4">
+      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">3. Photos &amp; Previews</h2>
       <div>
         <label class="editor-label">Groom Photos (up to 3)</label>
         <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event, 'groom')" class="text-xs text-[#f3e5ab] w-full" />
+        <div id="previewGroom" class="grid grid-cols-3 gap-2 mt-2"></div>
       </div>
       <div>
         <label class="editor-label">Bride Photos (up to 3)</label>
         <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event, 'bride')" class="text-xs text-[#f3e5ab] w-full" />
+        <div id="previewBride" class="grid grid-cols-3 gap-2 mt-2"></div>
       </div>
       <div>
-        <label class="editor-label">Royal Gallery Photos (up to 6)</label>
+        <label class="editor-label">Royal Gallery Photos (up to 12)</label>
         <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event, 'gallery')" class="text-xs text-[#f3e5ab] w-full" />
+        <div id="previewGallery" class="grid grid-cols-3 gap-2 mt-2"></div>
       </div>
     </div>
 
-    <!-- 3. Our Story -->
+    <!-- 4. Our Story -->
     <div class="royal-card rounded-2xl p-5 space-y-3">
       <div class="flex justify-between items-center border-b border-[#d4af37]/25 pb-2">
-        <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold">3. Our Story</h2>
+        <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold">4. Our Story</h2>
         <button type="button" onclick="addStoryRow()" class="text-[10px] px-3 py-1 rounded-full border border-[#d4af37] text-[#d4af37]">+ Add</button>
       </div>
       <div id="edStoryList" class="space-y-2.5"></div>
     </div>
 
-    <!-- 4. Functions -->
+    <!-- 5. Functions -->
     <div class="royal-card rounded-2xl p-5 space-y-3">
       <div class="flex justify-between items-center border-b border-[#d4af37]/25 pb-2">
-        <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold">4. Functions (Haldi, Mehendi...)</h2>
+        <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold">5. Functions (Haldi, Mehendi...)</h2>
         <button type="button" onclick="addFunctionRow()" class="text-[10px] px-3 py-1 rounded-full border border-[#d4af37] text-[#d4af37]">+ Add</button>
       </div>
       <div id="edFunctionList" class="space-y-2.5"></div>
@@ -101,7 +112,7 @@
     <div class="royal-card rounded-2xl p-4 space-y-2.5 sticky bottom-3">
       <button type="button" onclick="saveToSupabase()" id="saveBtn"
         class="w-full py-3 rounded-xl bg-gradient-to-r from-[#f3e5ab] via-[#d4af37] to-[#b0891d] text-[#1a0305] font-bold text-xs uppercase tracking-wider">
-        Save To Supabase (Publish Live)
+        Save To Supabase (Card-01)
       </button>
       <div class="grid grid-cols-2 gap-2">
         <a id="openGuestBtn" href="index.html" target="_blank"
@@ -116,8 +127,7 @@
       <p id="statusMsg" class="hidden text-[11px] text-center text-[#f3e5ab] break-all"></p>
     </div>
   </div>
-
-  <script>
+    <script>
     var SUPABASE_URL = 'https://grrnhomwlcwpamgtyhvk.supabase.co';
     var SUPABASE_KEY = 'sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM';
     var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -129,6 +139,11 @@
 
     var DEFAULT_CFG = {
       inviteId: 'SVS-DEMO01',
+      mantra: '|| Shri Ganeshaya Namah ||',
+      blessing: 'With the blessings of our elders',
+      heroHeading: 'Royal Wedding Invitation',
+      thankYouTitle: 'Thank You',
+      thankYouNote: 'Your gracious presence and blessings will make our special day truly unforgettable.',
       weddingDateISO: '2027-02-14T19:00',
       weddingDateLabel: 'Sunday, 14th February 2027',
       cityLabel: 'Ujjain, Madhya Pradesh',
@@ -161,6 +176,36 @@
 
     var cfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
 
+    function mergeCfg(raw) {
+      var d = raw && typeof raw === 'object' ? raw : {};
+      return {
+        inviteId: d.inviteId || DEFAULT_CFG.inviteId,
+        mantra: d.mantra || DEFAULT_CFG.mantra,
+        blessing: d.blessing || DEFAULT_CFG.blessing,
+        heroHeading: d.heroHeading || DEFAULT_CFG.heroHeading,
+        thankYouTitle: d.thankYouTitle || DEFAULT_CFG.thankYouTitle,
+        thankYouNote: d.thankYouNote || DEFAULT_CFG.thankYouNote,
+        weddingDateISO: d.weddingDateISO || DEFAULT_CFG.weddingDateISO,
+        weddingDateLabel: d.weddingDateLabel || DEFAULT_CFG.weddingDateLabel,
+        cityLabel: d.cityLabel || DEFAULT_CFG.cityLabel,
+        groom: {
+          name: (d.groom && d.groom.name) || DEFAULT_CFG.groom.name,
+          parents: (d.groom && d.groom.parents) || DEFAULT_CFG.groom.parents,
+          bio: (d.groom && d.groom.bio) || DEFAULT_CFG.groom.bio,
+          photos: Array.isArray(d.groom && d.groom.photos) && d.groom.photos.length ? d.groom.photos.slice(0, 3) : DEFAULT_CFG.groom.photos.slice()
+        },
+        bride: {
+          name: (d.bride && d.bride.name) || DEFAULT_CFG.bride.name,
+          parents: (d.bride && d.bride.parents) || DEFAULT_CFG.bride.parents,
+          bio: (d.bride && d.bride.bio) || DEFAULT_CFG.bride.bio,
+          photos: Array.isArray(d.bride && d.bride.photos) && d.bride.photos.length ? d.bride.photos.slice(0, 3) : DEFAULT_CFG.bride.photos.slice()
+        },
+        story: Array.isArray(d.story) ? d.story : DEFAULT_CFG.story.slice(),
+        functions: Array.isArray(d.functions) ? d.functions : DEFAULT_CFG.functions.slice(),
+        gallery: Array.isArray(d.gallery) ? d.gallery.slice(0, 12) : DEFAULT_CFG.gallery.slice()
+      };
+    }
+
     function showStatus(msg) {
       var el = document.getElementById('statusMsg');
       el.textContent = msg;
@@ -172,8 +217,41 @@
       if (btn) btn.href = 'index.html?id=' + encodeURIComponent(id);
     }
 
+    function escAttr(v) {
+      return String(v || '').replace(/"/g, '&quot;');
+    }
+
+    function renderPhotoPreviews() {
+      function paint(target, list, maxCount) {
+        var el = document.getElementById('preview' + target.charAt(0).toUpperCase() + target.slice(1));
+        if (!el) return;
+        el.innerHTML = (list || []).slice(0, maxCount).map(function(src, idx) {
+          return '<div class="relative rounded-lg overflow-hidden border border-[#d4af37]/35 aspect-square bg-[#1a0305]">' +
+            '<img src="' + escAttr(src) + '" class="w-full h-full object-cover" />' +
+            '<button type="button" onclick="removePhoto(\'' + target + '\',' + idx + ')" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/75 text-[#f3e5ab] text-[10px]">✕</button>' +
+            '</div>';
+        }).join('');
+      }
+      paint('groom', cfg.groom.photos, 3);
+      paint('bride', cfg.bride.photos, 3);
+      paint('gallery', cfg.gallery, 12);
+    }
+
+    function removePhoto(target, idx) {
+      if (target === 'groom') cfg.groom.photos.splice(idx, 1);
+      if (target === 'bride') cfg.bride.photos.splice(idx, 1);
+      if (target === 'gallery') cfg.gallery.splice(idx, 1);
+      renderPhotoPreviews();
+      showStatus('Photo removed. Tap Save To Supabase.');
+    }
+
     function loadForm() {
       document.getElementById('edInviteId').value = cfg.inviteId;
+      document.getElementById('edMantra').value = cfg.mantra;
+      document.getElementById('edBlessing').value = cfg.blessing;
+      document.getElementById('edHeroHeading').value = cfg.heroHeading;
+      document.getElementById('edThankYouTitle').value = cfg.thankYouTitle;
+      document.getElementById('edThankYouNote').value = cfg.thankYouNote;
       document.getElementById('edGroomName').value = cfg.groom.name;
       document.getElementById('edGroomParents').value = cfg.groom.parents;
       document.getElementById('edGroomBio').value = cfg.groom.bio;
@@ -184,6 +262,7 @@
       document.getElementById('edCity').value = cfg.cityLabel;
       document.getElementById('edDateISO').value = cfg.weddingDateISO;
       updateGuestLinkBtn(cfg.inviteId);
+      renderPhotoPreviews();
       renderStoryEditor();
       renderFunctionEditor();
     }
@@ -194,12 +273,12 @@
       showStatus('Loading...');
       var res = await sb.from('invitations').select('data').eq('id', id).single();
       if (res.data && res.data.data) {
-        cfg = res.data.data;
+        cfg = mergeCfg(res.data.data);
         cfg.inviteId = id;
         loadForm();
         showStatus('Card loaded from Supabase!');
       } else {
-        showStatus('Ye ID nahi mili. Aap naya card bana kar save kar sakte hain.');
+        showStatus('Ye ID nahi mili. Naya card save kar sakte hain.');
       }
     }
 
@@ -210,9 +289,9 @@
         var box = document.createElement('div');
         box.className = 'p-3 rounded-xl bg-[#1a0305] border border-[#d4af37]/25 space-y-2';
         box.innerHTML =
-          '<input class="editor-input" placeholder="Year" value="' + (s.year || '').replace(/"/g, '&quot;') + '" />' +
-          '<input class="editor-input" placeholder="Title" value="' + (s.title || '').replace(/"/g, '&quot;') + '" />' +
-          '<input class="editor-input" placeholder="Description" value="' + (s.desc || '').replace(/"/g, '&quot;') + '" />' +
+          '<input data-field="year" class="editor-input" placeholder="Year" value="' + escAttr(s.year) + '" />' +
+          '<input data-field="title" class="editor-input" placeholder="Title" value="' + escAttr(s.title) + '" />' +
+          '<input data-field="desc" class="editor-input" placeholder="Description" value="' + escAttr(s.desc) + '" />' +
           '<button type="button" class="text-[10px] text-red-400 font-semibold">Remove</button>';
         box.querySelector('button').onclick = function() { cfg.story.splice(idx, 1); renderStoryEditor(); };
         wrap.appendChild(box);
@@ -226,10 +305,10 @@
         var box = document.createElement('div');
         box.className = 'p-3 rounded-xl bg-[#1a0305] border border-[#d4af37]/25 space-y-2';
         box.innerHTML =
-          '<input class="editor-input" placeholder="Event Name" value="' + (fn.name || '').replace(/"/g, '&quot;') + '" />' +
-          '<input class="editor-input" placeholder="Date & Time" value="' + (fn.date || '').replace(/"/g, '&quot;') + '" />' +
-          '<input class="editor-input" placeholder="Venue" value="' + (fn.venue || '').replace(/"/g, '&quot;') + '" />' +
-          '<input class="editor-input" placeholder="Google Maps Link" value="' + (fn.map || '').replace(/"/g, '&quot;') + '" />' +
+          '<input data-field="name" class="editor-input" placeholder="Event Name" value="' + escAttr(fn.name) + '" />' +
+          '<input data-field="date" class="editor-input" placeholder="Date & Time" value="' + escAttr(fn.date) + '" />' +
+          '<input data-field="venue" class="editor-input" placeholder="Venue" value="' + escAttr(fn.venue) + '" />' +
+          '<input data-field="map" class="editor-input" placeholder="Google Maps Link" value="' + escAttr(fn.map) + '" />' +
           '<label class="editor-label mt-1">Change Event Photo</label>' +
           '<input type="file" accept="image/*" class="text-[11px] text-[#f3e5ab] w-full" />' +
           '<button type="button" class="text-[10px] text-red-400 font-semibold block pt-1">Remove Event</button>';
@@ -256,7 +335,8 @@
     }
 
     function handlePhotoUpload(e, target) {
-      var files = Array.prototype.slice.call(e.target.files, 0, 6);
+      var maxMap = { groom: 3, bride: 3, gallery: 12 };
+      var files = Array.prototype.slice.call(e.target.files, 0, maxMap[target] || 6);
       if (!files.length) return;
       Promise.all(files.map(function(file) {
         return new Promise(function(res) {
@@ -267,7 +347,8 @@
       })).then(function(urls) {
         if (target === 'groom') cfg.groom.photos = urls.slice(0, 3);
         if (target === 'bride') cfg.bride.photos = urls.slice(0, 3);
-        if (target === 'gallery') cfg.gallery = urls;
+        if (target === 'gallery') cfg.gallery = urls.slice(0, 12);
+        renderPhotoPreviews();
         showStatus('Photos loaded! Tap Save To Supabase.');
       });
     }
@@ -278,6 +359,11 @@
       cfg.inviteId = cleanId;
       document.getElementById('edInviteId').value = cleanId;
 
+      cfg.mantra = document.getElementById('edMantra').value.trim() || DEFAULT_CFG.mantra;
+      cfg.blessing = document.getElementById('edBlessing').value.trim() || DEFAULT_CFG.blessing;
+      cfg.heroHeading = document.getElementById('edHeroHeading').value.trim() || DEFAULT_CFG.heroHeading;
+      cfg.thankYouTitle = document.getElementById('edThankYouTitle').value.trim() || DEFAULT_CFG.thankYouTitle;
+      cfg.thankYouNote = document.getElementById('edThankYouNote').value.trim() || DEFAULT_CFG.thankYouNote;
       cfg.groom.name = document.getElementById('edGroomName').value.trim() || cfg.groom.name;
       cfg.groom.parents = document.getElementById('edGroomParents').value.trim();
       cfg.groom.bio = document.getElementById('edGroomBio').value.trim();
@@ -288,20 +374,20 @@
       cfg.cityLabel = document.getElementById('edCity').value.trim();
       cfg.weddingDateISO = document.getElementById('edDateISO').value || cfg.weddingDateISO;
 
-      var sBoxes = document.getElementById('edStoryList').children;
-      cfg.story = Array.prototype.map.call(sBoxes, function(box) {
-        var inp = box.querySelectorAll('input');
-        return { year: inp[0].value.trim(), title: inp[1].value.trim(), desc: inp[2].value.trim() };
+      cfg.story = Array.prototype.map.call(document.getElementById('edStoryList').children, function(box) {
+        return {
+          year: box.querySelector('[data-field="year"]').value.trim(),
+          title: box.querySelector('[data-field="title"]').value.trim(),
+          desc: box.querySelector('[data-field="desc"]').value.trim()
+        };
       }).filter(function(s) { return s.title || s.desc; });
 
-      var fBoxes = document.getElementById('edFunctionList').children;
-      cfg.functions = Array.prototype.map.call(fBoxes, function(box, i) {
-        var inp = box.querySelectorAll('input[type="text"], input:not([type])');
+      cfg.functions = Array.prototype.map.call(document.getElementById('edFunctionList').children, function(box, i) {
         return {
-          name: inp[0].value.trim(),
-          date: inp[1].value.trim(),
-          venue: inp[2].value.trim(),
-          map: inp[3].value.trim(),
+          name: box.querySelector('[data-field="name"]').value.trim(),
+          date: box.querySelector('[data-field="date"]').value.trim(),
+          venue: box.querySelector('[data-field="venue"]').value.trim(),
+          map: box.querySelector('[data-field="map"]').value.trim(),
           image: (cfg.functions[i] && cfg.functions[i].image) || ''
         };
       }).filter(function(f) { return f.name; });
