@@ -9,704 +9,108 @@
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#071a14" />
   <title>Aarav &amp; Priya — Royal Wedding Invitation | Shubh Vivah Studio</title>
-
-  <!-- Editorial & Royal Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Genuine Scannable QR Code Generator -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
-
   <style>
-    /* =====================================================================
-       1. EIGHT COORDINATED LUXURY THEMES (localStorage persisted)
-    ===================================================================== */
-    :root,
-    html[data-theme="emerald"] {
-      --bg: #061611;
-      --bg-soft: #0b241b;
-      --surface: #0f3024;
-      --text: #fbf4e4;
-      --muted: #c2d4cd;
-      --gold: #d9b879;
-      --gold-light: #f6e2b6;
-      --gold-soft: rgba(217, 184, 121, 0.16);
-      --border: rgba(217, 184, 121, 0.36);
-      --btn-bg: linear-gradient(135deg, #f6e2b6, #c99b49);
-      --btn-text: #10241e;
-      --shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
-    }
-
-    html[data-theme="burgundy"] {
-      --bg: #1c050d;
-      --bg-soft: #2c0915;
-      --surface: #3a0e1d;
-      --text: #fdf2e9;
-      --muted: #e3c2c8;
-      --gold: #e6c278;
-      --gold-light: #fae4b0;
-      --gold-soft: rgba(230, 194, 120, 0.18);
-      --border: rgba(230, 194, 120, 0.4);
-      --btn-bg: linear-gradient(135deg, #fae4b0, #c99b49);
-      --btn-text: #2a0712;
-      --shadow: 0 24px 64px rgba(0, 0, 0, 0.56);
-    }
-
-    html[data-theme="ivory"] {
-      --bg: #f8f1e3;
-      --bg-soft: #efe3cc;
-      --surface: #fffaf0;
-      --text: #2b121b;
-      --muted: #6c4d55;
-      --gold: #b88a3b;
-      --gold-light: #8d631e;
-      --gold-soft: rgba(184, 138, 59, 0.14);
-      --border: rgba(184, 138, 59, 0.42);
-      --btn-bg: linear-gradient(135deg, #3c1824, #240c14);
-      --btn-text: #f8f1e3;
-      --shadow: 0 20px 52px rgba(43, 18, 27, 0.14);
-    }
-
-    html[data-theme="midnight"] {
-      --bg: #071120;
-      --bg-soft: #0d1b31;
-      --surface: #132746;
-      --text: #f5efe2;
-      --muted: #b8c4d9;
-      --gold: #dfbe80;
-      --gold-light: #f6e3ba;
-      --gold-soft: rgba(223, 190, 128, 0.16);
-      --border: rgba(223, 190, 128, 0.4);
-      --btn-bg: linear-gradient(135deg, #f6e3ba, #c99b49);
-      --btn-text: #0a172c;
-      --shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
-    }
-
-    html[data-theme="rosegold"] {
-      --bg: #211017;
-      --bg-soft: #301822;
-      --surface: #3d202c;
-      --text: #fdf2f4;
-      --muted: #e2c5cf;
-      --gold: #e3a7a1;
-      --gold-light: #f7d6d2;
-      --gold-soft: rgba(227, 167, 161, 0.18);
-      --border: rgba(227, 167, 161, 0.42);
-      --btn-bg: linear-gradient(135deg, #f7d6d2, #cc8a84);
-      --btn-text: #29121a;
-      --shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
-    }
-
-    html[data-theme="pastel"] {
-      --bg: #f6eff2;
-      --bg-soft: #ede1e7;
-      --surface: #ffffff;
-      --text: #3a2330;
-      --muted: #765869;
-      --gold: #b07a8e;
-      --gold-light: #8f576c;
-      --gold-soft: rgba(176, 122, 142, 0.14);
-      --border: rgba(176, 122, 142, 0.36);
-      --btn-bg: linear-gradient(135deg, #8f576c, #693b4d);
-      --btn-text: #fdf6f9;
-      --shadow: 0 20px 52px rgba(58, 35, 48, 0.12);
-    }
-
-    html[data-theme="redpalace"] {
-      --bg: #240408;
-      --bg-soft: #36070e;
-      --surface: #480913;
-      --text: #fff3e4;
-      --muted: #e7c2bc;
-      --gold: #edc46e;
-      --gold-light: #fce6b0;
-      --gold-soft: rgba(237, 196, 110, 0.2);
-      --border: rgba(237, 196, 110, 0.46);
-      --btn-bg: linear-gradient(135deg, #fce6b0, #cf9d3f);
-      --btn-text: #2e050b;
-      --shadow: 0 26px 64px rgba(0, 0, 0, 0.58);
-    }
-
-    html[data-theme="classic"] {
-      --bg: #1d120a;
-      --bg-soft: #2b1b0f;
-      --surface: #372314;
-      --text: #fbf1dc;
-      --muted: #d9c5a7;
-      --gold: #e0ad53;
-      --gold-light: #f6dc9c;
-      --gold-soft: rgba(224, 173, 83, 0.18);
-      --border: rgba(224, 173, 83, 0.44);
-      --btn-bg: linear-gradient(135deg, #f6dc9c, #c78f32);
-      --btn-text: #23150b;
-      --shadow: 0 24px 64px rgba(0, 0, 0, 0.54);
-    }
-       *, *::before, *::after { box-sizing: border-box; }
+    :root, html[data-theme="emerald"] { --bg: #061611; --bg-soft: #0b241b; --surface: #0f3024; --text: #fbf4e4; --muted: #c2d4cd; --gold: #d9b879; --gold-light: #f6e2b6; --gold-soft: rgba(217, 184, 121, 0.16); --border: rgba(217, 184, 121, 0.36); --btn-bg: linear-gradient(135deg, #f6e2b6, #c99b49); --btn-text: #10241e; --shadow: 0 24px 64px rgba(0, 0, 0, 0.48); }
+    html[data-theme="burgundy"] { --bg: #1c050d; --bg-soft: #2c0915; --surface: #3a0e1d; --text: #fdf2e9; --muted: #e3c2c8; --gold: #e6c278; --gold-light: #fae4b0; --gold-soft: rgba(230, 194, 120, 0.18); --border: rgba(230, 194, 120, 0.4); --btn-bg: linear-gradient(135deg, #fae4b0, #c99b49); --btn-text: #2a0712; --shadow: 0 24px 64px rgba(0, 0, 0, 0.56); }
+    html[data-theme="ivory"] { --bg: #f8f1e3; --bg-soft: #efe3cc; --surface: #fffaf0; --text: #2b121b; --muted: #6c4d55; --gold: #b88a3b; --gold-light: #8d631e; --gold-soft: rgba(184, 138, 59, 0.14); --border: rgba(184, 138, 59, 0.42); --btn-bg: linear-gradient(135deg, #3c1824, #240c14); --btn-text: #f8f1e3; --shadow: 0 20px 52px rgba(43, 18, 27, 0.14); }
+    html[data-theme="midnight"] { --bg: #071120; --bg-soft: #0d1b31; --surface: #132746; --text: #f5efe2; --muted: #b8c4d9; --gold: #dfbe80; --gold-light: #f6e3ba; --gold-soft: rgba(223, 190, 128, 0.16); --border: rgba(223, 190, 128, 0.4); --btn-bg: linear-gradient(135deg, #f6e3ba, #c99b49); --btn-text: #0a172c; --shadow: 0 24px 64px rgba(0, 0, 0, 0.52); }
+    html[data-theme="rosegold"] { --bg: #211017; --bg-soft: #301822; --surface: #3d202c; --text: #fdf2f4; --muted: #e2c5cf; --gold: #e3a7a1; --gold-light: #f7d6d2; --gold-soft: rgba(227, 167, 161, 0.18); --border: rgba(227, 167, 161, 0.42); --btn-bg: linear-gradient(135deg, #f7d6d2, #cc8a84); --btn-text: #29121a; --shadow: 0 24px 64px rgba(0, 0, 0, 0.5); }
+    html[data-theme="pastel"] { --bg: #f6eff2; --bg-soft: #ede1e7; --surface: #ffffff; --text: #3a2330; --muted: #765869; --gold: #b07a8e; --gold-light: #8f576c; --gold-soft: rgba(176, 122, 142, 0.14); --border: rgba(176, 122, 142, 0.36); --btn-bg: linear-gradient(135deg, #8f576c, #693b4d); --btn-text: #fdf6f9; --shadow: 0 20px 52px rgba(58, 35, 48, 0.12); }
+    html[data-theme="redpalace"] { --bg: #240408; --bg-soft: #36070e; --surface: #480913; --text: #fff3e4; --muted: #e7c2bc; --gold: #edc46e; --gold-light: #fce6b0; --gold-soft: rgba(237, 196, 110, 0.2); --border: rgba(237, 196, 110, 0.46); --btn-bg: linear-gradient(135deg, #fce6b0, #cf9d3f); --btn-text: #2e050b; --shadow: 0 26px 64px rgba(0, 0, 0, 0.58); }
+    html[data-theme="classic"] { --bg: #1d120a; --bg-soft: #2b1b0f; --surface: #372314; --text: #fbf1dc; --muted: #d9c5a7; --gold: #e0ad53; --gold-light: #f6dc9c; --gold-soft: rgba(224, 173, 83, 0.18); --border: rgba(224, 173, 83, 0.44); --btn-bg: linear-gradient(135deg, #f6dc9c, #c78f32); --btn-text: #23150b; --shadow: 0 24px 64px rgba(0, 0, 0, 0.54); }
+        *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
-      transition: background-color 0.4s ease, color 0.4s ease;
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; overflow-x: hidden; transition: background-color 0.4s ease, color 0.4s ease; }
     body.locked { overflow: hidden; }
-
     .font-editorial { font-family: "Cormorant Garamond", Georgia, serif; }
     .font-crest { font-family: "Cinzel", Georgia, serif; }
-
-    :focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 3px;
-    }
-
-    /* =====================================================================
-       2. 18-FOLD 3D CANVAS CRIMSON VELVET CURTAIN STAGE
-    ===================================================================== */
-    .curtain-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      pointer-events: auto;
-      transition: opacity 0.85s ease, visibility 0.85s ease;
-    }
-    .curtain-overlay.faded {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    #velvetCanvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    .seal-wrapper {
-      position: fixed;
-      inset: 0;
-      z-index: 85;
-      display: grid;
-      place-items: center;
-      pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .seal-wrapper.broken {
-      opacity: 0;
-      transform: scale(1.18);
-    }
-    .wax-seal-btn {
-      pointer-events: auto;
-      position: relative;
-      width: 162px;
-      height: 162px;
-      border-radius: 50%;
-      border: 2px solid #fff5d6;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #2b0912;
-      background: radial-gradient(circle at 28% 22%, #fff8e2 0%, #edd18f 38%, #c1903a 74%, #663f09 100%);
-      box-shadow:
-        0 0 0 10px rgba(217, 184, 121, 0.25),
-        0 0 0 22px rgba(32, 2, 8, 0.68),
-        0 0 68px rgba(245, 223, 178, 0.52),
-        0 26px 64px rgba(0, 0, 0, 0.82);
-      animation: sealGlow 2.8s ease-in-out infinite;
-      transition: transform 0.24s ease;
-    }
-    .wax-seal-btn::before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(43, 9, 18, 0.48);
-    }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .curtain-overlay { position: fixed; inset: 0; z-index: 80; pointer-events: auto; transition: opacity 0.85s ease, visibility 0.85s ease; }
+    .curtain-overlay.faded { opacity: 0; visibility: hidden; pointer-events: none; }
+    #velvetCanvas { display: block; width: 100%; height: 100%; }
+    .seal-wrapper { position: fixed; inset: 0; z-index: 85; display: grid; place-items: center; pointer-events: none; transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .seal-wrapper.broken { opacity: 0; transform: scale(1.18); }
+    .wax-seal-btn { pointer-events: auto; position: relative; width: 162px; height: 162px; border-radius: 50%; border: 2px solid #fff5d6; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #2b0912; background: radial-gradient(circle at 28% 22%, #fff8e2 0%, #edd18f 38%, #c1903a 74%, #663f09 100%); box-shadow: 0 0 0 10px rgba(217, 184, 121, 0.25), 0 0 0 22px rgba(32, 2, 8, 0.68), 0 0 68px rgba(245, 223, 178, 0.52), 0 26px 64px rgba(0, 0, 0, 0.82); animation: sealGlow 2.8s ease-in-out infinite; transition: transform 0.24s ease; }
+    .wax-seal-btn::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 1.5px dashed rgba(43, 9, 18, 0.48); }
     .wax-seal-btn:hover { transform: scale(1.06); }
     .wax-seal-btn:active { transform: scale(0.95); }
-
-    @keyframes sealGlow {
-      0%, 100% {
-        box-shadow:
-          0 0 0 10px rgba(217, 184, 121, 0.22),
-          0 0 0 22px rgba(32, 2, 8, 0.62),
-          0 0 46px rgba(245, 223, 178, 0.4),
-          0 26px 64px rgba(0, 0, 0, 0.82);
-      }
-      50% {
-        box-shadow:
-          0 0 0 15px rgba(217, 184, 121, 0.14),
-          0 0 0 27px rgba(32, 2, 8, 0.44),
-          0 0 88px rgba(245, 223, 178, 0.86),
-          0 26px 64px rgba(0, 0, 0, 0.82);
-      }
-    }
-
-    /* =====================================================================
-       3. HERO, COUNTDOWN & LAYOUT
-    ===================================================================== */
-    .hero-wrap {
-      position: relative;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 34%, rgba(217, 184, 121, 0.22), transparent 58%),
-        linear-gradient(180deg, #1b070f 0%, #2d0b18 54%, #11040a 100%);
-    }
-    .hero-arch-border {
-      position: absolute;
-      inset: 14px;
-      border: 1px solid rgba(217, 184, 121, 0.28);
-      border-radius: 28px;
-      pointer-events: none;
-    }
-    .hero-mandala {
-      position: absolute;
-      width: min(760px, 124vw);
-      height: min(760px, 124vw);
-      border-radius: 50%;
-      border: 1px dashed rgba(217, 184, 121, 0.22);
-      box-shadow: inset 0 0 0 28px rgba(217, 184, 121, 0.03);
-      animation: slowSpin 75s linear infinite;
-      pointer-events: none;
-    }
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 10;
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 96px 22px 64px;
-      text-align: center;
-      color: #fff7ed;
-    }
-    .mantra-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 22px;
-      border-radius: 999px;
-      border: 1px solid rgba(245, 223, 178, 0.48);
-      background: rgba(27, 9, 17, 0.65);
-      color: #f5dfb2;
-      font-size: 11px;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-    }
-    .hero-names {
-      margin: 16px 0 18px;
-      font-size: clamp(3rem, 9.5vw, 6.2rem);
-      font-weight: 500;
-      line-height: 1.04;
-      color: #f5dfb2;
-      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
-    }
-    .hero-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin: 18px auto;
-    }
-    .hero-divider span.line {
-      height: 1px;
-      width: 56px;
-      background: rgba(217, 184, 121, 0.78);
-    }
-    .glass-countdown {
-      max-width: 560px;
-      margin: 34px auto 0;
-      padding: 22px 18px;
-      border-radius: 20px;
-      background: rgba(24, 9, 16, 0.64);
-      border: 1px solid rgba(245, 223, 178, 0.44);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.44);
-    }
-    .cd-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .cd-num {
-      display: block;
-      font-size: clamp(1.9rem, 5vw, 3.1rem);
-      color: #f5dfb2;
-      line-height: 1;
-    }
-    .cd-lbl {
-      display: block;
-      margin-top: 8px;
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(245, 223, 178, 0.78);
-    }
-
-    .container-main {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 68px 18px 136px;
-    }
+    @keyframes sealGlow { 0%, 100% { box-shadow: 0 0 0 10px rgba(217, 184, 121, 0.22), 0 0 0 22px rgba(32, 2, 8, 0.62), 0 0 46px rgba(245, 223, 178, 0.4), 0 26px 64px rgba(0, 0, 0, 0.82); } 50% { box-shadow: 0 0 0 15px rgba(217, 184, 121, 0.14), 0 0 0 27px rgba(32, 2, 8, 0.44), 0 0 88px rgba(245, 223, 178, 0.86), 0 26px 64px rgba(0, 0, 0, 0.82); } }
+    .hero-wrap { position: relative; min-height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(circle at 50% 34%, rgba(217, 184, 121, 0.22), transparent 58%), linear-gradient(180deg, #1b070f 0%, #2d0b18 54%, #11040a 100%); }
+    .hero-arch-border { position: absolute; inset: 14px; border: 1px solid rgba(217, 184, 121, 0.28); border-radius: 28px; pointer-events: none; }
+    .hero-mandala { position: absolute; width: min(760px, 124vw); height: min(760px, 124vw); border-radius: 50%; border: 1px dashed rgba(217, 184, 121, 0.22); box-shadow: inset 0 0 0 28px rgba(217, 184, 121, 0.03); animation: slowSpin 75s linear infinite; pointer-events: none; }
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .hero-inner { position: relative; z-index: 10; max-width: 880px; margin: 0 auto; padding: 96px 22px 64px; text-align: center; color: #fff7ed; }
+    .mantra-pill { display: inline-flex; align-items: center; padding: 7px 22px; border-radius: 999px; border: 1px solid rgba(245, 223, 178, 0.48); background: rgba(27, 9, 17, 0.65); color: #f5dfb2; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; }
+    .hero-names { margin: 16px 0 18px; font-size: clamp(3rem, 9.5vw, 6.2rem); font-weight: 500; line-height: 1.04; color: #f5dfb2; text-shadow: 0 12px 36px rgba(0, 0, 0, 0.65); }
+    .hero-divider { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px auto; }
+    .hero-divider span.line { height: 1px; width: 56px; background: rgba(217, 184, 121, 0.78); }
+    .glass-countdown { max-width: 560px; margin: 34px auto 0; padding: 22px 18px; border-radius: 20px; background: rgba(24, 9, 16, 0.64); border: 1px solid rgba(245, 223, 178, 0.44); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.44); }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .cd-num { display: block; font-size: clamp(1.9rem, 5vw, 3.1rem); color: #f5dfb2; line-height: 1; }
+    .cd-lbl { display: block; margin-top: 8px; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(245, 223, 178, 0.78); }
+    .container-main { max-width: 1040px; margin: 0 auto; padding: 68px 18px 136px; }
     .section-block { margin-top: 96px; }
     .section-block:first-child { margin-top: 0; }
-    .section-head {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 42px;
-    }
-    .section-rule {
-      width: 64px;
-      height: 1px;
-      background: var(--gold);
-      margin: 14px auto 0;
-    }
-        .editorial-card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      transition: background-color 0.4s ease, border-color 0.4s ease;
-    }
-    .gold-corner {
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      border-color: var(--gold);
-      pointer-events: none;
-      z-index: 2;
-    }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 42px; }
+    .section-rule { width: 64px; height: 1px; background: var(--gold); margin: 14px auto 0; }
+    .editorial-card { position: relative; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); transition: background-color 0.4s ease, border-color 0.4s ease; }
+    .gold-corner { position: absolute; width: 22px; height: 22px; border-color: var(--gold); pointer-events: none; z-index: 2; }
     .gc-tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; }
     .gc-tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; }
     .gc-bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
     .gc-br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
-
-    .couple-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 28px;
-    }
-    .portrait-frame {
-      width: 100%;
-      max-width: 268px;
-      padding: 8px;
-      margin: 0 auto 22px;
-      border-radius: 999px 999px 22px 22px;
-      border: 1.5px solid var(--gold);
-      background: var(--bg-soft);
-      cursor: zoom-in;
-      transition: transform 0.3s ease;
-    }
+    .couple-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+    .portrait-frame { width: 100%; max-width: 268px; padding: 8px; margin: 0 auto 22px; border-radius: 999px 999px 22px 22px; border: 1.5px solid var(--gold); background: var(--bg-soft); cursor: zoom-in; transition: transform 0.3s ease; }
     .portrait-frame:hover { transform: translateY(-4px); }
-    .portrait-inner {
-      overflow: hidden;
-      border-radius: 999px 999px 16px 16px;
-      border: 1px solid var(--border);
-      aspect-ratio: 3 / 4;
-      background: #231018;
-    }
-    .portrait-inner img,
-    .event-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Timeline */
-    .timeline {
-      position: relative;
-      display: grid;
-      gap: 24px;
-      padding-left: 36px;
-    }
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 12px;
-      top: 8px;
-      bottom: 8px;
-      width: 1px;
-      background: var(--border);
-    }
+    .portrait-inner { overflow: hidden; border-radius: 999px 999px 16px 16px; border: 1px solid var(--border); aspect-ratio: 3 / 4; background: #231018; }
+    .portrait-inner img, .event-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .timeline { position: relative; display: grid; gap: 24px; padding-left: 36px; }
+    .timeline::before { content: ""; position: absolute; left: 12px; top: 8px; bottom: 8px; width: 1px; background: var(--border); }
     .timeline-node { position: relative; }
-    .timeline-dot {
-      position: absolute;
-      left: -30px;
-      top: 24px;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 0 5px var(--gold-soft);
-    }
-    @media (min-width: 768px) {
-      .timeline { padding-left: 0; }
-      .timeline::before { left: 50%; transform: translateX(-50%); }
-      .timeline-node {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 44px;
-      }
-      .timeline-dot { left: 50%; transform: translateX(-50%); }
-      .timeline-node:nth-child(odd) .tl-card { grid-column: 1; text-align: right; }
-      .timeline-node:nth-child(even) .tl-card { grid-column: 2; }
-    }
-
-    /* Ceremonies */
-    .events-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 22px;
-    }
-    .event-card {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      min-height: 368px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 22px;
-      color: #fff7ed;
-      background: #1a0911;
-    }
-    .event-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(18, 5, 11, 0.2) 0%, rgba(18, 5, 11, 0.72) 55%, rgba(18, 5, 11, 0.96) 100%);
-    }
-    .swatch-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 10px;
-      color: #f5dfb2;
-      margin-bottom: 12px;
-    }
-    .swatch-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-    }
-
-    /* Controls & Modals */
-    .gold-btn {
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border: 0;
-      cursor: pointer;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
+    .timeline-dot { position: absolute; left: -30px; top: 24px; width: 13px; height: 13px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px var(--gold-soft); }
+    @media (min-width: 768px) { .timeline { padding-left: 0; } .timeline::before { left: 50%; transform: translateX(-50%); } .timeline-node { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; } .timeline-dot { left: 50%; transform: translateX(-50%); } .timeline-node:nth-child(odd) .tl-card { grid-column: 1; text-align: right; } .timeline-node:nth-child(even) .tl-card { grid-column: 2; } }
+    .events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 22px; }
+    .event-card { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid var(--border); min-height: 368px; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; color: #fff7ed; background: #1a0911; }
+    .event-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 5, 11, 0.2) 0%, rgba(18, 5, 11, 0.72) 55%, rgba(18, 5, 11, 0.96) 100%); }
+    .swatch-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.2); font-size: 10px; color: #f5dfb2; margin-bottom: 12px; }
+    .swatch-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.65); }
+    .gold-btn { background: var(--btn-bg); color: var(--btn-text); border: 0; cursor: pointer; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; transition: transform 0.2s ease, filter 0.2s ease; }
     .gold-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .gold-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .outline-btn {
-      background: transparent;
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-      cursor: pointer;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transition: background-color 0.2s ease;
-    }
+    .outline-btn { background: transparent; color: var(--gold-light); border: 1px solid var(--gold); cursor: pointer; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; transition: background-color 0.2s ease; }
     .outline-btn:hover { background: var(--gold-soft); }
-
-    .floating-pill {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 60;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(217, 184, 121, 0.62);
-      background: rgba(20, 8, 14, 0.88);
-      color: #f5dfb2;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: opacity 0.3s ease, transform 0.2s ease;
-    }
+    .floating-pill { position: fixed; top: 14px; right: 14px; z-index: 60; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(217, 184, 121, 0.62); background: rgba(20, 8, 14, 0.88); color: #f5dfb2; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: opacity 0.3s ease, transform 0.2s ease; }
     .floating-pill.hidden-pill { opacity: 0; pointer-events: none; }
-
-    .theme-dock {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px;
-      border-radius: 999px;
-      background: rgba(18, 7, 13, 0.92);
-      border: 1px solid rgba(217, 184, 121, 0.52);
-      max-width: calc(100vw - 20px);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    .theme-dock { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(18, 7, 13, 0.92); border: 1px solid rgba(217, 184, 121, 0.52); max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none; }
     .theme-dock::-webkit-scrollbar { display: none; }
-    .theme-pill {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 0;
-      background: transparent;
-      color: #f5dfb2;
-      font-size: 10px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .theme-pill.active {
-      background: linear-gradient(135deg, #f5dfb2, #c99b49);
-      color: #1f0d15;
-    }
-
-    .field-input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text);
-      font-size: 13px;
-      font-family: inherit;
-    }
-
-    .rsvp-status {
-      font-size: 12px;
-      text-align: center;
-      padding: 10px 14px;
-      border-radius: 10px;
-      display: none;
-    }
+    .theme-pill { padding: 7px 12px; border-radius: 999px; border: 0; background: transparent; color: #f5dfb2; font-size: 10px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .theme-pill.active { background: linear-gradient(135deg, #f5dfb2, #c99b49); color: #1f0d15; }
+    .field-input { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.07); color: var(--text); font-size: 13px; font-family: inherit; }
+    .rsvp-status { font-size: 12px; text-align: center; padding: 10px 14px; border-radius: 10px; display: none; }
     .rsvp-status.show { display: block; }
-    .rsvp-status.error {
-      background: rgba(185, 28, 28, 0.22);
-      border: 1px solid rgba(248, 113, 113, 0.55);
-      color: #fecaca;
-    }
-    .rsvp-status.success {
-      background: rgba(21, 128, 61, 0.22);
-      border: 1px solid rgba(134, 239, 172, 0.55);
-      color: #bbf7d0;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgba(6, 3, 6, 0.9);
-    }
+    .rsvp-status.error { background: rgba(185, 28, 28, 0.22); border: 1px solid rgba(248, 113, 113, 0.55); color: #fecaca; }
+    .rsvp-status.success { background: rgba(21, 128, 61, 0.22); border: 1px solid rgba(134, 239, 172, 0.55); color: #bbf7d0; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(6, 3, 6, 0.9); }
     .modal-backdrop.open { display: flex; }
-
-    .status-banner {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 115;
-      max-width: 92vw;
-      padding: 10px 18px;
-      border-radius: 16px;
-      background: rgba(26, 10, 17, 0.96);
-      border: 1px solid rgba(217, 184, 121, 0.72);
-      color: #f5dfb2;
-      font-size: 12px;
-      display: none;
-      align-items: center;
-      gap: 10px;
-    }
+    .status-banner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 115; max-width: 92vw; padding: 10px 18px; border-radius: 16px; background: rgba(26, 10, 17, 0.96); border: 1px solid rgba(217, 184, 121, 0.72); color: #f5dfb2; font-size: 12px; display: none; align-items: center; gap: 10px; }
     .status-banner.show { display: flex; }
-
-    .toast {
-      position: fixed;
-      top: 58px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: rgba(26, 10, 17, 0.96);
-      border: 1px solid rgba(217, 184, 121, 0.72);
-      color: #f5dfb2;
-      font-size: 12px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
+    .toast { position: fixed; top: 58px; left: 50%; transform: translateX(-50%); z-index: 120; padding: 10px 20px; border-radius: 999px; background: rgba(26, 10, 17, 0.96); border: 1px solid rgba(217, 184, 121, 0.72); color: #f5dfb2; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
     .toast.show { opacity: 1; }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 480px) {
-      .hero-inner { padding: 84px 16px 52px; }
-      .container-main { padding: 52px 14px 120px; }
-      .rsvp-grid-2 { grid-template-columns: 1fr !important; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-    }
+    @media (max-width: 480px) { .hero-inner { padding: 84px 16px 52px; } .container-main { padding: 52px 14px 120px; } .rsvp-grid-2 { grid-template-columns: 1fr !important; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } .reveal { opacity: 1; transform: none; } }
   </style>
 </head>
 <body class="locked">
-
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Supabase Loading & Error Banners -->
-  <div id="loadingBanner" class="status-banner" role="status">
-    <span>Loading invitation…</span>
-  </div>
-  <div id="errorBanner" class="status-banner" role="alert">
-    <span id="errorText">Could not load invitation.</span>
-    <button id="retryBtn" type="button" class="gold-btn" style="padding:5px 12px;border-radius:999px;font-size:10px;">Retry</button>
-    <button id="demoBtn" type="button" class="outline-btn" style="padding:5px 12px;border-radius:999px;font-size:10px;">Demo</button>
-  </div>
-
-  <!-- Guest-Only Replay Curtains Button -->
-  <button id="replayBtn" type="button" class="floating-pill hidden-pill" aria-label="Replay 3D velvet curtain animation">
-    <span>↺</span><span>Replay Curtains</span>
-  </button>
-
-  <!-- 1. 18-Fold 3D Canvas Crimson Velvet Curtain Stage -->
+  <div id="loadingBanner" class="status-banner" role="status"><span>Loading invitation…</span></div>
+  <div id="errorBanner" class="status-banner" role="alert"><span id="errorText">Could not load invitation.</span><button id="retryBtn" type="button" class="gold-btn" style="padding:5px 12px;border-radius:999px;font-size:10px;">Retry</button><button id="demoBtn" type="button" class="outline-btn" style="padding:5px 12px;border-radius:999px;font-size:10px;">Demo</button></div>
+  <button id="replayBtn" type="button" class="floating-pill hidden-pill" aria-label="Replay 3D velvet curtain animation"><span>↺</span><span>Replay Curtains</span></button>
   <div id="curtainOverlay" class="curtain-overlay" role="dialog" aria-label="Velvet curtain opening">
     <canvas id="velvetCanvas" aria-hidden="true"></canvas>
     <div id="sealWrapper" class="seal-wrapper">
@@ -718,293 +122,60 @@
       </button>
     </div>
   </div>
-
-  <!-- 2. Hero Section -->
   <header class="hero-wrap">
-    <div class="hero-arch-border" aria-hidden="true"></div>
-    <div class="hero-mandala" aria-hidden="true"></div>
+    <div class="hero-arch-border" aria-hidden="true"></div><div class="hero-mandala" aria-hidden="true"></div>
     <div class="hero-inner">
-      <div class="mantra-pill">॥ श्री गणेशाय नमः ॥</div>
-      <p class="font-crest" style="font-size:11px;letter-spacing:0.34em;text-transform:uppercase;color:rgba(245,223,178,0.85);margin-top:24px;">
-        Together With Their Families
-      </p>
-      <h1 class="hero-names font-crest">
-        <span id="heroGroom">Aarav</span> <span class="font-editorial" style="font-style:italic;font-weight:400;">&amp;</span> <span id="heroBride">Priya</span>
-      </h1>
-      <div class="hero-divider">
-        <span class="line"></span>
-        <span class="font-crest" style="font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:#ecd296;">Royal Wedding Celebration</span>
-        <span class="line"></span>
-      </div>
-      <p id="heroDateCity" class="font-editorial" style="font-size:clamp(1.35rem,3vw,2rem);color:#fff7ed;">
-        22 January 2028 &nbsp;·&nbsp; Ujjain, Madhya Pradesh
-      </p>
-
+      <div id="mantraPill" class="mantra-pill">॥ श्री गणेशाय नमः ॥</div>
+      <p class="font-crest" style="font-size:11px;letter-spacing:0.34em;text-transform:uppercase;color:rgba(245,223,178,0.85);margin-top:24px;">Together With Their Families</p>
+      <h1 class="hero-names font-crest"><span id="heroGroom">Aarav</span> <span class="font-editorial" style="font-style:italic;font-weight:400;">&amp;</span> <span id="heroBride">Priya</span></h1>
+      <div class="hero-divider"><span class="line"></span><span class="font-crest" style="font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:#ecd296;">Royal Wedding Celebration</span><span class="line"></span></div>
+      <p id="heroDateCity" class="font-editorial" style="font-size:clamp(1.35rem,3vw,2rem);color:#fff7ed;">22 January 2028 &nbsp;·&nbsp; Ujjain, Madhya Pradesh</p>
       <div class="glass-countdown">
-        <div id="countdownGrid" class="cd-grid">
-          <div><strong id="cdDays" class="cd-num font-editorial">000</strong><span class="cd-lbl">Days</span></div>
-          <div><strong id="cdHours" class="cd-num font-editorial">00</strong><span class="cd-lbl">Hours</span></div>
-          <div><strong id="cdMins" class="cd-num font-editorial">00</strong><span class="cd-lbl">Mins</span></div>
-          <div><strong id="cdSecs" class="cd-num font-editorial">00</strong><span class="cd-lbl">Secs</span></div>
-        </div>
-        <div id="countdownDone" style="display:none;padding:8px 0;">
-          <p class="font-editorial" style="font-size:2rem;color:#f5dfb2;margin:0;">Happily Married ✨</p>
-          <p style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,223,178,0.78);margin:6px 0 0;">Thank you for your love &amp; blessings</p>
-        </div>
+        <div id="countdownGrid" class="cd-grid"><div><strong id="cdDays" class="cd-num font-editorial">000</strong><span class="cd-lbl">Days</span></div><div><strong id="cdHours" class="cd-num font-editorial">00</strong><span class="cd-lbl">Hours</span></div><div><strong id="cdMins" class="cd-num font-editorial">00</strong><span class="cd-lbl">Mins</span></div><div><strong id="cdSecs" class="cd-num font-editorial">00</strong><span class="cd-lbl">Secs</span></div></div>
+        <div id="countdownDone" style="display:none;padding:8px 0;"><p class="font-editorial" style="font-size:2rem;color:#f5dfb2;margin:0;">Happily Married ✨</p><p style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,223,178,0.78);margin:6px 0 0;">Thank you for your love &amp; blessings</p></div>
       </div>
-
-      <div style="margin-top:30px;">
-        <a href="#couple" style="color:#f5dfb2;text-decoration:none;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;">Scroll to Begin ↓</a>
-      </div>
+      <div style="margin-top:30px;"><a href="#couple" style="color:#f5dfb2;text-decoration:none;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;">Scroll to Begin ↓</a></div>
     </div>
   </header>
-
-  <!-- 3. Main Editorial Content -->
   <main class="container-main">
-    <!-- Single Arched Groom & Bride Portraits -->
     <section id="couple" class="section-block reveal">
-      <div class="section-head">
-        <p class="font-crest" style="font-size:10px;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold);margin:0;">Two Hearts, One Promise</p>
-        <h2 class="font-editorial" style="font-size:clamp(2.5rem,6vw,4rem);margin:6px 0 0;font-weight:500;">The Bride &amp; Groom</h2>
-        <div class="section-rule"></div>
-      </div>
-
+      <div class="section-head"><p class="font-crest" style="font-size:10px;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold);margin:0;">Two Hearts, One Promise</p><h2 class="font-editorial" style="font-size:clamp(2.5rem,6vw,4rem);margin:6px 0 0;font-weight:500;">The Bride &amp; Groom</h2><div class="section-rule"></div></div>
       <div class="couple-grid">
-        <article class="editorial-card" style="border-radius:24px;padding:34px 24px;text-align:center;">
-          <div class="gold-corner gc-tl"></div><div class="gold-corner gc-tr"></div>
-          <div class="gold-corner gc-bl"></div><div class="gold-corner gc-br"></div>
-          <button type="button" id="groomFrameBtn" class="portrait-frame" aria-label="Open groom portrait in lightbox">
-            <div class="portrait-inner"><img id="groomImg" loading="lazy" decoding="async" alt="Groom portrait in traditional Indian wedding attire" /></div>
-          </button>
-          <p class="font-crest" style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin:0;">The Groom</p>
-          <h3 id="groomName" class="font-editorial" style="font-size:2.6rem;margin:4px 0 0;font-weight:500;">Aarav Sharma</h3>
-          <p id="groomParents" style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin:8px 0;">Son of Mr. Rajesh &amp; Mrs. Kavita Sharma</p>
-          <p id="groomBio" style="font-size:13px;line-height:1.65;color:var(--muted);margin:0;">An architect by craft and a storyteller at heart, bringing warmth, devotion, and quiet grace.</p>
-        </article>
-
-        <article class="editorial-card" style="border-radius:24px;padding:34px 24px;text-align:center;">
-          <div class="gold-corner gc-tl"></div><div class="gold-corner gc-tr"></div>
-          <div class="gold-corner gc-bl"></div><div class="gold-corner gc-br"></div>
-          <button type="button" id="brideFrameBtn" class="portrait-frame" aria-label="Open bride portrait in lightbox">
-            <div class="portrait-inner"><img id="brideImg" loading="lazy" decoding="async" alt="Bride portrait in traditional Indian wedding attire" /></div>
-          </button>
-          <p class="font-crest" style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin:0;">The Bride</p>
-          <h3 id="brideName" class="font-editorial" style="font-size:2.6rem;margin:4px 0 0;font-weight:500;">Priya Verma</h3>
-          <p id="brideParents" style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin:8px 0;">Daughter of Mr. Anil &amp; Mrs. Meera Verma</p>
-          <p id="brideBio" style="font-size:13px;line-height:1.65;color:var(--muted);margin:0;">Radiant, poised, and rooted in sacred Indian heritage, turning every celebration into a memory.</p>
-        </article>
+        <article class="editorial-card" style="border-radius:24px;padding:34px 24px;text-align:center;"><div class="gold-corner gc-tl"></div><div class="gold-corner gc-tr"></div><div class="gold-corner gc-bl"></div><div class="gold-corner gc-br"></div><button type="button" id="groomFrameBtn" class="portrait-frame" aria-label="Open groom portrait in lightbox"><div class="portrait-inner"><img id="groomImg" loading="lazy" decoding="async" alt="Groom portrait in traditional Indian wedding attire" /></div></button><p class="font-crest" style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin:0;">The Groom</p><h3 id="groomName" class="font-editorial" style="font-size:2.6rem;margin:4px 0 0;font-weight:500;">Aarav Sharma</h3><p id="groomParents" style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin:8px 0;">Son of Mr. Rajesh &amp; Mrs. Kavita Sharma</p><p id="groomBio" style="font-size:13px;line-height:1.65;color:var(--muted);margin:0;">An architect by craft and a storyteller at heart, bringing warmth, devotion, and quiet grace.</p></article>
+        <article class="editorial-card" style="border-radius:24px;padding:34px 24px;text-align:center;"><div class="gold-corner gc-tl"></div><div class="gold-corner gc-tr"></div><div class="gold-corner gc-bl"></div><div class="gold-corner gc-br"></div><button type="button" id="brideFrameBtn" class="portrait-frame" aria-label="Open bride portrait in lightbox"><div class="portrait-inner"><img id="brideImg" loading="lazy" decoding="async" alt="Bride portrait in traditional Indian wedding attire" /></div></button><p class="font-crest" style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin:0;">The Bride</p><h3 id="brideName" class="font-editorial" style="font-size:2.6rem;margin:4px 0 0;font-weight:500;">Priya Verma</h3><p id="brideParents" style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin:8px 0;">Daughter of Mr. Anil &amp; Mrs. Meera Verma</p><p id="brideBio" style="font-size:13px;line-height:1.65;color:var(--muted);margin:0;">Radiant, poised, and rooted in sacred Indian heritage, turning every celebration into a memory.</p></article>
       </div>
     </section>
-        <!-- Dynamic Our Story Timeline -->
-    <section id="story" class="section-block reveal">
-      <div class="section-head">
-        <p class="font-crest" style="font-size:10px;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold);margin:0;">Written in the Stars</p>
-        <h2 class="font-editorial" style="font-size:clamp(2.5rem,6vw,4rem);margin:6px 0 0;font-weight:500;">Our Story</h2>
-        <div class="section-rule"></div>
-      </div>
-      <div id="storyTimeline" class="timeline"></div>
-    </section>
-
-    <!-- 5 Ceremony Cards -->
-    <section id="events" class="section-block reveal">
-      <div class="section-head">
-        <p class="font-crest" style="font-size:10px;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold);margin:0;">The Royal Itinerary</p>
-        <h2 class="font-editorial" style="font-size:clamp(2.5rem,6vw,4rem);margin:6px 0 0;font-weight:500;">Wedding Celebrations</h2>
-        <p style="font-size:13px;color:var(--muted);margin:8px 0 0;">Haldi, Mehendi, Sangeet, Wedding &amp; Reception with validated Google Maps &amp; .ics invites</p>
-      </div>
-      <div id="eventsGrid" class="events-grid"></div>
-    </section>
-
-    <!-- MP4 Cinema Film Showcase -->
-    <section id="film" class="section-block reveal">
-      <div class="section-head">
-        <p class="font-crest" style="font-size:10px;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold);margin:0;">Wedding Cinematography</p>
-        <h2 class="font-editorial" style="font-size:clamp(2.5rem,6vw,4rem);margin:6px 0 0;font-weight:500;">Save The Date Film</h2>
-        <div class="section-rule"></div>
-      </div>
-      <div class="editorial-card" style="border-radius:24px;padding:18px;max-width:780px;margin:0 auto;">
-        <div class="gold-corner gc-tl"></div><div class="gold-corner gc-tr"></div>
-        <div class="gold-corner gc-bl"></div><div class="gold-corner gc-br"></div>
-        <div style="position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#12050b;border:1px solid var(--border);">
-          <video id="weddingVideo" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover;"></video>
-          <div id="videoOverlay" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;background:rgba(18,5,11,0.58);">
-            <span style="width:62px;height:62px;border-radius:50%;border:2px solid #f5dfb2;display:grid;place-items:center;color:#f5dfb2;font-size:22px;margin-bottom:10px;">▶</span>
-            <p class="font-editorial" style="font-size:1.85rem;color:#f5dfb2;margin:0;">Royal Cinema Teaser</p>
-            <p style="font-size:11px;color:rgba(245,223,178,0.82);margin:4px 0 0;">Connect an MP4 film URL via Supabase to stream directly here.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RSVP Guest Confirmation -->
-    <section id="rsvp" class="section-block reveal">
-      <div class="editorial-card" style="border-radius:24px;padding:34px 24px;max-width:600px;margin:0 auto;">
-        <div class="gold-corner gc-tl"></div><div class="gold-corner gc-tr"></div>
-        <div class="gold-corner gc-bl"></div><div class="gold-corner gc-br"></div>
-        <div style="text-align:center;margin-bottom:24px;">
-          <p class="font-crest" style="font-size:10px;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold);margin:0;">Kindly Respond</p>
-          <h2 class="font-editorial" style="font-size:2.8rem;margin:4px 0 0;font-weight:500;">RSVP</h2>
-        </div>
-        <form id="rsvpForm" style="display:grid;gap:14px;">
-          <div>
-            <label for="rsvpName" style="display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Guest Name</label>
-            <input id="rsvpName" type="text" required placeholder="e.g., Vikram &amp; Neha Joshi" class="field-input" />
-          </div>
-          <div class="rsvp-grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-            <div>
-              <label for="rsvpStatus" style="display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Attendance</label>
-              <select id="rsvpStatus" class="field-input">
-                <option value="Attending">Joyfully Attending</option>
-                <option value="Maybe">Tentative</option>
-                <option value="Not Attending">Regretfully Declining</option>
-              </select>
-            </div>
-            <div>
-              <label for="rsvpGuests" style="display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Guests</label>
-              <input id="rsvpGuests" type="number" min="1" max="20" value="2" class="field-input" />
-            </div>
-          </div>
-          <div>
-            <label for="rsvpNote" style="display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Blessings / Note</label>
-            <textarea id="rsvpNote" rows="2" placeholder="Write a warm note for the couple..." class="field-input"></textarea>
-          </div>
-          <div id="rsvpFeedback" class="rsvp-status" role="status" aria-live="polite"></div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
-            <button id="rsvpSubmitBtn" type="submit" class="gold-btn" style="flex:1;min-width:170px;padding:13px 18px;border-radius:999px;font-size:11px;">Confirm RSVP</button>
-            <button id="rsvpWaBtn" type="button" class="outline-btn" style="flex:1;min-width:170px;padding:13px 18px;border-radius:999px;font-size:11px;">Send on WhatsApp</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- Sharing & QR Code -->
-    <section id="share" class="section-block reveal">
-      <div class="editorial-card" style="border-radius:24px;padding:30px 22px;max-width:680px;margin:0 auto;text-align:center;">
-        <p class="font-crest" style="font-size:10px;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold);margin:0;">Share the Invitation</p>
-        <h2 class="font-editorial" style="font-size:2.4rem;margin:6px 0 18px;font-weight:500;">Invite Loved Ones</h2>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
-          <button id="shareWaBtn" type="button" class="gold-btn" style="padding:11px 20px;border-radius:999px;font-size:11px;">WhatsApp Share</button>
-          <button id="copyLinkBtn" type="button" class="outline-btn" style="padding:11px 20px;border-radius:999px;font-size:11px;">Copy Link</button>
-          <button id="openQrBtn" type="button" class="outline-btn" style="padding:11px 20px;border-radius:999px;font-size:11px;">View QR Code</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="editorial-card section-block reveal" style="border-radius:24px;padding:44px 20px;text-align:center;">
-      <div id="footerInitials" class="font-editorial" style="width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;margin:0 auto 12px;font-size:22px;font-weight:700;">A&amp;P</div>
-      <h2 id="footerNames" class="font-editorial" style="font-size:2.6rem;margin:0;font-weight:500;">Aarav &amp; Priya</h2>
-      <p id="footerDateCity" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin:8px 0 0;">22 January 2028 · Ujjain, Madhya Pradesh</p>
-      <div class="section-rule"></div>
-      <p style="font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--muted);margin:18px 0 0;">
-        Crafted by <strong style="color:var(--gold);">Shubh Vivah Studio</strong>
-      </p>
-    </footer>
+        <section id="story" class="section-block reveal"><div class="section-head"><p class="font-crest" style="font-size:10px;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold);margin:0;">Written in the Stars</p><h2 class="font-editorial" style="font-size:clamp(2.5rem,6vw,4rem);margin:6px 0 0;font-weight:500;">Our Story</h2><div class="section-rule"></div></div><div id="storyTimeline" class="timeline"></div></section>
+    <section id="events" class="section-block reveal"><div class="section-head"><p class="font-crest" style="font-size:10px;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold);margin:0;">The Royal Itinerary</p><h2 class="font-editorial" style="font-size:clamp(2.5rem,6vw,4rem);margin:6px 0 0;font-weight:500;">Wedding Celebrations</h2><p style="font-size:13px;color:var(--muted);margin:8px 0 0;">Haldi, Mehendi, Sangeet, Wedding &amp; Reception with validated Google Maps &amp; .ics invites</p></div><div id="eventsGrid" class="events-grid"></div></section>
+    <section id="film" class="section-block reveal"><div class="section-head"><p class="font-crest" style="font-size:10px;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold);margin:0;">Wedding Cinematography</p><h2 class="font-editorial" style="font-size:clamp(2.5rem,6vw,4rem);margin:6px 0 0;font-weight:500;">Save The Date Film</h2><div class="section-rule"></div></div><div class="editorial-card" style="border-radius:24px;padding:18px;max-width:780px;margin:0 auto;"><div class="gold-corner gc-tl"></div><div class="gold-corner gc-tr"></div><div class="gold-corner gc-bl"></div><div class="gold-corner gc-br"></div><div style="position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#12050b;border:1px solid var(--border);"><video id="weddingVideo" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover;"></video><div id="videoOverlay" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;background:rgba(18,5,11,0.58);"><span style="width:62px;height:62px;border-radius:50%;border:2px solid #f5dfb2;display:grid;place-items:center;color:#f5dfb2;font-size:22px;margin-bottom:10px;">▶</span><p class="font-editorial" style="font-size:1.85rem;color:#f5dfb2;margin:0;">Royal Cinema Teaser</p><p style="font-size:11px;color:rgba(245,223,178,0.82);margin:4px 0 0;">Connect an MP4 film URL via Supabase to stream directly here.</p></div></div></div></section>
+    <section id="rsvp" class="section-block reveal"><div class="editorial-card" style="border-radius:24px;padding:34px 24px;max-width:600px;margin:0 auto;"><div class="gold-corner gc-tl"></div><div class="gold-corner gc-tr"></div><div class="gold-corner gc-bl"></div><div class="gold-corner gc-br"></div><div style="text-align:center;margin-bottom:24px;"><p class="font-crest" style="font-size:10px;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold);margin:0;">Kindly Respond</p><h2 class="font-editorial" style="font-size:2.8rem;margin:4px 0 0;font-weight:500;">RSVP</h2></div><form id="rsvpForm" style="display:grid;gap:14px;"><div><label for="rsvpName" style="display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Guest Name</label><input id="rsvpName" type="text" required placeholder="e.g., Vikram &amp; Neha Joshi" class="field-input" /></div><div class="rsvp-grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"><div><label for="rsvpStatus" style="display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Attendance</label><select id="rsvpStatus" class="field-input"><option value="Attending">Joyfully Attending</option><option value="Maybe">Tentative</option><option value="Not Attending">Regretfully Declining</option></select></div><div><label for="rsvpGuests" style="display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Guests</label><input id="rsvpGuests" type="number" min="1" max="20" value="2" class="field-input" /></div></div><div><label for="rsvpNote" style="display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Blessings / Note</label><textarea id="rsvpNote" rows="2" placeholder="Write a warm note for the couple..." class="field-input"></textarea></div><div id="rsvpFeedback" class="rsvp-status" role="status" aria-live="polite"></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;"><button id="rsvpSubmitBtn" type="submit" class="gold-btn" style="flex:1;min-width:170px;padding:13px 18px;border-radius:999px;font-size:11px;">Confirm RSVP</button><button id="rsvpWaBtn" type="button" class="outline-btn" style="flex:1;min-width:170px;padding:13px 18px;border-radius:999px;font-size:11px;">Send on WhatsApp</button></div></form></div></section>
+    <section id="share" class="section-block reveal"><div class="editorial-card" style="border-radius:24px;padding:30px 22px;max-width:680px;margin:0 auto;text-align:center;"><p class="font-crest" style="font-size:10px;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold);margin:0;">Share the Invitation</p><h2 class="font-editorial" style="font-size:2.4rem;margin:6px 0 18px;font-weight:500;">Invite Loved Ones</h2><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;"><button id="shareWaBtn" type="button" class="gold-btn" style="padding:11px 20px;border-radius:999px;font-size:11px;">WhatsApp Share</button><button id="copyLinkBtn" type="button" class="outline-btn" style="padding:11px 20px;border-radius:999px;font-size:11px;">Copy Link</button><button id="openQrBtn" type="button" class="outline-btn" style="padding:11px 20px;border-radius:999px;font-size:11px;">View QR Code</button></div></div></section>
+    <footer class="editorial-card section-block reveal" style="border-radius:24px;padding:44px 20px;text-align:center;"><div id="footerInitials" class="font-editorial" style="width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;margin:0 auto 12px;font-size:22px;font-weight:700;">A&amp;P</div><h2 id="footerNames" class="font-editorial" style="font-size:2.6rem;margin:0;font-weight:500;">Aarav &amp; Priya</h2><p id="footerDateCity" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin:8px 0 0;">22 January 2028 · Ujjain, Madhya Pradesh</p><div class="section-rule"></div><p style="font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--muted);margin:18px 0 0;">Crafted by <strong style="color:var(--gold);">Shubh Vivah Studio</strong></p></footer>
   </main>
-
-  <!-- Floating 8-Theme Switcher Dock -->
-  <nav class="theme-dock" aria-label="Luxury theme switcher">
-    <button type="button" class="theme-pill active" data-theme-btn="emerald">Emerald &amp; Gold</button>
-    <button type="button" class="theme-pill" data-theme-btn="burgundy">Burgundy &amp; Gold</button>
-    <button type="button" class="theme-pill" data-theme-btn="ivory">Ivory &amp; Champagne</button>
-    <button type="button" class="theme-pill" data-theme-btn="midnight">Midnight Blue</button>
-    <button type="button" class="theme-pill" data-theme-btn="rosegold">Rose Gold</button>
-    <button type="button" class="theme-pill" data-theme-btn="pastel">Pastel Floral</button>
-    <button type="button" class="theme-pill" data-theme-btn="redpalace">Red Palace</button>
-    <button type="button" class="theme-pill" data-theme-btn="classic">Classic Indian</button>
-  </nav>
-
-  <!-- Lightbox Modal (Groom & Bride Portraits) -->
-  <div id="lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Portrait lightbox">
-    <button id="lightboxClose" type="button" class="floating-pill" style="position:fixed;top:16px;right:16px;font-size:18px;padding:6px 13px;" aria-label="Close lightbox">×</button>
-    <figure style="max-width:520px;width:100%;margin:0;text-align:center;">
-      <img id="lightboxImg" alt="" style="max-width:100%;max-height:76vh;border-radius:18px;border:1px solid rgba(217,184,121,0.72);margin:0 auto;display:block;" />
-      <figcaption id="lightboxCaption" class="font-editorial" style="font-size:1.7rem;color:#f5dfb2;margin-top:14px;"></figcaption>
-    </figure>
-  </div>
-
-  <!-- Genuine Scannable QR Code Modal -->
-  <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Invitation QR code">
-    <div class="editorial-card" style="border-radius:24px;padding:28px 24px;max-width:320px;width:100%;text-align:center;position:relative;">
-      <button id="qrClose" type="button" class="outline-btn" style="position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;font-size:18px;" aria-label="Close QR modal">×</button>
-      <p class="font-crest" style="font-size:10px;letter-spacing:0.26em;text-transform:uppercase;color:var(--gold);margin:0;">Scan to Open</p>
-      <h3 class="font-editorial" style="font-size:2rem;margin:4px 0 14px;font-weight:500;">Invitation QR</h3>
-      <div id="qrCodeContainer" style="background:#fffaf0;padding:14px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);min-width:196px;min-height:196px;"></div>
-      <p id="qrNote" style="font-size:11px;color:var(--muted);margin:14px 0 0;">Share this pass on printed cards or WhatsApp</p>
-    </div>
-  </div>
+  <nav class="theme-dock" aria-label="Luxury theme switcher"><button type="button" class="theme-pill active" data-theme-btn="emerald">Emerald &amp; Gold</button><button type="button" class="theme-pill" data-theme-btn="burgundy">Burgundy &amp; Gold</button><button type="button" class="theme-pill" data-theme-btn="ivory">Ivory &amp; Champagne</button><button type="button" class="theme-pill" data-theme-btn="midnight">Midnight Blue</button><button type="button" class="theme-pill" data-theme-btn="rosegold">Rose Gold</button><button type="button" class="theme-pill" data-theme-btn="pastel">Pastel Floral</button><button type="button" class="theme-pill" data-theme-btn="redpalace">Red Palace</button><button type="button" class="theme-pill" data-theme-btn="classic">Classic Indian</button></nav>
+  <div id="lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Portrait lightbox"><button id="lightboxClose" type="button" class="floating-pill" style="position:fixed;top:16px;right:16px;font-size:18px;padding:6px 13px;" aria-label="Close lightbox">×</button><figure style="max-width:520px;width:100%;margin:0;text-align:center;"><img id="lightboxImg" alt="" style="max-width:100%;max-height:76vh;border-radius:18px;border:1px solid rgba(217,184,121,0.72);margin:0 auto;display:block;" /><figcaption id="lightboxCaption" class="font-editorial" style="font-size:1.7rem;color:#f5dfb2;margin-top:14px;"></figcaption></figure></div>
+  <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Invitation QR code"><div class="editorial-card" style="border-radius:24px;padding:28px 24px;max-width:320px;width:100%;text-align:center;position:relative;"><button id="qrClose" type="button" class="outline-btn" style="position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;font-size:18px;" aria-label="Close QR modal">×</button><p class="font-crest" style="font-size:10px;letter-spacing:0.26em;text-transform:uppercase;color:var(--gold);margin:0;">Scan to Open</p><h3 class="font-editorial" style="font-size:2rem;margin:4px 0 14px;font-weight:500;">Invitation QR</h3><div id="qrCodeContainer" style="background:#fffaf0;padding:14px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);min-width:196px;min-height:196px;"></div><p id="qrNote" style="font-size:11px;color:var(--muted);margin:14px 0 0;">Share this pass on printed cards or WhatsApp</p></div></div>
     <script>
     (function () {
       "use strict";
       const $ = (id) => document.getElementById(id);
-
-      /* =====================================================================
-         SUPABASE CONFIG (Publishable key safe for frontend with RLS enabled)
-         Ensure RLS policies allow public SELECT on `invitations` and INSERT on `rsvps`.
-      ===================================================================== */
-      const SUPABASE_CONFIG = {
-        SUPABASE_URL: "https://grrnhomwlcwpamgtyhvk.supabase.co",
-        SUPABASE_PUBLISHABLE_KEY: "sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM"
-      };
-
-      /* =====================================================================
-         AUTHENTIC HIGH-QUALITY INDIAN WEDDING PHOTOGRAPHY
-      ===================================================================== */
-      const PHOTOS = {
-        groom: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=85",
-        bride: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85",
-        haldi: "https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?auto=format&fit=crop&w=1000&q=80",
-        mehendi: "https://images.unsplash.com/photo-1595407756034-5429145a33a5?auto=format&fit=crop&w=1000&q=80",
-        sangeet: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80",
-        mandap: "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=1000&q=80",
-        reception: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80"
-      };
-
+      const SUPABASE_CONFIG = { SUPABASE_URL: "https://grrnhomwlcwpamgtyhvk.supabase.co", SUPABASE_PUBLISHABLE_KEY: "sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM" };
+      const PHOTOS = { groom: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=85", bride: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85", haldi: "https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?auto=format&fit=crop&w=1000&q=80", mehendi: "https://images.unsplash.com/photo-1595407756034-5429145a33a5?auto=format&fit=crop&w=1000&q=80", sangeet: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80", mandap: "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=1000&q=80", reception: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80" };
       function safeUrl(url, fallback) {
         try {
           if (!url || typeof url !== "string") return fallback;
-          const u = new URL(url.trim(), window.location.origin);
+          const clean = url.trim();
+          if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(clean)) return clean;
+          const u = new URL(clean, window.location.origin);
           return (u.protocol === "https:" || u.protocol === "http:") ? u.href : fallback;
-        } catch (_) {
-          return fallback;
-        }
+        } catch (_) { return fallback; }
       }
-
-      function escapeHtml(v) {
-        return String(v || "").replace(/[&<>"']/g, (c) => ({
-          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-        }[c]));
-      }
-
-      function showToast(msg) {
-        const el = $("toast");
-        el.textContent = msg;
-        el.classList.add("show");
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove("show"), 3400);
-      }
-
-      /* =====================================================================
-         DEFAULT COUTURE INVITATION STATE
-      ===================================================================== */
+      function escapeHtml(v) { return String(v || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+      function showToast(msg) { const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.remove("show"), 3400); }
       const STATE = {
-        id: "aarav-priya",
-        weddingDateISO: "2028-01-22T11:30:00+05:30",
-        weddingDateLabel: "22 January 2028",
-        cityLabel: "Ujjain, Madhya Pradesh",
-        videoUrl: "",
-        groom: {
-          name: "Aarav Sharma",
-          parents: "Son of Mr. Rajesh & Mrs. Kavita Sharma",
-          bio: "An architect by craft and a storyteller at heart, bringing warmth, devotion, and quiet grace.",
-          photo: PHOTOS.groom
-        },
-        bride: {
-          name: "Priya Verma",
-          parents: "Daughter of Mr. Anil & Mrs. Meera Verma",
-          bio: "Radiant, poised, and rooted in sacred Indian heritage, turning every celebration into a memory.",
-          photo: PHOTOS.bride
-        },
+        id: "aarav-priya", mantra: "॥ श्री गणेशाय नमः ॥", theme: "emerald", weddingDateISO: "2028-01-22T11:30:00+05:30", weddingDateLabel: "22 January 2028", cityLabel: "Ujjain, Madhya Pradesh", videoUrl: "",
+        groom: { name: "Aarav Sharma", parents: "Son of Mr. Rajesh & Mrs. Kavita Sharma", bio: "An architect by craft and a storyteller at heart, bringing warmth, devotion, and quiet grace.", photo: PHOTOS.groom },
+        bride: { name: "Priya Verma", parents: "Daughter of Mr. Anil & Mrs. Meera Verma", bio: "Radiant, poised, and rooted in sacred Indian heritage, turning every celebration into a memory.", photo: PHOTOS.bride },
         story: [
           { year: "2023", tag: "Chapter I", title: "First Meeting", text: "A quiet evening over monsoon coffee turned into four effortless hours of laughter." },
           { year: "2024", tag: "Chapter II", title: "First Date", text: "Golden hour walks, shared playlists, and the quiet certainty of forever." },
@@ -1019,542 +190,61 @@
           { name: "Reception", date: "22 Jan 2028 · 07:30 PM", startISO: "2028-01-22T19:30:00+05:30", endISO: "2028-01-22T23:30:00+05:30", venue: "Royal Palace Terrace Greens, Ujjain", dress: "Midnight Black Tie & Gold", swatch: "#1e3a8a", img: PHOTOS.reception, map: "https://www.google.com/maps/search/?api=1&query=Dewas+Road+Ujjain+Madhya+Pradesh" }
         ]
       };
-
       const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      function formatIcsDate(iso) {
-        const d = new Date(iso);
-        if (isNaN(d.getTime())) return "20280122T060000Z";
-        return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-      }
-
-      function downloadIcs(ev) {
-        const ics = [
-          "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Shubh Vivah Studio//EN", "BEGIN:VEVENT",
-          `DTSTART:${formatIcsDate(ev.startISO || STATE.weddingDateISO)}`,
-          `DTEND:${formatIcsDate(ev.endISO || STATE.weddingDateISO)}`,
-          `SUMMARY:${ev.name} — ${STATE.groom.name} & ${STATE.bride.name}`,
-          `LOCATION:${(ev.venue || STATE.cityLabel).replace(/,/g, "\\,")}`,
-          `DESCRIPTION:Dress Code: ${ev.dress || "Festive Traditional"}`,
-          "END:VEVENT", "END:VCALENDAR"
-        ].join("\r\n");
-        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${ev.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.ics`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`Calendar invite downloaded for ${ev.name}`);
-      }
-
+      function formatIcsDate(iso) { const d = new Date(iso); return isNaN(d.getTime()) ? "20280122T060000Z" : d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z"); }
+      function downloadIcs(ev) { const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Shubh Vivah Studio//EN", "BEGIN:VEVENT", `DTSTART:${formatIcsDate(ev.startISO || STATE.weddingDateISO)}`, `DTEND:${formatIcsDate(ev.endISO || STATE.weddingDateISO)}`, `SUMMARY:${ev.name} — ${STATE.groom.name} & ${STATE.bride.name}`, `LOCATION:${(ev.venue || STATE.cityLabel).replace(/,/g, "\\,")}`, `DESCRIPTION:Dress Code: ${ev.dress || "Festive Traditional"}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n"); const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" }), url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = `${ev.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.ics`; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1000); showToast(`Calendar invite downloaded for ${ev.name}`); }
       function renderAll() {
-        const gInit = (STATE.groom.name.trim()[0] || "A").toUpperCase();
-        const bInit = (STATE.bride.name.trim()[0] || "P").toUpperCase();
-        $("sealInitials").textContent = `${gInit} & ${bInit}`;
-        $("footerInitials").textContent = `${gInit}&${bInit}`;
-        $("heroGroom").textContent = STATE.groom.name;
-        $("heroBride").textContent = STATE.bride.name;
-        $("footerNames").textContent = `${STATE.groom.name} & ${STATE.bride.name}`;
-        $("heroDateCity").textContent = `${STATE.weddingDateLabel}  ·  ${STATE.cityLabel}`;
-        $("footerDateCity").textContent = `${STATE.weddingDateLabel} · ${STATE.cityLabel}`;
+        const gInit = (STATE.groom.name.trim()[0] || "A").toUpperCase(), bInit = (STATE.bride.name.trim()[0] || "P").toUpperCase();
+        $("mantraPill").textContent = STATE.mantra || "॥ श्री गणेशाय नमः ॥"; $("sealInitials").textContent = `${gInit} & ${bInit}`; $("footerInitials").textContent = `${gInit}&${bInit}`;
+        $("heroGroom").textContent = STATE.groom.name; $("heroBride").textContent = STATE.bride.name; $("footerNames").textContent = `${STATE.groom.name} & ${STATE.bride.name}`;
+        $("heroDateCity").textContent = `${STATE.weddingDateLabel}  ·  ${STATE.cityLabel}`; $("footerDateCity").textContent = `${STATE.weddingDateLabel} · ${STATE.cityLabel}`;
         document.title = `${STATE.groom.name} & ${STATE.bride.name} — Royal Wedding Invitation`;
-
-        $("groomName").textContent = STATE.groom.name;
-        $("groomParents").textContent = STATE.groom.parents;
-        $("groomBio").textContent = STATE.groom.bio;
-        const gImg = $("groomImg");
-        gImg.src = safeUrl(STATE.groom.photo, PHOTOS.groom);
-        gImg.onerror = function () { this.onerror = null; this.src = PHOTOS.groom; };
-
-        $("brideName").textContent = STATE.bride.name;
-        $("brideParents").textContent = STATE.bride.parents;
-        $("brideBio").textContent = STATE.bride.bio;
-        const bImg = $("brideImg");
-        bImg.src = safeUrl(STATE.bride.photo, PHOTOS.bride);
-        bImg.onerror = function () { this.onerror = null; this.src = PHOTOS.bride; };
-
-        /* MP4 Video URL */
-        const video = $("weddingVideo");
-        const vOverlay = $("videoOverlay");
-        const safeV = safeUrl(STATE.videoUrl, "");
-        if (STATE.videoUrl && safeV) {
-          video.src = safeV;
-          vOverlay.style.display = "none";
-        } else {
-          vOverlay.style.display = "flex";
-        }
-
-        /* Dynamic Story Timeline */
-        const tl = $("storyTimeline");
-        tl.innerHTML = "";
-        STATE.story.forEach((m) => {
-          const node = document.createElement("div");
-          node.className = "timeline-node";
-          node.innerHTML = `
-            <span class="timeline-dot"></span>
-            <article class="editorial-card tl-card" style="border-radius:18px;padding:22px 24px;">
-              <span class="font-crest" style="font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);">${escapeHtml(m.tag || "Chapter")} · ${escapeHtml(m.year || "")}</span>
-              <h3 class="font-editorial" style="font-size:1.95rem;margin:4px 0;font-weight:500;">${escapeHtml(m.title)}</h3>
-              <p style="font-size:13px;color:var(--muted);margin:0;line-height:1.65;">${escapeHtml(m.text)}</p>
-            </article>
-          `;
-          tl.appendChild(node);
-        });
-
-        /* 5 Ceremony Cards */
-        const grid = $("eventsGrid");
-        grid.innerHTML = "";
-        STATE.functions.forEach((ev) => {
-          const mapHref = safeUrl(ev.map, `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.venue || STATE.cityLabel)}`);
-          const card = document.createElement("article");
-          card.className = "event-card";
-
-          const img = document.createElement("img");
-          img.loading = "lazy";
-          img.decoding = "async";
-          img.src = safeUrl(ev.img || ev.image, PHOTOS.mandap);
-          img.alt = `${ev.name} ceremony`;
-          img.style.position = "absolute";
-          img.style.inset = "0";
-          img.onerror = function () { this.onerror = null; this.src = PHOTOS.mandap; };
-
-          const ov = document.createElement("div");
-          ov.className = "event-overlay";
-
-          const body = document.createElement("div");
-          body.style.position = "relative";
-          body.style.zIndex = "2";
-          body.innerHTML = `
-            <span style="display:inline-block;padding:4px 11px;border-radius:999px;border:1px solid rgba(245,223,178,0.45);background:rgba(0,0,0,0.45);color:#f5dfb2;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;">${escapeHtml(ev.date)}</span>
-            <h3 class="font-editorial" style="font-size:2.3rem;margin:8px 0 4px;color:#f5dfb2;font-weight:500;">${escapeHtml(ev.name)}</h3>
-            <p style="font-size:12px;color:rgba(255,247,237,0.88);margin:0 0 8px;">${escapeHtml(ev.venue)}</p>
-            <div class="swatch-pill">
-              <span class="swatch-dot" style="background:${escapeHtml(ev.swatch || "#d9b879")}"></span>
-              <span>${escapeHtml(ev.dress || "Festive Traditional")}</span>
-            </div>
-            <div style="display:grid;gap:8px;">
-              <a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="gold-btn" style="display:flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:999px;font-size:10px;text-decoration:none;">Open Google Maps ↗</a>
-              <button type="button" data-ics class="outline-btn" style="padding:9px 14px;border-radius:999px;font-size:10px;">+ Add to Calendar (.ics)</button>
-            </div>
-          `;
-          body.querySelector("[data-ics]").addEventListener("click", () => downloadIcs(ev));
-          card.append(img, ov, body);
-          grid.appendChild(card);
-        });
-
+        $("groomName").textContent = STATE.groom.name; $("groomParents").textContent = STATE.groom.parents; $("groomBio").textContent = STATE.groom.bio;
+        const gImg = $("groomImg"); gImg.src = safeUrl(STATE.groom.photo, PHOTOS.groom); gImg.onerror = function () { this.onerror = null; this.src = PHOTOS.groom; };
+        $("brideName").textContent = STATE.bride.name; $("brideParents").textContent = STATE.bride.parents; $("brideBio").textContent = STATE.bride.bio;
+        const bImg = $("brideImg"); bImg.src = safeUrl(STATE.bride.photo, PHOTOS.bride); bImg.onerror = function () { this.onerror = null; this.src = PHOTOS.bride; };
+        const video = $("weddingVideo"), vOverlay = $("videoOverlay"), safeV = safeUrl(STATE.videoUrl, "");
+        if (STATE.videoUrl && safeV) { video.src = safeV; vOverlay.style.display = "none"; } else { vOverlay.style.display = "flex"; }
+        const tl = $("storyTimeline"); tl.innerHTML = "";
+        STATE.story.forEach((m) => { const node = document.createElement("div"); node.className = "timeline-node"; node.innerHTML = `<span class="timeline-dot"></span><article class="editorial-card tl-card" style="border-radius:18px;padding:22px 24px;"><span class="font-crest" style="font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);">${escapeHtml(m.tag || "Chapter")} · ${escapeHtml(m.year || "")}</span><h3 class="font-editorial" style="font-size:1.95rem;margin:4px 0;font-weight:500;">${escapeHtml(m.title)}</h3><p style="font-size:13px;color:var(--muted);margin:0;line-height:1.65;">${escapeHtml(m.text)}</p></article>`; tl.appendChild(node); });
+        const grid = $("eventsGrid"); grid.innerHTML = "";
+        STATE.functions.forEach((ev) => { const mapHref = safeUrl(ev.map, `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.venue || STATE.cityLabel)}`); const card = document.createElement("article"); card.className = "event-card"; const img = document.createElement("img"); img.loading = "lazy"; img.decoding = "async"; img.src = safeUrl(ev.img || ev.image, PHOTOS.mandap); img.alt = `${ev.name} ceremony`; img.style.position = "absolute"; img.style.inset = "0"; img.onerror = function () { this.onerror = null; this.src = PHOTOS.mandap; }; const ov = document.createElement("div"); ov.className = "event-overlay"; const body = document.createElement("div"); body.style.position = "relative"; body.style.zIndex = "2"; body.innerHTML = `<span style="display:inline-block;padding:4px 11px;border-radius:999px;border:1px solid rgba(245,223,178,0.45);background:rgba(0,0,0,0.45);color:#f5dfb2;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;">${escapeHtml(ev.date)}</span><h3 class="font-editorial" style="font-size:2.3rem;margin:8px 0 4px;color:#f5dfb2;font-weight:500;">${escapeHtml(ev.name)}</h3><p style="font-size:12px;color:rgba(255,247,237,0.88);margin:0 0 8px;">${escapeHtml(ev.venue)}</p><div class="swatch-pill"><span class="swatch-dot" style="background:${escapeHtml(ev.swatch || "#d9b879")}"></span><span>${escapeHtml(ev.dress || "Festive Traditional")}</span></div><div style="display:grid;gap:8px;"><a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="gold-btn" style="display:flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:999px;font-size:10px;text-decoration:none;">Open Google Maps ↗</a><button type="button" data-ics class="outline-btn" style="padding:9px 14px;border-radius:999px;font-size:10px;">+ Add to Calendar (.ics)</button></div>`; body.querySelector("[data-ics]").addEventListener("click", () => downloadIcs(ev)); card.append(img, ov, body); grid.appendChild(card); });
         updateCountdown();
       }
-           /* =====================================================================
-         18-FOLD 3D CANVAS CRIMSON VELVET CURTAIN ENGINE
-      ===================================================================== */
-      const canvas = $("velvetCanvas");
-      const ctx = canvas.getContext("2d");
-      const overlay = $("curtainOverlay");
-      const sealWrapper = $("sealWrapper");
-      const openBtn = $("openCurtainBtn");
-      const replayBtn = $("replayBtn");
-
-      let W = 0, H = 0, DPR = 1;
-      let animState = "closed";
-      let openProgress = 0, openStart = 0;
-      let rafId = null;
-      const OPEN_MS = prefersReduced ? 260 : 2150;
-      const particles = [];
-
-      function resizeCanvas() {
-        DPR = Math.min(window.devicePixelRatio || 1, 2);
-        W = window.innerWidth || 390;
-        H = window.innerHeight || 740;
-        canvas.width = Math.round(W * DPR);
-        canvas.height = Math.round(H * DPR);
-        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      }
-
-      function easeInOutQuart(t) {
-        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
-      }
-
-      function spawnParticles() {
-        if (prefersReduced) return;
-        particles.length = 0;
-        for (let i = 0; i < 68; i++) {
-          const a = Math.random() * Math.PI * 2;
-          const sp = 1.4 + Math.random() * 5.6;
-          particles.push({
-            x: W / 2, y: H / 2,
-            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.7,
-            r: 1.4 + Math.random() * 3.4, life: 1
-          });
-        }
-      }
-
-      function drawDrape(side, t, p) {
-        const halfW = W / 2 + 2;
-        const folds = 18;
-        const rows = 22;
-        const ep = easeInOutQuart(p);
-        const ripple = prefersReduced ? 0 : Math.sin(t * 1.35 + (side < 0 ? 0 : 1.15)) * (1 - ep * 0.7);
-
-        function innerX(ny) {
-          const pinch = Math.exp(-Math.pow((ny - 0.56) / 0.27, 2));
-          const off = ep * (halfW * 0.74) + ep * (halfW * 0.22) * pinch;
-          return side < 0 ? halfW - off + ny * ny * ripple * 6 : W - halfW + off - ny * ny * ripple * 6;
-        }
-
-        for (let f = 0; f < folds; f++) {
-          const u0 = f / folds, u1 = (f + 1) / folds;
-          ctx.beginPath();
-          for (let r = 0; r <= rows; r++) {
-            const ny = r / rows;
-            const ix = innerX(ny), ox = side < 0 ? 0 : W;
-            const wv = prefersReduced ? 0 : Math.sin(ny * Math.PI * 2 + f * 0.85 + t * 1.4) * (2 + ep * 3);
-            const x = ox + (ix - ox) * u0 + wv;
-            if (r === 0) ctx.moveTo(x, ny * H); else ctx.lineTo(x, ny * H);
-          }
-          for (let r = rows; r >= 0; r--) {
-            const ny = r / rows;
-            const ix = innerX(ny), ox = side < 0 ? 0 : W;
-            const wv = prefersReduced ? 0 : Math.sin(ny * Math.PI * 2 + (f + 1) * 0.85 + t * 1.4) * (2 + ep * 3);
-            ctx.lineTo(ox + (ix - ox) * u1 + wv, ny * H);
-          }
-          ctx.closePath();
-
-          const x0 = side < 0 ? halfW * u0 : W - halfW * u0;
-          const x1 = side < 0 ? halfW * u1 : W - halfW * u1;
-          const grad = ctx.createLinearGradient(x0, 0, x1, 0);
-          if (f % 2 === 0) {
-            grad.addColorStop(0, "#1d0106");
-            grad.addColorStop(0.42, "#7f0c1f");
-            grad.addColorStop(0.7, "#b61d34");
-            grad.addColorStop(1, "#2f030b");
-          } else {
-            grad.addColorStop(0, "#160104");
-            grad.addColorStop(0.5, "#4d0512");
-            grad.addColorStop(0.8, "#7c0c1f");
-            grad.addColorStop(1, "#1e0207");
-          }
-          ctx.fillStyle = grad;
-          ctx.fill();
-        }
-
-        ctx.beginPath();
-        for (let r = 0; r <= rows; r++) {
-          const ny = r / rows;
-          const x = innerX(ny);
-          if (r === 0) ctx.moveTo(x, ny * H); else ctx.lineTo(x, ny * H);
-        }
-        ctx.strokeStyle = "#d9b879";
-        ctx.lineWidth = 3.5;
-        ctx.stroke();
-      }
-
-      function drawValance(t, p) {
-        const baseH = Math.min(72, Math.max(48, H * 0.085)) - p * 120;
-        if (baseH < -35) return;
-        const scallops = Math.max(6, Math.round(W / 64));
-        const sw = W / scallops;
-        ctx.beginPath();
-        ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, baseH);
-        for (let i = scallops - 1; i >= 0; i--) {
-          const x0 = i * sw;
-          const sway = prefersReduced ? 0 : Math.sin(t * 1.5 + i) * 2;
-          ctx.quadraticCurveTo(x0 + sw / 2, baseH + 26 + sway, x0, baseH);
-        }
-        ctx.closePath();
-        ctx.fillStyle = "#5c0716";
-        ctx.fill();
-        ctx.strokeStyle = "#d9b879";
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-      }
-
-      function renderCurtains(now) {
-        const t = now * 0.001;
-        ctx.clearRect(0, 0, W, H);
-        if (animState === "opening") {
-          openProgress = Math.min(1, (now - openStart) / OPEN_MS);
-          if (openProgress >= 1) {
-            animState = "open";
-            overlay.classList.add("faded");
-            document.body.classList.remove("locked");
-            replayBtn.classList.remove("hidden-pill");
-          }
-        }
-        drawDrape(-1, t, openProgress);
-        drawDrape(1, t, openProgress);
-        drawValance(t, openProgress);
-
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const pt = particles[i];
-          pt.x += pt.vx; pt.y += pt.vy; pt.life -= 0.017;
-          if (pt.life <= 0) { particles.splice(i, 1); continue; }
-          ctx.fillStyle = `rgba(245,223,178,${pt.life})`;
-          ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
-        }
-        if (animState !== "open" || particles.length > 0) {
-          rafId = requestAnimationFrame(renderCurtains);
-        } else {
-          rafId = null;
-        }
-      }
-
-      openBtn.addEventListener("click", () => {
-        if (animState !== "closed") return;
-        animState = "opening";
-        openStart = performance.now();
-        sealWrapper.classList.add("broken");
-        spawnParticles();
-        if (!rafId) rafId = requestAnimationFrame(renderCurtains);
-      });
-
-      replayBtn.addEventListener("click", () => {
-        if (rafId) cancelAnimationFrame(rafId);
-        replayBtn.classList.add("hidden-pill");
-        overlay.classList.remove("faded");
-        sealWrapper.classList.remove("broken");
-        document.body.classList.add("locked");
-        animState = "closed"; openProgress = 0; particles.length = 0;
-        rafId = requestAnimationFrame(renderCurtains);
-      });
-            /* =====================================================================
-         COUNTDOWN (with Happily Married completed state)
-      ===================================================================== */
-      function updateCountdown() {
-        const diff = new Date(STATE.weddingDateISO).getTime() - Date.now();
-        if (isNaN(diff) || diff <= 0) {
-          $("countdownGrid").style.display = "none";
-          $("countdownDone").style.display = "block";
-          return;
-        }
-        $("countdownGrid").style.display = "grid";
-        $("countdownDone").style.display = "none";
-        let r = diff;
-        const d = Math.floor(r / 86400000); r %= 86400000;
-        const h = Math.floor(r / 3600000); r %= 3600000;
-        const m = Math.floor(r / 60000);
-        const s = Math.floor((r % 60000) / 1000);
-        $("cdDays").textContent = String(d).padStart(3, "0");
-        $("cdHours").textContent = String(h).padStart(2, "0");
-        $("cdMins").textContent = String(m).padStart(2, "0");
-        $("cdSecs").textContent = String(s).padStart(2, "0");
-      }
-
-      /* =====================================================================
-         8 PERSISTENT THEMES
-      ===================================================================== */
+            const canvas = $("velvetCanvas"), ctx = canvas.getContext("2d"), overlay = $("curtainOverlay"), sealWrapper = $("sealWrapper"), openBtn = $("openCurtainBtn"), replayBtn = $("replayBtn");
+      let W = 0, H = 0, DPR = 1, animState = "closed", openProgress = 0, openStart = 0, rafId = null;
+      const OPEN_MS = prefersReduced ? 260 : 2150, particles = [];
+      function resizeCanvas() { DPR = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth || 390; H = window.innerHeight || 740; canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+      function easeInOutQuart(t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+      function spawnParticles() { if (prefersReduced) return; particles.length = 0; for (let i = 0; i < 68; i++) { const a = Math.random() * Math.PI * 2, sp = 1.4 + Math.random() * 5.6; particles.push({ x: W / 2, y: H / 2, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.7, r: 1.4 + Math.random() * 3.4, life: 1 }); } }
+      function drawDrape(side, t, p) { const halfW = W / 2 + 2, folds = 18, rows = 22, ep = easeInOutQuart(p), ripple = prefersReduced ? 0 : Math.sin(t * 1.35 + (side < 0 ? 0 : 1.15)) * (1 - ep * 0.7); function innerX(ny) { const pinch = Math.exp(-Math.pow((ny - 0.56) / 0.27, 2)), off = ep * (halfW * 0.74) + ep * (halfW * 0.22) * pinch; return side < 0 ? halfW - off + ny * ny * ripple * 6 : W - halfW + off - ny * ny * ripple * 6; } for (let f = 0; f < folds; f++) { const u0 = f / folds, u1 = (f + 1) / folds; ctx.beginPath(); for (let r = 0; r <= rows; r++) { const ny = r / rows, ix = innerX(ny), ox = side < 0 ? 0 : W, wv = prefersReduced ? 0 : Math.sin(ny * Math.PI * 2 + f * 0.85 + t * 1.4) * (2 + ep * 3), x = ox + (ix - ox) * u0 + wv; if (r === 0) ctx.moveTo(x, ny * H); else ctx.lineTo(x, ny * H); } for (let r = rows; r >= 0; r--) { const ny = r / rows, ix = innerX(ny), ox = side < 0 ? 0 : W, wv = prefersReduced ? 0 : Math.sin(ny * Math.PI * 2 + (f + 1) * 0.85 + t * 1.4) * (2 + ep * 3), x = ox + (ix - ox) * u1 + wv; ctx.lineTo(x, ny * H); } ctx.closePath(); const x0 = side < 0 ? halfW * u0 : W - halfW * u0, x1 = side < 0 ? halfW * u1 : W - halfW * u1, grad = ctx.createLinearGradient(x0, 0, x1, 0); if (f % 2 === 0) { grad.addColorStop(0, "#1d0106"); grad.addColorStop(0.42, "#7f0c1f"); grad.addColorStop(0.7, "#b61d34"); grad.addColorStop(1, "#2f030b"); } else { grad.addColorStop(0, "#160104"); grad.addColorStop(0.5, "#4d0512"); grad.addColorStop(0.8, "#7c0c1f"); grad.addColorStop(1, "#1e0207"); } ctx.fillStyle = grad; ctx.fill(); } ctx.beginPath(); for (let r = 0; r <= rows; r++) { const ny = r / rows, x = innerX(ny); if (r === 0) ctx.moveTo(x, ny * H); else ctx.lineTo(x, ny * H); } ctx.strokeStyle = "#d9b879"; ctx.lineWidth = 3.5; ctx.stroke(); }
+      function drawValance(t, p) { const baseH = Math.min(72, Math.max(48, H * 0.085)) - p * 120; if (baseH < -35) return; const scallops = Math.max(6, Math.round(W / 64)), sw = W / scallops; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, baseH); for (let i = scallops - 1; i >= 0; i--) { const x0 = i * sw, sway = prefersReduced ? 0 : Math.sin(t * 1.5 + i) * 2; ctx.quadraticCurveTo(x0 + sw / 2, baseH + 26 + sway, x0, baseH); } ctx.closePath(); ctx.fillStyle = "#5c0716"; ctx.fill(); ctx.strokeStyle = "#d9b879"; ctx.lineWidth = 2.5; ctx.stroke(); }
+      function renderCurtains(now) { const t = now * 0.001; ctx.clearRect(0, 0, W, H); if (animState === "opening") { openProgress = Math.min(1, (now - openStart) / OPEN_MS); if (openProgress >= 1) { animState = "open"; overlay.classList.add("faded"); document.body.classList.remove("locked"); replayBtn.classList.remove("hidden-pill"); } } drawDrape(-1, t, openProgress); drawDrape(1, t, openProgress); drawValance(t, openProgress); for (let i = particles.length - 1; i >= 0; i--) { const pt = particles[i]; pt.x += pt.vx; pt.y += pt.vy; pt.life -= 0.017; if (pt.life <= 0) { particles.splice(i, 1); continue; } ctx.fillStyle = `rgba(245,223,178,${pt.life})`; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill(); } if (animState !== "open" || particles.length > 0) rafId = requestAnimationFrame(renderCurtains); else rafId = null; }
+      openBtn.addEventListener("click", () => { if (animState !== "closed") return; animState = "opening"; openStart = performance.now(); sealWrapper.classList.add("broken"); spawnParticles(); if (!rafId) rafId = requestAnimationFrame(renderCurtains); });
+      replayBtn.addEventListener("click", () => { if (rafId) cancelAnimationFrame(rafId); replayBtn.classList.add("hidden-pill"); overlay.classList.remove("faded"); sealWrapper.classList.remove("broken"); document.body.classList.add("locked"); animState = "closed"; openProgress = 0; particles.length = 0; rafId = requestAnimationFrame(renderCurtains); });
+      function updateCountdown() { const diff = new Date(STATE.weddingDateISO).getTime() - Date.now(); if (isNaN(diff) || diff <= 0) { $("countdownGrid").style.display = "none"; $("countdownDone").style.display = "block"; return; } $("countdownGrid").style.display = "grid"; $("countdownDone").style.display = "none"; let r = diff; const d = Math.floor(r / 86400000); r %= 86400000; const h = Math.floor(r / 3600000); r %= 3600000; const m = Math.floor(r / 60000); const s = Math.floor((r % 60000) / 1000); $("cdDays").textContent = String(d).padStart(3, "0"); $("cdHours").textContent = String(h).padStart(2, "0"); $("cdMins").textContent = String(m).padStart(2, "0"); $("cdSecs").textContent = String(s).padStart(2, "0"); }
       const themeBtns = document.querySelectorAll("[data-theme-btn]");
-      function applyTheme(t) {
-        document.documentElement.setAttribute("data-theme", t);
-        themeBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-theme-btn") === t));
-        try { localStorage.setItem("svs_card02_theme", t); } catch (_) {}
-      }
-      themeBtns.forEach((btn) => btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-btn"))));
-      try {
-        const saved = localStorage.getItem("svs_card02_theme");
-        if (saved) applyTheme(saved);
-      } catch (_) {}
-
-      /* =====================================================================
-         LIGHTBOX & GENUINE SCANNABLE QR CODE MODAL
-      ===================================================================== */
+      function applyTheme(t, persist) { if (!t) return; document.documentElement.setAttribute("data-theme", t); themeBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-theme-btn") === t)); if (persist) { try { localStorage.setItem("svs_card02_theme", t); } catch (_) {} } }
+      themeBtns.forEach((btn) => btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-btn"), true)));
+      try { const saved = localStorage.getItem("svs_card02_theme"); if (saved) applyTheme(saved, false); } catch (_) {}
       const lightbox = $("lightbox"), qrModal = $("qrModal");
-      function openLightbox(src, caption) {
-        $("lightboxImg").src = safeUrl(src, PHOTOS.groom);
-        $("lightboxImg").alt = caption;
-        $("lightboxCaption").textContent = caption;
-        lightbox.classList.add("open");
-      }
+      function openLightbox(src, caption) { $("lightboxImg").src = safeUrl(src, PHOTOS.groom); $("lightboxImg").alt = caption; $("lightboxCaption").textContent = caption; lightbox.classList.add("open"); }
       function closeLightbox() { lightbox.classList.remove("open"); }
-      $("lightboxClose").addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-      $("groomFrameBtn").addEventListener("click", () => openLightbox($("groomImg").src, `${STATE.groom.name} — The Groom`));
-      $("brideFrameBtn").addEventListener("click", () => openLightbox($("brideImg").src, `${STATE.bride.name} — The Bride`));
-
-      $("openQrBtn").addEventListener("click", () => {
-        const holder = $("qrCodeContainer");
-        holder.innerHTML = "";
-        const targetUrl = window.location.href || "https://dipeshyogi439-ai.github.io/shubh-vivah-studio-website/cards/card-02/index.html";
-        if (typeof window.QRCode === "function") {
-          new window.QRCode(holder, {
-            text: targetUrl,
-            width: 168,
-            height: 168,
-            colorDark: "#1b0911",
-            colorLight: "#fffaf0",
-            correctLevel: window.QRCode.CorrectLevel.H
-          });
-          $("qrNote").textContent = "Scan with any phone camera to open this invitation.";
-        } else {
-          holder.innerHTML = '<span style="font-size:12px;color:#3a0e1d;">QR library loading. Please try again.</span>';
-          $("qrNote").textContent = "Unable to generate QR offline.";
-        }
-        qrModal.classList.add("open");
-      });
-      $("qrClose").addEventListener("click", () => qrModal.classList.remove("open"));
-      qrModal.addEventListener("click", (e) => { if (e.target === qrModal) qrModal.classList.remove("open"); });
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          closeLightbox();
-          qrModal.classList.remove("open");
-        }
-      });
-
-      /* =====================================================================
-         SHARING & STRICT SUPABASE RSVP (No misleading success messages)
-      ===================================================================== */
-      $("copyLinkBtn").addEventListener("click", async () => {
-        const link = window.location.href;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(link);
-            showToast("Invitation link copied!");
-            return;
-          }
-        } catch (_) {}
-        const ta = document.createElement("textarea");
-        ta.value = link;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); showToast("Invitation link copied!"); } catch (_) { showToast("Please copy the URL from your browser."); }
-        document.body.removeChild(ta);
-      });
-
-      $("shareWaBtn").addEventListener("click", () => {
-        const msg = `You are warmly invited to the royal wedding of ${STATE.groom.name} & ${STATE.bride.name} on ${STATE.weddingDateLabel} in ${STATE.cityLabel}.\n\nView Invitation: ${window.location.href}`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-      });
-
-      function setRsvpFeedback(msg, isError) {
-        const box = $("rsvpFeedback");
-        box.textContent = msg;
-        box.className = "rsvp-status show " + (isError ? "error" : "success");
-      }
-
-      $("rsvpForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const btn = $("rsvpSubmitBtn");
-        const entry = {
-          invitation_id: STATE.id,
-          guest_name: $("rsvpName").value.trim(),
-          attendance: $("rsvpStatus").value,
-          guests_count: Math.max(1, Math.min(20, Number($("rsvpGuests").value) || 1)),
-          message: $("rsvpNote").value.trim(),
-          created_at: new Date().toISOString()
-        };
-
-        if (!entry.guest_name) {
-          setRsvpFeedback("Please enter your name before submitting.", true);
-          return;
-        }
-
-        if (!SUPABASE_CONFIG.SUPABASE_URL || !SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY) {
-          setRsvpFeedback("Database connection is not configured. Please send your RSVP via WhatsApp.", true);
-          return;
-        }
-
-        btn.disabled = true;
-        btn.textContent = "Saving…";
-        $("rsvpFeedback").className = "rsvp-status";
-
-        try {
-          const res = await fetch(`${SUPABASE_CONFIG.SUPABASE_URL}/rest/v1/rsvps`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Prefer: "return=minimal",
-              apikey: SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY,
-              Authorization: `Bearer ${SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY}`
-            },
-            body: JSON.stringify(entry)
-          });
-          if (!res.ok) {
-            const errText = await res.text().catch(() => "");
-            throw new Error(errText || `Server returned HTTP ${res.status}`);
-          }
-          setRsvpFeedback(`Thank you, ${entry.guest_name}! Your RSVP has been saved.`, false);
-          showToast(`RSVP saved for ${entry.guest_name}!`);
-          $("rsvpForm").reset();
-        } catch (err) {
-          setRsvpFeedback("Could not save RSVP to the database. Please check your connection or use WhatsApp.", true);
-          showToast("RSVP save failed.");
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Confirm RSVP";
-        }
-      });
-
-      $("rsvpWaBtn").addEventListener("click", () => {
-        const name = $("rsvpName").value.trim() || "Guest";
-        const status = $("rsvpStatus").value;
-        const guests = $("rsvpGuests").value || "1";
-        const note = $("rsvpNote").value.trim();
-        const msg = `RSVP — ${STATE.groom.name} & ${STATE.bride.name}\nName: ${name}\nStatus: ${status}\nGuests: ${guests}${note ? `\nWishes: ${note}` : ""}`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-      });
-
-      /* =====================================================================
-         SUPABASE ?id= LOADER WITH EXPLICIT ERROR + RETRY
-      ===================================================================== */
+      $("lightboxClose").addEventListener("click", closeLightbox); lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+      $("groomFrameBtn").addEventListener("click", () => openLightbox($("groomImg").src, `${STATE.groom.name} — The Groom`)); $("brideFrameBtn").addEventListener("click", () => openLightbox($("brideImg").src, `${STATE.bride.name} — The Bride`));
+      $("openQrBtn").addEventListener("click", () => { const holder = $("qrCodeContainer"); holder.innerHTML = ""; const targetUrl = window.location.href || "https://dipeshyogi439-ai.github.io/shubh-vivah-studio-website/cards/card-02/index.html"; if (typeof window.QRCode === "function") { new window.QRCode(holder, { text: targetUrl, width: 168, height: 168, colorDark: "#1b0911", colorLight: "#fffaf0", correctLevel: window.QRCode.CorrectLevel.H }); $("qrNote").textContent = "Scan with any phone camera to open this invitation."; } else { holder.innerHTML = '<span style="font-size:12px;color:#3a0e1d;">QR library loading. Please try again.</span>'; $("qrNote").textContent = "Unable to generate QR offline."; } qrModal.classList.add("open"); });
+      $("qrClose").addEventListener("click", () => qrModal.classList.remove("open")); qrModal.addEventListener("click", (e) => { if (e.target === qrModal) qrModal.classList.remove("open"); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeLightbox(); qrModal.classList.remove("open"); } });
+      $("copyLinkBtn").addEventListener("click", async () => { const link = window.location.href; try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(link); showToast("Invitation link copied!"); return; } } catch (_) {} const ta = document.createElement("textarea"); ta.value = link; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); showToast("Invitation link copied!"); } catch (_) { showToast("Please copy the URL from your browser."); } document.body.removeChild(ta); });
+      $("shareWaBtn").addEventListener("click", () => { const msg = `You are warmly invited to the royal wedding of ${STATE.groom.name} & ${STATE.bride.name} on ${STATE.weddingDateLabel} in ${STATE.cityLabel}.\n\nView Invitation: ${window.location.href}`; window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer"); });
+      function setRsvpFeedback(msg, isError) { const box = $("rsvpFeedback"); box.textContent = msg; box.className = "rsvp-status show " + (isError ? "error" : "success"); }
+      $("rsvpForm").addEventListener("submit", async (e) => { e.preventDefault(); const btn = $("rsvpSubmitBtn"); const entry = { invitation_id: STATE.id, guest_name: $("rsvpName").value.trim(), attendance: $("rsvpStatus").value, guests_count: Math.max(1, Math.min(20, Number($("rsvpGuests").value) || 1)), message: $("rsvpNote").value.trim(), created_at: new Date().toISOString() }; if (!entry.guest_name) { setRsvpFeedback("Please enter your name before submitting.", true); return; } btn.disabled = true; btn.textContent = "Saving…"; $("rsvpFeedback").className = "rsvp-status"; try { const res = await fetch(`${SUPABASE_CONFIG.SUPABASE_URL}/rest/v1/rsvps`, { method: "POST", headers: { "Content-Type": "application/json", Prefer: "return=minimal", apikey: SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY}` }, body: JSON.stringify(entry) }); if (!res.ok) throw new Error(await res.text().catch(() => `HTTP ${res.status}`)); setRsvpFeedback(`Thank you, ${entry.guest_name}! Your RSVP has been saved.`, false); showToast(`RSVP saved for ${entry.guest_name}!`); $("rsvpForm").reset(); } catch (_) { setRsvpFeedback("Could not save RSVP to the database. Please check your connection or use WhatsApp.", true); showToast("RSVP save failed."); } finally { btn.disabled = false; btn.textContent = "Confirm RSVP"; } });
+      $("rsvpWaBtn").addEventListener("click", () => { const name = $("rsvpName").value.trim() || "Guest", status = $("rsvpStatus").value, guests = $("rsvpGuests").value || "1", note = $("rsvpNote").value.trim(); const msg = `RSVP — ${STATE.groom.name} & ${STATE.bride.name}\nName: ${name}\nStatus: ${status}\nGuests: ${guests}${note ? `\nWishes: ${note}` : ""}`; window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer"); });
       const urlId = new URLSearchParams(window.location.search).get("id");
-
-      async function loadInvitation(id) {
-        if (!id || !SUPABASE_CONFIG.SUPABASE_URL || !SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY) return;
-        $("loadingBanner").classList.add("show");
-        $("errorBanner").classList.remove("show");
-        try {
-          const res = await fetch(`${SUPABASE_CONFIG.SUPABASE_URL}/rest/v1/invitations?id=eq.${encodeURIComponent(id)}&select=data`, {
-            headers: {
-              apikey: SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY,
-              Authorization: `Bearer ${SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY}`
-            }
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const rows = await res.json();
-          if (!rows || !rows[0] || !rows[0].data) throw new Error("Invitation not found");
-          const d = rows[0].data;
-          STATE.id = id;
-          if (d.groom) STATE.groom = { ...STATE.groom, ...d.groom };
-          if (d.bride) STATE.bride = { ...STATE.bride, ...d.bride };
-          if (d.weddingDateISO) STATE.weddingDateISO = d.weddingDateISO;
-          if (d.weddingDateLabel) STATE.weddingDateLabel = d.weddingDateLabel;
-          if (d.cityLabel) STATE.cityLabel = d.cityLabel;
-          if (d.videoUrl) STATE.videoUrl = d.videoUrl;
-          if (Array.isArray(d.story) && d.story.length) STATE.story = d.story;
-          if (Array.isArray(d.functions) && d.functions.length) STATE.functions = d.functions;
-          renderAll();
-        } catch (_) {
-          $("errorText").textContent = `Could not load "${id}".`;
-          $("errorBanner").classList.add("show");
-        } finally {
-          $("loadingBanner").classList.remove("show");
-        }
-      }
-
-      $("retryBtn").addEventListener("click", () => loadInvitation(urlId));
-      $("demoBtn").addEventListener("click", () => $("errorBanner").classList.remove("show"));
-
-      /* Boot */
+      async function loadInvitation(id) { if (!id || !SUPABASE_CONFIG.SUPABASE_URL || !SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY) return; $("loadingBanner").classList.add("show"); $("errorBanner").classList.remove("show"); try { const res = await fetch(`${SUPABASE_CONFIG.SUPABASE_URL}/rest/v1/invitations?id=eq.${encodeURIComponent(id)}&select=data`, { headers: { apikey: SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY}` } }); if (!res.ok) throw new Error(`HTTP ${res.status}`); const rows = await res.json(); if (!rows || !rows[0] || !rows[0].data) throw new Error("Invitation not found"); const d = rows[0].data; STATE.id = id; if (d.mantra) STATE.mantra = d.mantra; if (d.theme) { STATE.theme = d.theme; applyTheme(d.theme, false); } if (d.groom) STATE.groom = { ...STATE.groom, ...d.groom }; if (d.bride) STATE.bride = { ...STATE.bride, ...d.bride }; if (d.weddingDateISO) STATE.weddingDateISO = d.weddingDateISO; if (d.weddingDateLabel) STATE.weddingDateLabel = d.weddingDateLabel; if (d.cityLabel) STATE.cityLabel = d.cityLabel; if (d.videoUrl) STATE.videoUrl = d.videoUrl; if (Array.isArray(d.story) && d.story.length) STATE.story = d.story; if (Array.isArray(d.functions) && d.functions.length) STATE.functions = d.functions; renderAll(); } catch (_) { $("errorText").textContent = `Could not load "${id}".`; $("errorBanner").classList.add("show"); } finally { $("loadingBanner").classList.remove("show"); } }
+      $("retryBtn").addEventListener("click", () => loadInvitation(urlId)); $("demoBtn").addEventListener("click", () => $("errorBanner").classList.remove("show"));
       window.addEventListener("resize", resizeCanvas);
-      window.addEventListener("load", () => {
-        resizeCanvas();
-        renderAll();
-        setInterval(updateCountdown, 1000);
-        rafId = requestAnimationFrame(renderCurtains);
-        if (urlId) loadInvitation(urlId);
-
-        const obs = new IntersectionObserver((entries) => {
-          entries.forEach((en) => {
-            if (en.isIntersecting) { en.target.classList.add("visible"); obs.unobserve(en.target); }
-          });
-        }, { threshold: 0.1 });
-        document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
-      });
+      window.addEventListener("load", () => { resizeCanvas(); renderAll(); setInterval(updateCountdown, 1000); rafId = requestAnimationFrame(renderCurtains); if (urlId) loadInvitation(urlId); const obs = new IntersectionObserver((entries) => { entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visible"); obs.unobserve(en.target); } }); }, { threshold: 0.1 }); document.querySelectorAll(".reveal").forEach((el) => obs.observe(el)); });
     })();
   </script>
 </body>
