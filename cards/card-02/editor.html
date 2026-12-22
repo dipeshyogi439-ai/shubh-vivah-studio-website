@@ -53,6 +53,7 @@
       font-size: 13px;
       font-family: inherit;
     }
+    input[type="file"] { padding: 8px; font-size: 12px; }
     select option { background: #1e0b13; color: #fbf3e4; }
     textarea { min-height: 68px; resize: vertical; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -84,6 +85,22 @@
       gap: 10px;
       margin-top: 10px;
     }
+    .thumb {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+    }
+    .thumb-sm {
+      width: 96px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+    }
     .status { padding: 11px 14px; border-radius: 12px; font-size: 12px; display: none; }
     .status.show { display: block; }
     .status.ok { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.5); color: #bbf7d0; }
@@ -104,7 +121,7 @@
     <div class="card">
       <div class="eyebrow font-crest">Shubh Vivah Studio • Dedicated Editor</div>
       <h1 class="font-editorial">Card-02 Couture Editor</h1>
-      <p class="muted">Single groom/bride photo, Mantra, Default Theme, Our Story timeline, 5 ceremonies, MP4 film URL, aur Supabase guest link.</p>
+      <p class="muted">Phone gallery photo picker, Mantra, Default Theme, Our Story timeline, 5 ceremonies, MP4 film URL, aur Supabase guest link.</p>
       <div class="row" style="margin-top:14px;">
         <a id="openGuestBtn" href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Open Guest Card-02 ↗</a>
         <a href="../../index.html" class="btn btn-ghost">Back to Studio Home</a>
@@ -162,20 +179,30 @@
     </div>
 
     <div class="card">
-      <h2 class="font-editorial">2. Groom &amp; Bride (Single Photo Each)</h2>
+      <h2 class="font-editorial">2. Groom &amp; Bride (Gallery Upload)</h2>
       <div class="grid-2">
         <div class="sub-card">
           <div class="eyebrow">Groom</div>
           <div><label for="groomName">Name</label><input id="groomName" type="text" /></div>
           <div><label for="groomParents">Parents Line</label><input id="groomParents" type="text" /></div>
-          <div><label for="groomPhoto">Single Portrait URL</label><input id="groomPhoto" type="url" /></div>
+          <div>
+            <label for="groomPhotoFile">Pick From Phone Gallery</label>
+            <input id="groomPhotoFile" type="file" accept="image/*" />
+            <img id="groomPhotoPreview" class="thumb" style="margin-top:8px;" alt="Groom preview" />
+          </div>
+          <div><label for="groomPhoto">Or Photo URL (Optional)</label><input id="groomPhoto" type="text" /></div>
           <div><label for="groomBio">Short Bio</label><textarea id="groomBio"></textarea></div>
         </div>
         <div class="sub-card">
           <div class="eyebrow">Bride</div>
           <div><label for="brideName">Name</label><input id="brideName" type="text" /></div>
           <div><label for="brideParents">Parents Line</label><input id="brideParents" type="text" /></div>
-          <div><label for="bridePhoto">Single Portrait URL</label><input id="bridePhoto" type="url" /></div>
+          <div>
+            <label for="bridePhotoFile">Pick From Phone Gallery</label>
+            <input id="bridePhotoFile" type="file" accept="image/*" />
+            <img id="bridePhotoPreview" class="thumb" style="margin-top:8px;" alt="Bride preview" />
+          </div>
+          <div><label for="bridePhoto">Or Photo URL (Optional)</label><input id="bridePhoto" type="text" /></div>
           <div><label for="brideBio">Short Bio</label><textarea id="brideBio"></textarea></div>
         </div>
       </div>
@@ -190,7 +217,7 @@
     </div>
 
     <div class="card">
-      <h2 class="font-editorial">4. 5 Wedding Ceremonies (Maps + Dress Swatch + Photo)</h2>
+      <h2 class="font-editorial">4. 5 Wedding Ceremonies (Gallery + Maps + Swatch)</h2>
       <div id="functionsList"></div>
     </div>
 
@@ -266,6 +293,28 @@
         box.className = "status show " + (isErr ? "err" : "ok");
       }
 
+      function fileToCompressedDataUrl(file, maxSide, quality) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL("image/jpeg", quality));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
       function guestUrlFor(id) {
         const base = window.location.href.replace(/editor\.html(?:\?.*)?$/i, "index.html");
         return `${base}?id=${encodeURIComponent(id)}`;
@@ -330,12 +379,35 @@
               <div><label>Venue</label><input data-f="venue" value="${esc(ev.venue)}" /></div>
               <div><label>Dress Code</label><input data-f="dress" value="${esc(ev.dress)}" /></div>
             </div>
+            <div class="row">
+              <img data-f-preview class="thumb-sm" src="${esc(ev.img || "")}" alt="${esc(ev.name)} preview" />
+              <div style="flex:1;min-width:190px;">
+                <label>Pick Ceremony Photo From Gallery</label>
+                <input type="file" accept="image/*" data-f-file />
+              </div>
+            </div>
             <div class="grid-3">
               <div><label>Swatch Hex</label><input data-f="swatch" value="${esc(ev.swatch || "#d9b879")}" /></div>
-              <div><label>Photo URL</label><input data-f="img" value="${esc(ev.img || "")}" /></div>
+              <div><label>Photo URL (Optional)</label><input data-f="img" value="${esc(ev.img || "")}" /></div>
               <div><label>Google Maps URL</label><input data-f="map" value="${esc(ev.map || "")}" /></div>
             </div>
           `;
+          const fileInput = box.querySelector("[data-f-file]");
+          const imgInput = box.querySelector('[data-f="img"]');
+          const preview = box.querySelector("[data-f-preview]");
+          fileInput.addEventListener("change", async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+              const dataUrl = await fileToCompressedDataUrl(file, 960, 0.78);
+              imgInput.value = dataUrl;
+              preview.src = dataUrl;
+              setStatus(`${ev.name || "Ceremony"} photo gallery se load ho gayi. Save dabao.`, false);
+            } catch (_) {
+              setStatus("Photo load nahi ho saki. Dusri image try karo.", true);
+            }
+          });
+          imgInput.addEventListener("input", () => { preview.src = imgInput.value.trim(); });
           list.appendChild(box);
         });
       }
@@ -347,14 +419,21 @@
         $("videoUrl").value = d.videoUrl || "";
         $("mantraText").value = d.mantra || DEFAULTS.mantra;
         $("defaultTheme").value = d.theme || DEFAULTS.theme;
+
+        const gPhoto = (d.groom && d.groom.photo) || DEFAULTS.groom.photo;
+        const bPhoto = (d.bride && d.bride.photo) || DEFAULTS.bride.photo;
         $("groomName").value = (d.groom && d.groom.name) || DEFAULTS.groom.name;
         $("groomParents").value = (d.groom && d.groom.parents) || DEFAULTS.groom.parents;
-        $("groomPhoto").value = (d.groom && d.groom.photo) || DEFAULTS.groom.photo;
+        $("groomPhoto").value = gPhoto;
+        $("groomPhotoPreview").src = gPhoto;
         $("groomBio").value = (d.groom && d.groom.bio) || DEFAULTS.groom.bio;
+
         $("brideName").value = (d.bride && d.bride.name) || DEFAULTS.bride.name;
         $("brideParents").value = (d.bride && d.bride.parents) || DEFAULTS.bride.parents;
-        $("bridePhoto").value = (d.bride && d.bride.photo) || DEFAULTS.bride.photo;
+        $("bridePhoto").value = bPhoto;
+        $("bridePhotoPreview").src = bPhoto;
         $("brideBio").value = (d.bride && d.bride.bio) || DEFAULTS.bride.bio;
+
         renderStory(Array.isArray(d.story) && d.story.length ? d.story : DEFAULTS.story);
         renderFunctions(Array.isArray(d.functions) && d.functions.length ? d.functions : DEFAULTS.functions);
         refreshGuestLink();
@@ -449,12 +528,41 @@
           refreshGuestLink();
           setStatus(`Saved "${payload.id}"! Customer ko neeche diya gaya guest link bhej sakte ho.`, false);
         } catch (_) {
-          setStatus("Save fail hua. Supabase invitations table par INSERT/UPDATE RLS policy check karo.", true);
+          setStatus("Save fail hua. Photos thodi zyada badi ho sakti hain ya RLS policy check karo.", true);
         } finally {
           $("saveBtn").disabled = false;
           $("saveBtn").textContent = "Save & Publish to Supabase";
         }
       }
+
+      $("groomPhotoFile").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await fileToCompressedDataUrl(file, 960, 0.8);
+          $("groomPhoto").value = dataUrl;
+          $("groomPhotoPreview").src = dataUrl;
+          setStatus("Groom photo gallery se load ho gayi. Save dabao.", false);
+        } catch (_) {
+          setStatus("Groom photo load nahi ho saki.", true);
+        }
+      });
+
+      $("bridePhotoFile").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await fileToCompressedDataUrl(file, 960, 0.8);
+          $("bridePhoto").value = dataUrl;
+          $("bridePhotoPreview").src = dataUrl;
+          setStatus("Bride photo gallery se load ho gayi. Save dabao.", false);
+        } catch (_) {
+          setStatus("Bride photo load nahi ho saki.", true);
+        }
+      });
+
+      $("groomPhoto").addEventListener("input", () => { $("groomPhotoPreview").src = $("groomPhoto").value.trim(); });
+      $("bridePhoto").addEventListener("input", () => { $("bridePhotoPreview").src = $("bridePhoto").value.trim(); });
 
       $("addStoryBtn").addEventListener("click", () => {
         const cur = collectStory();
