@@ -48,7 +48,7 @@ button{font:inherit}
   text-transform:uppercase;
   border-bottom:1px solid rgba(223,185,110,.14);
 }
-  header{
+header{
   position:sticky;top:0;z-index:50;
   background:rgba(20,8,14,.92);
   backdrop-filter:blur(14px);
@@ -104,7 +104,7 @@ section{padding:88px 0}
 .kicker{color:var(--gold);font-size:10px;letter-spacing:3.2px;text-transform:uppercase}
 .section-head h2{font:500 clamp(36px,5vw,54px)/1.05 var(--serif);margin:10px 0;color:var(--cream)}
 .section-head p{font-size:13px;color:var(--muted)}
-  .design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  .design-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
 .design-card{
   background:linear-gradient(180deg,var(--panel2),var(--panel));
   border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:.28s;
@@ -117,6 +117,7 @@ section{padding:88px 0}
 .design-visual:after{inset:23px;border-color:rgba(229,194,132,.22)}
 .design-visual.rose{background:linear-gradient(135deg,#722534,#220c15)}
 .design-visual.emerald{background:linear-gradient(135deg,#174b3b,#091f19)}
+.design-visual.ivory{background:linear-gradient(135deg,#6f5848,#261a14)}
 .edition-tag{
   position:absolute;top:30px;right:30px;z-index:2;font-size:9px;letter-spacing:2px;
   text-transform:uppercase;color:var(--gold2);background:rgba(20,8,14,.72);
@@ -132,7 +133,6 @@ section{padding:88px 0}
 .design-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .design-info h3{font:600 26px/1.05 var(--serif);color:var(--gold2)}
 .design-info p{font-size:11.5px;color:var(--muted);margin-top:3px}
-.design-tier{font-size:11px;letter-spacing:1px;color:var(--gold2);white-space:nowrap;padding-top:4px}
 
 .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .action-view,.action-edit{
@@ -204,7 +204,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
 <body>
 
 <div class="announcement">
-  Bespoke Royal Digital Invitations · ₹18,000 – ₹25,000 Atelier Editions
+  Bespoke Royal Digital Invitations · Signature Atelier Editions
 </div>
 
 <header>
@@ -250,6 +250,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
     <div class="trust-item"><strong>Easy to Share</strong>Instant WhatsApp &amp; mobile ready</div>
   </div>
 </div>
+
 <section id="designs">
   <div class="container">
     <div class="section-head">
@@ -274,7 +275,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
               <h3>Royal Red</h3>
               <p>Classic royal wedding experience</p>
             </div>
-            <span class="design-tier">₹18k – ₹22k</span>
           </div>
           <div class="card-actions">
             <a class="action-view" href="cards/card-01/index.html">View Card ↗</a>
@@ -298,11 +298,33 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
               <h3>Royal Emerald</h3>
               <p>Elegant palace-inspired invitation</p>
             </div>
-            <span class="design-tier">₹22k – ₹25k</span>
           </div>
           <div class="card-actions">
             <a class="action-view" href="cards/card-02/index.html">View Card ↗</a>
             <a class="action-edit" href="cards/card-02/editor.html">Edit Card ✎</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="design-card">
+        <div class="design-visual ivory">
+          <span class="edition-tag">Edition 03</span>
+          <div class="visual-copy">
+            <small>A Garden of Forever</small>
+            <strong>Ivory<br>Couture</strong>
+            <span>Gatefold seal &amp; garden theme</span>
+          </div>
+        </div>
+        <div class="design-info">
+          <div class="design-meta">
+            <div>
+              <h3>A Garden of Forever</h3>
+              <p>Luxury ivory &amp; rose gatefold card</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="action-view" href="cards/card-03/index.html">View Card ↗</a>
+            <a class="action-edit" href="cards/card-03/editor.html">Edit Card ✎</a>
           </div>
         </div>
       </article>
@@ -320,7 +342,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
 
     <div class="package-grid">
       <article class="package-card">
-        <div class="package-label">The Essential · ₹12k–₹16k</div>
+        <div class="package-label">The Essential</div>
         <h3>Classic</h3>
         <p>Elegant digital invitation for a refined announcement.</p>
         <ul>
@@ -332,7 +354,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
       </article>
 
       <article class="package-card featured">
-        <div class="package-label">Most Loved · ₹18k–₹22k</div>
+        <div class="package-label">Most Loved</div>
         <h3>Premium</h3>
         <p>A richer invitation experience with dedicated studio access.</p>
         <ul>
@@ -345,7 +367,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
       </article>
 
       <article class="package-card">
-        <div class="package-label">Couture Atelier · ₹22k–₹25k+</div>
+        <div class="package-label">Couture Atelier</div>
         <h3>Luxury</h3>
         <p>A statement-making invitation inspired by royal celebrations.</p>
         <ul>
@@ -359,6 +381,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
     </div>
   </div>
 </section>
+
 <section id="how">
   <div class="container">
     <div class="section-head">
@@ -371,7 +394,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
       <article class="step-card">
         <span>01</span>
         <h3>Choose Your Design</h3>
-        <p>Preview Royal Red or Royal Emerald and pick your signature edition.</p>
+        <p>Preview Royal Red, Royal Emerald, or A Garden of Forever and pick your signature edition.</p>
       </article>
       <article class="step-card">
         <span>02</span>
