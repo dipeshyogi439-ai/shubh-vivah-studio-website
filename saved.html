@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#210b14">
+<title>My Dashboard | Shubh Vivah Studio</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#170a10;color:#f8ead0;font-family:Arial,sans-serif}
+header{padding:22px 16px;text-align:center;background:#2b101c;border-bottom:1px solid #b89552}
+header h1{margin:0;color:#e5c477;font-family:Georgia,serif}
+header p{color:#d7c3a0;font-size:13px}
+main{max-width:850px;margin:25px auto;padding:16px}
+.panel{background:#28131d;border:1px solid #75552f;border-radius:14px;padding:22px;margin-bottom:18px}
+h2{color:#e5c477;font-family:Georgia,serif}
+input{width:100%;padding:14px;margin:8px 0;background:#160b10;color:white;border:1px solid #80623c;border-radius:8px}
+button,.link{display:inline-block;background:#d5b36a;color:#24120d;border:0;border-radius:8px;padding:12px 17px;font-weight:bold;margin:6px 4px 6px 0;cursor:pointer;text-decoration:none}
+.secondary{background:transparent;color:#e5c477;border:1px solid #b89552}
+.small{font-size:13px;color:#cbbba6}
+.card{padding:15px;margin:12px 0;border:1px solid #735432;border-radius:10px;background:#1d0d15}
+.hidden{display:none}
+#message{padding:10px;color:#f0ce83}
+</style>
+</head>
+<body>
+<header>
+<h1>Shubh Vivah Studio</h1>
+<p>Your Personal Wedding Invitation Dashboard</p>
+</header>
+
+<main>
+<div id="authPanel" class="panel">
+<h2>Welcome Back</h2>
+<p class="small">Login to manage your wedding invitations.</p>
+<input id="email" type="email" placeholder="Your Email Address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<button class="secondary" onclick="signup()">Create Account</button>
+<p id="message"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="panel">
+<h2>My Account</h2>
+<p id="userEmail" class="small"></p>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
+
+<div class="panel">
+<h2>My Invitations</h2>
+<p class="small">Your saved wedding invitations will appear here.</p>
+<div id="invitationList">Loading your invitations...</div>
+</div>
+
+<div class="panel">
+<h2>My Orders</h2>
+<p class="small">Order history will be connected after we confirm your existing Orders table structure.</p>
+</div>
+</div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://grrnhomwlcwpamgtyhvk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const authPanel=document.getElementById("authPanel");
+const dashboard=document.getElementById("dashboard");
+const message=document.getElementById("message");
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!password){message.textContent="Enter email and password.";return;}
+ message.textContent="Please wait...";
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){message.textContent=error.message;return;}
+ await checkUser();
+}
+
+async function signup(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!password){message.textContent="Enter email and password.";return;}
+ if(password.length<6){message.textContent="Password must be at least 6 characters.";return;}
+ message.textContent="Creating account...";
+ const {data,error}=await db.auth.signUp({email,password});
+ if(error){message.textContent=error.message;return;}
+ if(data.session){await checkUser();}
+ else{message.textContent="Account created. Check your email to confirm, then login.";}
+}
+
+async function logout(){
+ await db.auth.signOut();
+ dashboard.classList.add("hidden");
+ authPanel.classList.remove("hidden");
+ message.textContent="You have logged out.";
+}
+
+async function checkUser(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){
+  dashboard.classList.add("hidden");
+  authPanel.classList.remove("hidden");
+  return;
+ }
+ authPanel.classList.add("hidden");
+ dashboard.classList.remove("hidden");
+ document.getElementById("userEmail").textContent="Logged in as: "+user.email;
+ await loadInvitations(user);
+}
+
+async function loadInvitations(user){
+ const list=document.getElementById("invitationList");
+ list.textContent="Loading...";
+ const {data,error}=await db.from("invitations")
+  .select("id,data")
+  .eq("user_id",user.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  list.textContent="Invitations could not load: "+error.message+
+  " — Supabase user_id column and security policies need to be configured.";
+  return;
+ }
+ if(!data||data.length===0){
+  list.textContent="You have not saved any invitations yet.";
+  return;
+ }
+ list.innerHTML="";
+ data.forEach(item=>{
+  const info=item.data||{};
+  const groom=info.groom?.name||info.groomName||"Groom";
+  const bride=info.bride?.name||info.brideName||"Bride";
+  const div=document.createElement("div");
+  div.className="card";
+  const heading=document.createElement("h3");
+  heading.textContent=groom+" & "+bride;
+  const idText=document.createElement("p");
+  idText.className="small";
+  idText.textContent="Invitation ID: "+item.id;
+  div.appendChild(heading);
+  div.appendChild(idText);
+  list.appendChild(div);
+ });
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_IN"&&session){
+  checkUser();
+ }
+});
+
+checkUser();
+</script>
+</body>
+</html>
