@@ -6,6 +6,7 @@
   <title>Shubh Vivah Studio — Royal Palace Wedding Invitation</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../config.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
@@ -232,9 +233,8 @@
     </section>
   </main>
     <script>
-    var SUPABASE_URL = 'https://grrnhomwlcwpamgtyhvk.supabase.co';
-    var SUPABASE_KEY = 'sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM';
-    var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    var svsCfg = window.SVS_CONFIG || {};
+    var sb = window.supabase.createClient(svsCfg.supabaseUrl, svsCfg.supabasePublishableKey);
 
     function makeSvgPortrait(label) {
       var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='480' viewBox='0 0 360 480'><rect width='360' height='480' fill='#260407'/><circle cx='180' cy='180' r='70' fill='#d4af37' fill-opacity='0.22' stroke='#d4af37' stroke-width='2'/><path d='M90 420 C90 310 270 310 270 420' fill='#d4af37' fill-opacity='0.18' stroke='#d4af37' stroke-width='2'/><text x='180' y='455' fill='#f3e5ab' font-family='serif' font-size='20' text-anchor='middle'>" + label + "</text></svg>";
