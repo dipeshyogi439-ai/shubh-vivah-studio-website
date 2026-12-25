@@ -515,7 +515,7 @@
         $("loadBtn").disabled = true;
         try {
           if (!window.SVS_USER) throw new Error("Please login first");
-          const { data: row, error } = await sb.from("invitations").select("data").eq("id", id).single();
+          const { data: row, error } = await sb.from("invitations").select("data").eq("id", id).eq("user_id", window.SVS_USER.id).single();
           if (error || !row) throw error || new Error("Not found");
           const rows = [row];
           fillForm({ id, ...rows[0].data });
