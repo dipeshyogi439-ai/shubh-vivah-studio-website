@@ -86,7 +86,7 @@ a{color:inherit}.wrap{max-width:850px;margin:auto;padding:20px 14px 60px}.paper{
  }
  $('shareBtn').onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);text($('status'),'Invitation link copied')}}catch(_){text($('status'),location.href)}};
  $('themeBtn').onclick=()=>{const themes=['emerald','ivory','midnight'];document.body.className=themes[(themes.indexOf(document.body.className)+1)%themes.length]};
- async function load(){if(!id){text($('status'),'Invitation ID missing. Please use the guest link shared by the family.');return}if(!client){text($('status'),'Invitation service is not configured. Please contact Shubh Vivah Studio.');return}const {data,error}=await client.from('invitations').select('data').eq('id',id).maybeSingle();if(error||!data||!data.data){text($('status'),'This invitation could not be found. Please check the link with the sender.');return}render(data.data);text($('status'),'You are viewing a guest invitation. No login is needed.')}
+ async function load(){if(!id){text($('status'),'Invitation ID missing. Please use the guest link shared by the family.');return}if(!client){text($('status'),'Invitation service is not configured. Please contact Shubh Vivah Studio.');return}const {data,error}=await client.rpc('get_public_invitation',{p_id:id});if(error||!data){text($('status'),'This invitation could not be found. Please check the link with the sender.');return}render(data);text($('status'),'You are viewing a guest invitation. No login is needed.')}
  load();
 })();
 </script>
