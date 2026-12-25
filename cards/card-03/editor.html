@@ -98,7 +98,7 @@
       if (!user) return;
       try {
         const { data: profile, error } = await sb.from("profiles").select("role").eq("id", user.id).maybeSingle();
-        if (!error && profile && profile.role === "admin") btn.style.display = "block";
+                if (!error && profile && ["admin", "owner"].includes(String(profile.role || "").toLowerCase())) btn.style.display = "block";
       } catch (_) { btn.style.display = "none"; }
     }
     (async function(){const {data}=await sb.auth.getSession();if(data.session){window.SVS_USER=data.session.user;await svsRefreshAdminVideoButton(window.SVS_USER);}else{svsEditorAuth();}})();
@@ -198,7 +198,7 @@
       if (!id) return msg("Pehle Invitation ID daalo.");
       msg("Loading...");
       const res = await sb.from("invitations").select("data").eq("id", id).single();
-      if (res.data && res.data.data) { cfg = Object.assign(cfg, res.data.data); fillForm(); syncViewBtn(id); msg("Loaded from Supabase!"); }
+            if (res.data && res.data.data) { cfg = Object.assign(cfg, res.data.data); fillForm(); syncViewBtn(id); msg("Loaded from Supabase!"); }
       else msg("Ye ID nahi mili. Naya save kar sakte ho.");
     }
 
@@ -238,7 +238,7 @@
       if (!user) { msg("Owner login required."); return; }
 
       const { data: profile, error: profileError } = await sb.from("profiles").select("role").eq("id", user.id).maybeSingle();
-      if (profileError || !profile || profile.role !== "admin") {
+      if (profileError || !profile || !["admin", "owner"].includes(String(profile.role || "").toLowerCase())) {
         msg("Ye feature sirf Owner/Admin ke liye hai.");
         $("adminVideoBtn").style.display = "none";
         return;
@@ -256,36 +256,11 @@
         const id = $("edId").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
         if (!id) throw new Error("Invitation ID missing");
 
-        const weddingDate = (cfg.weddingDateISO || "").slice(0, 10);
-        const videoData = {
-          brideName: cfg.bride && cfg.bride.name || "Bride",
-          groomName: cfg.groom && cfg.groom.name || "Groom",
-          weddingDate,
-          weddingTime: (cfg.weddingDateISO || "").slice(11, 16),
-          venue: cfg.venueNote || cfg.city || "",
-          address: [cfg.city, cfg.state].filter(Boolean).join(", "),
-          message: cfg.tagline || "",
-          couplePhotos: [
-            cfg.photos && cfg.photos.couple || "",
-            cfg.groom && cfg.groom.photo || "",
-            cfg.bride && cfg.bride.photo || ""
-          ].filter(Boolean),
-          events: (cfg.events || []).map(ev => ({
-            name: ev.name || ev.n || "Wedding Event",
-            date: ev.date || ev.d || "",
-            time: ev.time || ev.t || "18:00",
-            venue: ev.venue || cfg.venueNote || cfg.city || "",
-            map: ""
-          }))
-        };
-
+        // Keep only the invitation ID in sessionStorage. Photos remain safely in Supabase,
+        // avoiding browser sessionStorage quota errors from large base64 images.
         sessionStorage.setItem(
           "svs_admin_invitation",
-          JSON.stringify({
-            id,
-            template: "royal-emerald",
-            data: videoData
-          })
+          JSON.stringify({ id, template: "royal-emerald" })
         );
 
         window.location.href = "../../index%20(3).html";
