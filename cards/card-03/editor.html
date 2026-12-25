@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,6 +71,7 @@
         <a id="viewBtn" href="index.html" target="_blank" class="py-2.5 rounded-xl border border-[#8c6b4f] text-[#8c6b4f] font-semibold text-[11px] uppercase text-center">View Card</a>
         <button type="button" onclick="copyLink()" class="py-2.5 rounded-xl border border-[#cbb7a0] text-[#5e4735] font-semibold text-[11px] uppercase">Copy Guest Link</button>
       </div>
+      <button type="button" id="adminVideoBtn" onclick="downloadReelVideo()" style="display:none;background:#14734a;color:#fff;border:1px solid #d9b879" class="w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider">⬇ Download Reel Video (Owner Only)</button>
       <p id="status" class="hidden text-[11px] text-center text-[#5e4735] break-all"></p>
     </div>
   </div>
@@ -79,6 +79,31 @@
     const SUPABASE_URL = 'https://grrnhomwlcwpamgtyhvk.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    // Shubh Vivah Studio: editor access requires a verified customer session.
+    window.SVS_USER = null;
+    function svsEditorAuth() {
+      if (document.getElementById('svsEditorAuth')) return;
+      const wrap=document.createElement('div'); wrap.id='svsEditorAuth';
+      wrap.style.cssText='position:fixed;inset:0;z-index:999999;background:rgba(10,4,8,.96);display:grid;place-items:center;padding:18px;font-family:Arial,sans-serif';
+      wrap.innerHTML='<div style="width:min(420px,100%);background:#24121b;border:1px solid #c7a45b;border-radius:18px;padding:24px;color:#fff"><h2 style="color:#f2d99a;margin:0 0 8px">Customer Login Required</h2><p style="font-size:13px;line-height:1.5;color:#ddd;margin:0 0 16px">Apne Shubh Vivah Studio account se login karein. Aapki invitation private rahegi.</p><input id="svsAuthEmail" type="email" placeholder="Email address" autocomplete="email" style="box-sizing:border-box;width:100%;padding:13px;margin:6px 0;background:#120910;color:white;border:1px solid #92734a;border-radius:8px"><input id="svsAuthPass" type="password" placeholder="Password (minimum 6 characters)" autocomplete="current-password" style="box-sizing:border-box;width:100%;padding:13px;margin:6px 0;background:#120910;color:white;border:1px solid #92734a;border-radius:8px"><div style="display:flex;gap:8px;margin-top:12px"><button id="svsLogin" style="flex:1;padding:12px;background:#d8b66c;border:0;border-radius:8px;font-weight:bold">Login</button><button id="svsSignup" style="flex:1;padding:12px;background:transparent;color:#f2d99a;border:1px solid #d8b66c;border-radius:8px">Create account</button></div><p id="svsAuthMsg" style="font-size:12px;color:#f4d58b;line-height:1.5"></p><a href="../../saved.html" style="color:#e9d39f;font-size:12px">Open Customer Portal</a></div>';
+      document.body.appendChild(wrap);
+      const msg=wrap.querySelector('#svsAuthMsg');
+      async function finish(mode){const email=wrap.querySelector('#svsAuthEmail').value.trim();const password=wrap.querySelector('#svsAuthPass').value;if(!email||!password){msg.textContent='Email aur password bharein.';return;}msg.textContent='Please wait...';let result=mode==='login'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});if(result.error){msg.textContent=result.error.message;return;}if(!result.data.session){msg.textContent='Account created. Email confirmation ke baad login karein.';return;}window.SVS_USER=result.data.user;wrap.remove();}
+      wrap.querySelector('#svsLogin').onclick=()=>finish('login');wrap.querySelector('#svsSignup').onclick=()=>finish('signup');
+    }
+    async function svsRefreshAdminVideoButton(user) {
+      const btn = document.getElementById("adminVideoBtn");
+      if (!btn) return;
+      btn.style.display = "none";
+      if (!user) return;
+      try {
+        const { data: profile, error } = await sb.from("profiles").select("role").eq("id", user.id).maybeSingle();
+        if (!error && profile && profile.role === "admin") btn.style.display = "block";
+      } catch (_) { btn.style.display = "none"; }
+    }
+    (async function(){const {data}=await sb.auth.getSession();if(data.session){window.SVS_USER=data.session.user;await svsRefreshAdminVideoButton(window.SVS_USER);}else{svsEditorAuth();}})();
+    sb.auth.onAuthStateChange((_event,session)=>{window.SVS_USER=session?.user||null;svsRefreshAdminVideoButton(window.SVS_USER);});
+
 
     let cfg = {
       weddingDateISO: "2027-04-12T00:00",
@@ -97,8 +122,7 @@
         { name: "The Wedding", tag: "SEVEN VOWS. ONE FOREVER.", detail: "A sacred promise, surrounded by love.", date: "12 April 2027 · Ujjain", images: [] }
       ]
     };
-
-    const $ = id => document.getElementById(id);
+          const $ = id => document.getElementById(id);
     function msg(t) { $("status").textContent = t; $("status").classList.remove("hidden"); }
     function syncViewBtn(id) { $("viewBtn").href = "index.html?id=" + encodeURIComponent(id); }
 
@@ -179,6 +203,7 @@
     }
 
     async function saveCard() {
+      if (!window.SVS_USER) { msg('Please login first.'); return false; }
       let id = $("edId").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
       if (!id) id = "card3-" + Math.random().toString(36).slice(2, 7);
       $("edId").value = id;
@@ -202,10 +227,73 @@
       }).filter(ev => ev.name);
 
       $("saveBtn").disabled = true; msg("Saving to Supabase...");
-      const res = await sb.from("invitations").upsert({ id, template: "card-03", data: cfg });
+      const res = await sb.from("invitations").upsert({ id, user_id: window.SVS_USER.id, template: "card-03", data: cfg });
       $("saveBtn").disabled = false;
-      if (res.error) msg("Error: " + res.error.message);
-      else { syncViewBtn(id); msg("Saved! Ab View Card ya Copy Guest Link dabao."); }
+      if (res.error) { msg("Error: " + res.error.message); return false; }
+      else { syncViewBtn(id); msg("Saved! Ab View Card ya Copy Guest Link dabao."); return true; }
+    }
+          async function downloadReelVideo() {
+      const { data: sessionData } = await sb.auth.getSession();
+      const user = sessionData.session && sessionData.session.user;
+      if (!user) { msg("Owner login required."); return; }
+
+      const { data: profile, error: profileError } = await sb.from("profiles").select("role").eq("id", user.id).maybeSingle();
+      if (profileError || !profile || profile.role !== "admin") {
+        msg("Ye feature sirf Owner/Admin ke liye hai.");
+        $("adminVideoBtn").style.display = "none";
+        return;
+      }
+
+      const btn = $("adminVideoBtn");
+      btn.disabled = true;
+      const originalText = btn.textContent;
+      btn.textContent = "Saving invitation…";
+
+      try {
+        const saved = await saveCard();
+        if (!saved) throw new Error("Invitation save nahi hui. Pehle Supabase error fix karein.");
+
+        const id = $("edId").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+        if (!id) throw new Error("Invitation ID missing");
+
+        const weddingDate = (cfg.weddingDateISO || "").slice(0, 10);
+        const videoData = {
+          brideName: cfg.bride && cfg.bride.name || "Bride",
+          groomName: cfg.groom && cfg.groom.name || "Groom",
+          weddingDate,
+          weddingTime: (cfg.weddingDateISO || "").slice(11, 16),
+          venue: cfg.venueNote || cfg.city || "",
+          address: [cfg.city, cfg.state].filter(Boolean).join(", "),
+          message: cfg.tagline || "",
+          couplePhotos: [
+            cfg.photos && cfg.photos.couple || "",
+            cfg.groom && cfg.groom.photo || "",
+            cfg.bride && cfg.bride.photo || ""
+          ].filter(Boolean),
+          events: (cfg.events || []).map(ev => ({
+            name: ev.name || ev.n || "Wedding Event",
+            date: ev.date || ev.d || "",
+            time: ev.time || ev.t || "18:00",
+            venue: ev.venue || cfg.venueNote || cfg.city || "",
+            map: ""
+          }))
+        };
+
+        sessionStorage.setItem(
+          "svs_admin_invitation",
+          JSON.stringify({
+            id,
+            template: "royal-emerald",
+            data: videoData
+          })
+        );
+
+        window.location.href = "../../index%20(3).html";
+      } catch (err) {
+        msg("Video Studio open nahi hua: " + (err.message || err));
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
     }
 
     function copyLink() {
@@ -219,5 +307,6 @@
 
     fillForm();
   </script>
+<a href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20need%20help" target="_blank" rel="noopener" style="position:fixed;right:14px;bottom:14px;z-index:9999;background:#168b50;color:white;padding:11px 15px;border-radius:25px;text-decoration:none;font:600 13px Arial,sans-serif">WhatsApp Support</a>
 </body>
 </html>
