@@ -1,0 +1,1976 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#260817">
+<title>Shubh Vivah Studio | Luxury Wedding Invitations</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+ --wine:#290817;
+ --wine2:#481126;
+ --gold:#d7b779;
+ --gold2:#f0dcae;
+ --cream:#faf6ef;
+ --white:#fffefa;
+ --muted:#887c78;
+ --border:#e9dfd0;
+ --dark:#21151a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:var(--cream);
+ color:var(--dark);
+ font-family:'DM Sans',sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.topline{
+ background:var(--wine);
+ color:var(--gold2);
+ text-align:center;
+ padding:9px;
+ font-size:10px;
+ letter-spacing:2px;
+}
+header{
+ background:var(--cream);
+ padding:18px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:50;
+}
+.brand{
+ font-family:'Cormorant Garamond',serif;
+ color:var(--wine);
+ font-size:25px;
+ font-weight:700;
+ letter-spacing:1px;
+}
+.brand small{
+ display:block;
+ text-align:center;
+ font:9px 'DM Sans',sans-serif;
+ letter-spacing:3px;
+ color:#a37c40;
+ margin-top:3px;
+}
+nav{
+ display:flex;
+ align-items:center;
+ gap:23px;
+}
+nav a{
+ font-size:11px;
+ font-weight:600;
+ letter-spacing:1px;
+ color:#514048;
+}
+nav a:hover{color:#a77c36}
+.menuBtn{
+ display:none;
+ border:0;
+ background:transparent;
+ color:var(--wine);
+ font-size:25px;
+}
+.hero{
+ min-height:610px;
+ background:
+ radial-gradient(ellipse at 75% 40%,#773c4b 0%,transparent 40%),
+ linear-gradient(115deg,#210613,#401126 60%,#220713);
+ color:white;
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ align-items:center;
+ padding:65px 9%;
+ overflow:hidden;
+ position:relative;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ width:450px;
+ height:450px;
+ border:1px solid #d7b77944;
+ border-radius:50%;
+ right:-100px;
+ top:50px;
+}
+.heroText{position:relative;z-index:2}
+.eyebrow{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:4px;
+ font-weight:600;
+}
+.hero h1{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(49px,6vw,79px);
+ line-height:.98;
+ font-weight:500;
+ margin:25px 0;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+ color:#e7d9d8;
+ font-size:14px;
+ line-height:2;
+ max-width:440px;
+}
+.actions{margin-top:30px}
+.btn{
+ border:1px solid var(--gold);
+ background:var(--gold);
+ color:var(--wine);
+ padding:14px 23px;
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:1.5px;
+ transition:.3s;
+}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.outline{
+ background:transparent;
+ color:var(--gold);
+ margin-left:8px;
+}
+.btn.dark{
+ background:var(--wine);
+ color:var(--gold);
+}
+.heroVisual{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ position:relative;
+ min-height:420px;
+}
+.heroFrame{
+ width:275px;
+ height:370px;
+ border:1px solid var(--gold);
+ padding:11px;
+ transform:rotate(4deg);
+ box-shadow:0 25px 70px #0008;
+ background:#f8ead0;
+}
+.heroFrameInner{
+ width:100%;
+ height:100%;
+ background:
+ radial-gradient(circle at 50% 35%,#e5c98d 0 3%,transparent 4%),
+ linear-gradient(145deg,#74172c,#300817);
+ border:2px solid #d7b779;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ color:#f6dfad;
+ padding:20px;
+}
+.heroFrameInner .flower{font-size:39px}
+.heroFrameInner small{letter-spacing:4px;font-size:9px;margin:15px}
+.heroFrameInner h2{
+ font-family:'Cormorant Garamond',serif;
+ font-size:42px;
+ line-height:1;
+ margin:10px 0;
+}
+.heroFrameInner p{
+ font-family:'Cormorant Garamond',serif;
+ font-size:17px;
+ line-height:1.5;
+ color:#f5e3bc;
+}
+.heroFrameInner .rule{
+ width:80px;
+ height:1px;
+ background:var(--gold);
+ margin:12px;
+}
+.heroStamp{
+ position:absolute;
+ bottom:20px;
+ right:0;
+ background:var(--gold);
+ color:var(--wine);
+ padding:13px 18px;
+ font-size:10px;
+ letter-spacing:2px;
+ transform:rotate(-5deg);
+}
+.trust{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ background:#fffefa;
+ border-bottom:1px solid var(--border);
+ padding:24px 7%;
+ gap:15px;
+}
+.trustItem{text-align:center}
+.trustItem strong{
+ display:block;
+ color:var(--wine);
+ font-family:'Cormorant Garamond',serif;
+ font-size:20px;
+}
+.trustItem span{
+ font-size:9px;
+ color:var(--muted);
+ letter-spacing:1.5px;
+}
+.section{
+ padding:85px 7%;
+ max-width:1450px;
+ margin:auto;
+}
+.sectionHead{text-align:center;margin-bottom:40px}
+.kicker{
+ color:#a27b3c;
+ letter-spacing:3px;
+ font-size:10px;
+ font-weight:700;
+}
+.sectionHead h2{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(35px,5vw,49px);
+ color:var(--wine);
+ font-weight:500;
+ margin:12px 0;
+}
+.sectionHead p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+.collectionBar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-bottom:22px;
+ flex-wrap:wrap;
+}
+.collectionBar span{
+ font-size:11px;
+ color:var(--muted);
+}
+.filters{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+.filter{
+ padding:9px 14px;
+ border:1px solid var(--border);
+ background:transparent;
+ color:#68535a;
+ font-size:10px;
+}
+.filter.active{
+ background:var(--wine);
+ color:var(--gold);
+ border-color:var(--wine);
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:22px;
+}
+.designCard{
+ background:white;
+ border:1px solid var(--border);
+ padding:10px;
+ transition:.35s;
+}
+.designCard:hover{
+ transform:translateY(-7px);
+ box-shadow:0 18px 35px #3b142015;
+}
+.art{
+ aspect-ratio:4/5;
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:16px;
+ background:var(--wine);
+}
+.art:before{
+ content:"";
+ position:absolute;
+ inset:9px;
+ border:1px solid #e8ca83;
+}
+.art:after{
+ content:"✦";
+ position:absolute;
+ top:16px;
+ color:#efd59b;
+ font-size:21px;
+}
+.artInner{
+ z-index:2;
+ text-align:center;
+ color:#f6e3b9;
+ width:100%;
+ padding:18px;
+ border:1px solid #e5c78266;
+}
+.artInner .motif{font-size:32px}
+.artInner small{
+ display:block;
+ letter-spacing:3px;
+ font-size:8px;
+ margin:14px 0;
+}
+.artInner h3{
+ font-family:'Cormorant Garamond',serif;
+ font-size:31px;
+ line-height:1;
+ margin:10px 0;
+ color:inherit;
+}
+.artInner p{
+ font-family:'Cormorant Garamond',serif;
+ font-size:13px;
+ line-height:1.5;
+}
+.designInfo{
+ padding:12px 5px 5px;
+ text-align:center;
+}
+.designInfo h3{
+ font-family:'Cormorant Garamond',serif;
+ font-size:21px;
+ color:var(--wine);
+ margin:4px 0;
+}
+.designInfo p{
+ color:var(--muted);
+ font-size:10px;
+}
+.designInfo button{width:100%;margin-top:8px}
+.art.ivory{background:linear-gradient(140deg,#fff5df,#d9bd8c);color:#704d32}
+.art.ivory .artInner{color:#75522f;border-color:#a47c43}
+.art.emerald{background:linear-gradient(135deg,#063e32,#0e6950)}
+.art.blush{background:linear-gradient(135deg,#f8d9d5,#a95064);color:#713044}
+.art.blush .artInner{color:#713044;border-color:#9d6470}
+.art.midnight{background:linear-gradient(140deg,#080b19,#29314c)}
+.art.sapphire{background:linear-gradient(140deg,#11264c,#315b92)}
+.art.temple{background:linear-gradient(140deg,#701d19,#c27c35)}
+.art.lavender{background:linear-gradient(140deg,#40305e,#9376a9)}
+.art.sunset{background:linear-gradient(140deg,#9a3e31,#e0a05b)}
+.art.elephant{background:linear-gradient(140deg,#e7d7b7,#967b54);color:#48341f}
+.art.elephant .artInner{color:#48341f;border-color:#967b54}
+.art.minimal{background:linear-gradient(140deg,#f7f0df,#d8c8a7);color:#66513d}
+.art.minimal .artInner{color:#66513d;border-color:#9e8967}
+.art.roses{background:linear-gradient(140deg,#5d1429,#a94c5b)}
+.packageGrid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:25px;
+ max-width:850px;
+ margin:auto;
+}
+.packageCard{
+ background:#fff;
+ border:1px solid var(--border);
+ padding:35px 28px;
+ text-align:center;
+}
+.packageCard.featured{
+ background:var(--wine);
+ color:#fff0d2;
+ border:1px solid var(--gold);
+}
+.packageCard h3{
+ font:32px 'Cormorant Garamond',serif;
+ margin:12px 0;
+}
+.packageCard .price{
+ color:#ad874a;
+ font-size:11px;
+ letter-spacing:2px;
+}
+.packageCard ul{
+ text-align:left;
+ list-style:none;
+ padding:15px 0;
+ line-height:2.5;
+ font-size:12px;
+}
+.packageCard li:before{content:"✦ ";color:#b18a48}
+.packageCard button{width:100%}
+.packageCard.featured h3,.packageCard.featured ul{color:#fff0d2}
+.featured .btn{background:var(--gold)}
+.steps{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+.step{
+ background:white;
+ border:1px solid var(--border);
+ padding:28px 20px;
+ text-align:center;
+}
+.step .number{
+ font:40px 'Cormorant Garamond',serif;
+ color:#bb985c;
+}
+.step h3{
+ font:24px 'Cormorant Garamond',serif;
+ color:var(--wine);
+}
+.step p{font-size:12px;color:var(--muted);line-height:1.8}
+.panel{
+ background:white;
+ border:1px solid var(--border);
+ padding:25px;
+ max-width:700px;
+ margin:25px auto;
+ box-shadow:0 12px 30px #35101b0a;
+}
+label{
+ display:block;
+ font-size:11px;
+ font-weight:700;
+ color:var(--wine);
+ margin:15px 0 7px;
+}
+input,textarea,select{
+ width:100%;
+ padding:13px;
+ border:1px solid var(--border);
+ background:#fffdfa;
+ color:var(--dark);
+ border-radius:2px;
+ outline:none;
+ font-size:13px;
+}
+input:focus,textarea:focus,select:focus{border-color:#b28b4a}
+textarea{resize:vertical}
+.note{font-size:11px;color:var(--muted);line-height:1.7}
+#countdown{
+ text-align:center;
+ color:#9a7040;
+ font-size:13px;
+ font-weight:600;
+ margin-top:20px;
+}
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:#15040df5;
+ overflow:auto;
+ padding:15px;
+}
+.modal.open{display:block}
+.modalTop{
+ max-width:650px;
+ margin:0 auto 15px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ color:var(--gold2);
+}
+.close{
+ background:var(--cream);
+ border:0;
+ width:38px;
+ height:38px;
+ font-size:23px;
+}
+.invitation{
+ position:relative;
+ width:min(100%,520px);
+ aspect-ratio:4/5;
+ margin:auto;
+ overflow:hidden;
+ background:var(--wine);
+ border:5px double var(--gold);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:#ffe7ad;
+}
+.invitation .design{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+.invitation:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(#26081466,#26081499);
+}
+.invitationContent{
+ position:relative;
+ z-index:2;
+ padding:18px;
+ width:100%;
+ text-shadow:0 2px 5px #260814;
+}
+.invitationContent h2{
+ font:42px 'Cormorant Garamond',serif;
+ color:#ffe5a0;
+}
+.invitationContent p{line-height:1.5;font-size:13px}
+.customerPhoto{
+ width:95px;
+ height:95px;
+ object-fit:cover;
+ border-radius:50%;
+ border:3px solid var(--gold);
+ margin:10px auto;
+ display:none;
+}
+.modalControls{
+ max-width:650px;
+ margin:16px auto;
+ padding:18px;
+ background:white;
+ border-radius:3px;
+}
+.hidden{display:none!important}
+.status{text-align:center;color:#84243b;font-size:12px;margin:12px}
+.dashboardCard{
+ padding:15px;
+ background:var(--cream);
+ border:1px solid var(--border);
+ margin:12px 0;
+}
+#orderResult pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.reviewGrid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.review{
+ background:white;
+ border:1px solid var(--border);
+ padding:25px;
+ text-align:center;
+}
+.review .stars{color:#bd9654;letter-spacing:3px}
+.review p{font:italic 17px 'Cormorant Garamond',serif;color:#67515a}
+.review strong{font-size:10px;color:var(--wine)}
+.faq{
+ max-width:750px;
+ margin:auto;
+}
+.faq details{
+ background:white;
+ border-bottom:1px solid var(--border);
+ padding:18px;
+}
+.faq summary{
+ cursor:pointer;
+ font:20px 'Cormorant Garamond',serif;
+ color:var(--wine);
+}
+.faq p{font-size:12px;color:var(--muted);line-height:1.8}
+footer{
+ background:#210611;
+ color:#f1dfb8;
+ padding:55px 8% 25px;
+ text-align:center;
+}
+footer h2{
+ font:35px 'Cormorant Garamond',serif;
+ color:var(--gold);
+}
+footer p{font-size:11px;line-height:2;color:#d8c7b6}
+.footerLine{
+ border-top:1px solid #ffffff22;
+ padding-top:20px;
+ margin-top:30px;
+ font-size:10px;
+}
+.whatsapp{
+ position:fixed;
+ right:18px;
+ bottom:20px;
+ z-index:60;
+ background:#167d4b;
+ color:white;
+ border-radius:50px;
+ padding:14px 19px;
+ font-size:11px;
+ font-weight:700;
+ box-shadow:0 6px 20px #0003;
+}
+@media(max-width:850px){
+ header{padding:15px 4%}
+ nav{gap:12px}
+ nav a{font-size:9px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{padding:55px 6%}
+}
+@media(max-width:600px){
+ .topline{font-size:8px}
+ header{padding:13px 5%}
+ .brand{font-size:22px}
+ .menuBtn{display:block}
+ nav{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  background:var(--cream);
+  padding:20px;
+  flex-direction:column;
+  border-bottom:1px solid var(--border);
+ }
+ nav.show{display:flex}
+ nav a{font-size:12px;padding:6px}
+ .hero{
+  grid-template-columns:1fr;
+  text-align:center;
+  padding:65px 7% 45px;
+ }
+ .hero h1{font-size:54px}
+ .hero p{margin:auto}
+ .heroVisual{min-height:340px;margin-top:20px}
+ .heroFrame{width:230px;height:305px}
+ .heroFrameInner h2{font-size:34px}
+ .heroStamp{right:2px}
+ .trust{grid-template-columns:repeat(2,1fr);padding:20px 5%;gap:22px}
+ .section{padding:60px 5%}
+ .sectionHead h2{font-size:37px}
+ .grid{gap:12px}
+ .designCard{padding:6px}
+ .art{padding:9px}
+ .artInner{padding:12px}
+ .artInner h3{font-size:24px}
+ .designInfo h3{font-size:18px}
+ .designInfo button{padding:11px 5px;font-size:9px}
+ .packageGrid{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ .reviewGrid{grid-template-columns:1fr}
+ .panel{padding:18px}
+ .btn{padding:13px 15px}
+}
+
+/* ===== LUXURY EDITION 2.0 VISUAL REFINEMENT ===== */
+:root{--wine:#260713;--wine2:#4a1027;--gold:#d8b875;--gold2:#f4e2b8;--cream:#fbf7f0;--dark:#21151a;--border:#e7dac6}
+body{background:linear-gradient(180deg,#fbf7f0 0%,#f7f0e5 100%)}
+.topline{background:linear-gradient(90deg,#1b0610,#4b1429,#1b0610);padding:11px 8px;letter-spacing:3px}
+header{background:rgba(251,247,240,.96);backdrop-filter:blur(14px);box-shadow:0 8px 28px #2607130b;border-bottom:1px solid #d9c49b}
+.brand{font-size:29px;letter-spacing:2px}
+.hero{min-height:650px;background:radial-gradient(circle at 78% 42%,#8a4a52 0%,transparent 31%),radial-gradient(circle at 8% 90%,#5c1b34 0%,transparent 35%),linear-gradient(120deg,#19040d,#3a0c20 58%,#1c0610);}
+.hero:before{width:520px;height:520px;border:1px solid #e2c88b55;right:-115px;top:65px;box-shadow:0 0 0 18px #d7b7790b,0 0 0 38px #d7b77908}
+.hero:after{content:"✦";position:absolute;right:8%;top:12%;font-size:26px;color:#e5c98b;opacity:.75}
+.hero h1{letter-spacing:-1.5px;text-shadow:0 8px 30px #0005}
+.hero p{font-size:15px}
+.btn{border-radius:2px;box-shadow:0 7px 18px #21061116}
+.btn.dark{background:linear-gradient(135deg,#260713,#50142d);border-color:#c9a765;color:#f4dfae}
+.btn.outline{border-color:#d9bd80}
+.section{padding-top:92px;padding-bottom:92px}
+.sectionHead h2{letter-spacing:.2px}
+.sectionHead p{max-width:560px;margin:0 auto}
+.collectionBar{border-bottom:1px solid #e5d8c4;padding-bottom:16px}
+.grid{gap:24px}
+.designCard{border:1px solid #ddc99f;background:#fffdf8;padding:9px;box-shadow:0 10px 28px #2b0b1709;border-radius:3px}
+.designCard:hover{transform:translateY(-8px);box-shadow:0 22px 45px #2b0b1720;border-color:#bd9a5b}
+.designCard .art{border-radius:2px;box-shadow:inset 0 0 0 1px #e7cb8c}
+.designCard .designInfo h3{font-size:23px}
+.designCard .designInfo p{font-size:11px;letter-spacing:.3px}
+.designCard .btn{width:100%;background:linear-gradient(135deg,#2a0816,#58152e);color:#f5dfad;border-color:#c9a765}
+.packageCard{border:1px solid #ddc99f;box-shadow:0 14px 36px #2b0b170b;border-radius:3px}
+.packageCard.featured{background:radial-gradient(circle at 90% 0%,#71304a,#2a0816 60%);box-shadow:0 18px 40px #2b0b1726}
+.packageCard .price{font-weight:700}
+.step,.review,.panel{border:1px solid #e0cfb1;box-shadow:0 12px 32px #2b0b1708;border-radius:3px}
+.step{transition:.25s}.step:hover{transform:translateY(-5px);border-color:#c6a365}
+input,textarea,select{border-radius:3px;background:#fffefa}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px #d8b87525}
+.faq details{border:1px solid #eadfce;margin:8px 0;border-radius:3px;background:#fffdf9}
+.faq summary{font-size:22px}
+footer{background:radial-gradient(circle at 50% 0%,#52152e,#1c0610 65%);border-top:2px solid #b89454}
+.whatsapp{border:1px solid #c8a96b;box-shadow:0 8px 25px #0004}
+.cardArtwork{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:18px;position:relative;overflow:hidden;background:linear-gradient(145deg,#761d38,#260713 72%);color:#f7e4b8;text-align:center}
+.cardArtwork:before{content:"";position:absolute;inset:10px;border:1px solid #e8cf94;outline:1px solid #e8cf9444;outline-offset:5px}
+.cardArtwork:after{content:"✦  ❀  ✦";position:absolute;top:22px;left:0;right:0;color:#e8cf94;letter-spacing:8px}
+.cardArtwork .artWords{position:relative;z-index:1;border:1px solid #e8cf9477;padding:22px 10px;width:100%;font-family:'Cormorant Garamond',serif}
+.cardArtwork small{display:block;font:9px 'DM Sans',sans-serif;letter-spacing:3px;margin:12px 0}
+.cardArtwork strong{display:block;font-size:32px;line-height:1.05;font-weight:500}
+.cardArtwork span{display:block;font-size:13px;margin-top:15px}
+.cardArtwork.tone2{background:linear-gradient(145deg,#fff1d5,#c8a56c);color:#68452b}
+.cardArtwork.tone3{background:linear-gradient(145deg,#063e32,#0d211d)}
+.cardArtwork.tone4{background:linear-gradient(145deg,#f5d8d8,#9d4c61);color:#632a3a}
+.cardArtwork.tone5{background:linear-gradient(145deg,#090b16,#343044)}
+.cardArtwork.tone6{background:linear-gradient(145deg,#10284e,#42658b)}
+.cardArtwork.tone7{background:linear-gradient(145deg,#681a1c,#bd7b37)}
+.cardArtwork.tone8{background:linear-gradient(145deg,#49345f,#a18ab4)}
+.cardArtwork.tone9{background:linear-gradient(145deg,#a44a37,#e2a65f);color:#fff1d6}
+.cardArtwork.tone10{background:linear-gradient(145deg,#e7d8b8,#91734e);color:#47331f}
+.cardArtwork.tone11{background:linear-gradient(145deg,#f7f0df,#c8d4bd);color:#44523c}
+.cardArtwork.tone12{background:linear-gradient(145deg,#64152d,#b34a58)}
+@media(max-width:600px){.hero{min-height:auto}.section{padding-top:62px;padding-bottom:62px}.grid{gap:13px}.designCard{padding:7px}.cardArtwork{padding:12px}.cardArtwork .artWords{padding:17px 7px}.cardArtwork strong{font-size:26px}.designCard .designInfo h3{font-size:19px}}
+
+</style>
+</head>
+<body>
+
+<div class="topline">
+✦ CRAFTING BEAUTIFUL WEDDING MEMORIES ✦
+</div>
+
+<header>
+ <a href="#home" class="brand">
+  SHUBH VIVAH
+  <small>WEDDING INVITATION STUDIO</small>
+ </a>
+
+ <button class="menuBtn" onclick="toggleMenu()">☰</button>
+
+ <nav id="mainNav">
+  <a href="#home">HOME</a>
+  <a href="#designs">COLLECTION</a>
+  <a href="#packages">PACKAGES</a>
+  <a href="#create">CREATE CARD</a>
+  <a href="#order">ORDER</a>
+  <a href="#account">MY ACCOUNT</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="heroText">
+  <div class="eyebrow">THE ART OF A BEAUTIFUL BEGINNING</div>
+
+  <h1>Your Love Story.<br><span>Our Artistry.</span></h1>
+
+  <p>
+   Every wedding begins with an invitation.
+   Make yours unforgettable with thoughtfully
+   designed digital wedding invitations,
+   created with elegance and love.
+  </p>
+
+  <div class="actions">
+   <a href="#designs"><button class="btn">EXPLORE COLLECTION ↗</button></a>
+   <a href="#create"><button class="btn outline">CREATE YOUR CARD</button></a>
+  </div>
+ </div>
+
+ <div class="heroVisual">
+  <div class="heroFrame">
+   <div class="heroFrameInner">
+    <div class="flower">❀</div>
+    <small>THE WEDDING INVITATION</small>
+    <h2>Gagan<br>&<br>Shital</h2>
+    <div class="rule"></div>
+    <p>Two souls<br>One beautiful journey</p>
+    <small>21 APRIL 2027</small>
+    <div class="flower">✦</div>
+   </div>
+  </div>
+  <div class="heroStamp">MADE WITH LOVE ✦</div>
+ </div>
+</section>
+
+<div class="trust">
+ <div class="trustItem">
+  <strong>12+</strong>
+  <span>UNIQUE DESIGNS</span>
+ </div>
+ <div class="trustItem">
+  <strong>Personalised</strong>
+  <span>YOUR OWN DETAILS</span>
+ </div>
+ <div class="trustItem">
+  <strong>Digital</strong>
+  <span>INSTANT PREVIEW</span>
+ </div>
+ <div class="trustItem">
+  <strong>Beautiful</strong>
+  <span>MADE FOR YOUR DAY</span>
+ </div>
+</div>
+
+<section class="section" id="designs">
+ <div class="sectionHead">
+  <div class="kicker">A COLLECTION OF ELEGANCE</div>
+  <h2>The Wedding Collection</h2>
+  <p>Discover a design that feels like your love story.</p>
+ </div>
+
+ <div class="collectionBar">
+  <span>12 EXCLUSIVE DESIGN CONCEPTS</span>
+  <div class="filters">
+   <button class="filter active" onclick="filterDesigns('all',this)">ALL</button>
+   <button class="filter" onclick="filterDesigns('royal',this)">ROYAL</button>
+   <button class="filter" onclick="filterDesigns('floral',this)">FLORAL</button>
+   <button class="filter" onclick="filterDesigns('modern',this)">MODERN</button>
+  </div>
+ </div>
+
+ <div class="grid" id="designGrid"></div>
+</section>
+
+<section class="section" id="packages">
+ <div class="sectionHead">
+  <div class="kicker">YOUR DAY, YOUR WAY</div>
+  <h2>Thoughtfully Designed Packages</h2>
+  <p>Choose the invitation experience that suits your celebration.</p>
+ </div>
+
+ <div class="packageGrid">
+  <div class="packageCard">
+   <div class="kicker">THE ESSENTIAL EXPERIENCE</div>
+   <h3>Simple Collection</h3>
+   <div class="price">PERSONALISED DIGITAL INVITATION</div>
+   <ul>
+    <li>Elegant invitation design</li>
+    <li>Bride and groom names</li>
+    <li>Wedding date and venue</li>
+    <li>Personalised invitation message</li>
+    <li>High-quality PNG download</li>
+   </ul>
+   <button class="btn dark" onclick="selectPackage('Simple Package')">CHOOSE SIMPLE</button>
+  </div>
+
+  <div class="packageCard featured">
+   <div class="kicker">THE SIGNATURE EXPERIENCE</div>
+   <h3>Premium Collection</h3>
+   <div class="price">A MORE PERSONAL CELEBRATION</div>
+   <ul>
+    <li>Premium royal invitation design</li>
+    <li>Personalised couple photograph</li>
+    <li>Custom wedding details</li>
+    <li>Countdown and venue map</li>
+    <li>Priority design customisation</li>
+    <li>Premium digital invitation</li>
+   </ul>
+   <button class="btn" onclick="selectPackage('Premium Package')">CHOOSE PREMIUM</button>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="sectionHead">
+  <div class="kicker">A SIMPLE BEAUTIFUL PROCESS</div>
+  <h2>Your Invitation in Three Steps</h2>
+ </div>
+
+ <div class="steps">
+  <div class="step">
+   <div class="number">01</div>
+   <h3>Choose Your Design</h3>
+   <p>Explore our collection and select the design that speaks to your heart.</p>
+  </div>
+  <div class="step">
+   <div class="number">02</div>
+   <h3>Make It Yours</h3>
+   <p>Add your names, wedding date, venue and personal photographs.</p>
+  </div>
+  <div class="step">
+   <div class="number">03</div>
+   <h3>Share the Happiness</h3>
+   <p>Preview your invitation and download your personalised creation.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="create">
+ <div class="sectionHead">
+  <div class="kicker">MADE ESPECIALLY FOR YOU</div>
+  <h2>Create Your Invitation</h2>
+  <p>Every little detail makes your invitation special.</p>
+ </div>
+
+ <div class="panel">
+  <label>Bride's Name</label>
+  <input id="bride" value="Gagan">
+
+  <label>Groom's Name</label>
+  <input id="groom" value="Shital">
+
+  <label>Wedding Date</label>
+  <input id="date" type="date" value="2027-04-21">
+
+  <label>Wedding Venue</label>
+  <input id="venue" value="Ujjain, Madhya Pradesh">
+
+  <label>Invitation Message</label>
+  <textarea id="message" rows="3">With the blessings of our families, we invite you to celebrate our wedding.</textarea>
+
+  <label>Couple Photograph</label>
+  <input type="file" id="photo" accept="image/*">
+  <p class="note" id="photoStatus">No photograph selected.</p>
+
+  <button class="btn dark" onclick="openPreview()">PREVIEW INVITATION ↗</button>
+  <button class="btn" onclick="openMap()">VIEW VENUE MAP</button>
+  <div id="countdown"></div>
+ </div>
+</section>
+
+<section class="section" id="order">
+ <div class="sectionHead">
+  <div class="kicker">LET'S MAKE IT OFFICIAL</div>
+  <h2>Place Your Order</h2>
+  <p>Your beautiful invitation journey starts here.</p>
+ </div>
+
+ <div class="panel">
+  <label>Full Name</label>
+  <input id="customer" placeholder="Your full name">
+
+  <label>Mobile Number</label>
+  <input id="mobile" type="tel" placeholder="Your mobile number">
+
+  <label>Select Package</label>
+  <select id="package">
+   <option value="Not selected">Choose your package</option>
+   <option value="Simple Package">Simple Collection</option>
+   <option value="Premium Package">Premium Collection</option>
+  </select>
+
+  <label>Selected Design</label>
+  <input id="orderDesign" readonly value="Royal Mughal">
+
+  <label>Special Requirements</label>
+  <textarea id="requirements" rows="3" placeholder="Tell us what you have in mind"></textarea>
+
+  <button class="btn dark" onclick="prepareOrder()">SUBMIT MY ORDER ↗</button>
+
+  <div id="orderResult" class="hidden dashboardCard">
+   <h3>Your Order Summary</h3>
+   <pre id="orderText"></pre>
+   <button class="btn" onclick="copyOrder()">COPY ORDER DETAILS</button>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="sectionHead">
+  <div class="kicker">LOVE NOTES</div>
+  <h2>Beautiful Words, Beautiful Moments</h2>
+  <p>We believe every invitation deserves special attention.</p>
+ </div>
+
+ <div class="reviewGrid">
+  <div class="review">
+   <div class="stars">★★★★★</div>
+   <p>"A beautiful way to invite our loved ones."</p>
+   <strong>YOUR STORY COULD BE HERE</strong>
+  </div>
+  <div class="review">
+   <div class="stars">★★★★★</div>
+   <p>"Every little detail makes a difference."</p>
+   <strong>MADE WITH LOVE</strong>
+  </div>
+  <div class="review">
+   <div class="stars">★★★★★</div>
+   <p>"An invitation as special as the occasion."</p>
+   <strong>YOUR SPECIAL DAY</strong>
+  </div>
+ </div>
+ <p class="note" style="text-align:center;margin-top:15px">
+  Illustrative sample testimonials. Replace with genuine customer reviews before publishing.
+ </p>
+</section>
+
+<section class="section">
+ <div class="sectionHead">
+  <div class="kicker">HERE TO HELP</div>
+  <h2>Frequently Asked Questions</h2>
+ </div>
+
+ <div class="faq">
+  <details>
+   <summary>Can I personalise my wedding invitation?</summary>
+   <p>Yes. You can enter names, wedding date, venue and invitation message.</p>
+  </details>
+  <details>
+   <summary>Can I add our couple photograph?</summary>
+   <p>Yes. The invitation creator supports couple photo uploads.</p>
+  </details>
+  <details>
+   <summary>Can I share my invitation digitally?</summary>
+   <p>Yes. You can download and share your digital invitation.</p>
+  </details>
+  <details>
+   <summary>How can I place an order?</summary>
+   <p>Create an account, choose your package and submit your order.</p>
+  </details>
+ </div>
+</section>
+
+<section class="section" id="account">
+ <div class="sectionHead">
+  <div class="kicker">YOUR PERSONAL SPACE</div>
+  <h2>Customer Account</h2>
+  <p>Manage your orders and invitations in one place.</p>
+ </div>
+
+ <div class="panel" id="authPanel">
+  <h3>CREATE YOUR ACCOUNT</h3>
+
+  <label>Full Name</label>
+  <input id="signupName" placeholder="Your full name">
+
+  <label>Email Address</label>
+  <input id="signupEmail" type="email" placeholder="Your email">
+
+  <label>Password</label>
+  <input id="signupPassword" type="password" placeholder="Minimum 6 characters">
+
+  <button class="btn dark" onclick="signup()">CREATE ACCOUNT</button>
+
+  <hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
+
+  <h3>WELCOME BACK</h3>
+
+  <label>Email Address</label>
+  <input id="loginEmail" type="email" placeholder="Your email">
+
+  <label>Password</label>
+  <input id="loginPassword" type="password" placeholder="Your password">
+
+  <button class="btn dark" onclick="login()">LOGIN</button>
+  <button class="btn" onclick="resetPassword()">FORGOT PASSWORD</button>
+  <p class="note">Verify your email after signup if email confirmation is enabled.</p>
+ </div>
+
+ <div class="panel hidden" id="dashboard">
+  <h2>My Dashboard</h2>
+  <p id="welcome"></p>
+  <div class="dashboardCard">
+   <h3>My Account</h3>
+   <p id="accountEmail"></p>
+  </div>
+  <h3>My Orders</h3>
+  <div id="myOrders">Loading...</div>
+  <h3>My Invitations</h3>
+  <div id="myInvitations">Loading...</div>
+  <button class="btn dark" onclick="logout()">LOGOUT</button>
+ </div>
+ <p id="status" class="status"></p>
+</section>
+
+<footer>
+ <h2>SHUBH VIVAH STUDIO</h2>
+ <p>THE ART OF WEDDING INVITATIONS</p>
+ <p>Beautiful Invitations. Beautiful Memories.</p>
+ <p>Crafted with love for your most special moments.</p>
+ <div class="footerLine">© 2026 SHUBH VIVAH STUDIO. ALL RIGHTS RESERVED.</div>
+</footer>
+
+<a class="whatsapp" id="whatsappSupportLink" href="#" target="_blank" rel="noopener">WHATSAPP US ↗</a>
+
+<div class="modal" id="previewModal">
+ <div class="modalTop">
+  <strong>YOUR PERSONAL INVITATION</strong>
+  <button class="close" onclick="closePreview()">×</button>
+ </div>
+
+ <div class="invitation" id="invitation">
+  <img class="design" id="designImage" alt="Invitation background">
+  <div class="invitationContent">
+   <p>TOGETHER WITH OUR FAMILIES</p>
+   <p>Joyfully invite you to celebrate</p>
+   <img class="customerPhoto" id="customerPhoto" alt="Couple photo">
+   <h2 id="cardNames">Gagan ❤️ Shital</h2>
+   <p>THE WEDDING CELEBRATION</p>
+   <p id="cardDate">21 April 2027</p>
+   <p id="cardVenue">Ujjain, Madhya Pradesh</p>
+   <p id="cardMessage">With the blessings of our families</p>
+   <p>WE LOOK FORWARD TO CELEBRATING WITH YOU</p>
+  </div>
+ </div>
+
+ <div class="modalControls">
+  <p><b>Selected Design:</b> <span id="designName">Royal Mughal</span></p>
+  <button class="btn dark" onclick="downloadCard()">DOWNLOAD INVITATION PNG</button>
+  <button class="btn" onclick="shareDetails()">SHARE DETAILS</button>
+  <button class="btn" onclick="closePreview()">CLOSE</button>
+ </div>
+</div>
+
+ 
+<script>
+// ==========================================
+// SHUBH VIVAH STUDIO 4.0
+// PREMIUM JAVASCRIPT ENGINE
+// ==========================================
+
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://grrnhomwlcwpamgtyhvk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// ==========================================
+// GLOBAL SETTINGS
+// ==========================================
+
+let selectedImage = "01-royal-red.jpg";
+let selectedName = "Royal Mughal";
+let uploadedPhoto = null;
+
+function el(id) {
+  return document.getElementById(id);
+}
+
+function showStatus(message) {
+  if (el("status")) el("status").textContent = message;
+}
+
+// ==========================================
+// 12 PREMIUM WEDDING COLLECTIONS
+// ==========================================
+
+const designs = [
+  ["01-royal-red.jpg", "Royal Mughal"],
+  ["02-floral-ivory.jpg", "Ivory Elegance"],
+  ["03-royal-blue.jpg", "Emerald Palace"],
+  ["04-rose-maroon.jpg", "Blush Romance"],
+  ["05-black-gold.jpg", "Midnight Gold"],
+  ["06-emerald-elephants.jpg", "Royal Sapphire"],
+  ["07-royal-mandap.jpg", "Temple Heritage"],
+  ["08-blush-floral.jpg", "Lavender Dream"],
+  ["09-purple-luxury.jpg", "Sunset Romance"],
+  ["10-sunset-mandap.jpg", "Royal Elephant"],
+  ["11-peacock-ivory.jpg", "Peacock Royale"],
+  ["12-red-rose.jpg", "Red Rose Luxury"]
+];
+
+// ==========================================
+// PREMIUM DESIGN GALLERY
+// ==========================================
+
+const grid = el("designGrid");
+
+if (grid) {
+  grid.innerHTML = "";
+
+  designs.forEach((item, index) => {
+    const card = document.createElement("article");
+    card.className = "designCard";
+
+    const art = document.createElement("div");
+    art.className = "cardArtwork tone" + (index + 1);
+    const words = document.createElement("div");
+    words.className = "artWords";
+    const label = document.createElement("small");
+    label.textContent = "SHUBH VIVAH STUDIO";
+    const names = document.createElement("strong");
+    names.textContent = "The Wedding";
+    const detail = document.createElement("span");
+    detail.textContent = item[1];
+    words.append(label, names, detail);
+    art.appendChild(words);
+
+    const info = document.createElement("div");
+    info.className = "designInfo";
+    const title = document.createElement("h3");
+    title.textContent = item[1];
+
+    const desc = document.createElement("p");
+    desc.textContent = "Exclusive luxury invitation concept";
+
+    const button = document.createElement("button");
+    button.className = "btn";
+    button.textContent = "PERSONALISE DESIGN";
+
+    button.onclick = () => {
+      selectedImage = item[0];
+      selectedName = item[1];
+
+      if (el("orderDesign")) {
+        el("orderDesign").value = selectedName;
+      }
+
+      if (el("create")) {
+        el("create").scrollIntoView({ behavior: "smooth" });
+      }
+
+      openPreview();
+    };
+
+    info.append(title, desc, button);
+    card.append(art, info);
+    grid.appendChild(card);
+  });
+}
+
+// ==========================================
+// PACKAGE SELECTION
+// ==========================================
+
+function selectPackage(name) {
+  if (el("package")) el("package").value = name;
+
+  if (el("order")) {
+    el("order").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+// ==========================================
+// LIVE INVITATION PERSONALISATION
+// ==========================================
+
+function updateCard() {
+  const bride = el("bride")?.value || "Bride";
+  const groom = el("groom")?.value || "Groom";
+  const date = el("date")?.value || "";
+
+  if (el("cardNames")) {
+    el("cardNames").textContent = bride + " ❤️ " + groom;
+  }
+
+  if (el("cardVenue")) {
+    el("cardVenue").textContent = el("venue")?.value || "";
+  }
+
+  if (el("cardMessage")) {
+    el("cardMessage").textContent = el("message")?.value || "";
+  }
+
+  if (el("cardDate")) {
+    el("cardDate").textContent = date
+      ? new Date(date + "T00:00:00").toLocaleDateString(
+          "en-IN",
+          { day: "numeric", month: "long", year: "numeric" }
+        )
+      : "Wedding Date";
+  }
+
+  updateCountdown();
+}
+
+["bride", "groom", "date", "venue", "message"].forEach(id => {
+  if (el(id)) {
+    el(id).addEventListener("input", updateCard);
+    el(id).addEventListener("change", updateCard);
+  }
+});
+
+// ==========================================
+// COUPLE PHOTO UPLOAD
+// ==========================================
+
+if (el("photo")) {
+  el("photo").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select a valid photo.");
+      return;
+    }
+
+    if (file.size > 8 * 1024 * 1024) {
+      alert("Photo must be smaller than 8 MB.");
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+      uploadedPhoto = e.target.result;
+
+      if (el("customerPhoto")) {
+        el("customerPhoto").src = uploadedPhoto;
+        el("customerPhoto").style.display = "block";
+      }
+
+      if (el("photoStatus")) {
+        el("photoStatus").textContent =
+          "Your couple photo has been uploaded successfully!";
+      }
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
+
+// ==========================================
+// INVITATION PREVIEW
+// ==========================================
+
+function openPreview() {
+  updateCard();
+
+  if (el("designImage")) {
+    el("designImage").src = selectedImage;
+  }
+
+  if (el("designName")) {
+    el("designName").textContent = selectedName;
+  }
+
+  if (el("previewModal")) {
+    el("previewModal").classList.add("open");
+  }
+
+  document.body.style.overflow = "hidden";
+}
+
+function closePreview() {
+  if (el("previewModal")) {
+    el("previewModal").classList.remove("open");
+  }
+
+  document.body.style.overflow = "";
+}
+
+// ==========================================
+// GOOGLE MAPS INTEGRATION
+// ==========================================
+
+function openMap() {
+  const venue = el("venue")?.value.trim();
+
+  if (!venue) {
+    alert("Please enter your wedding venue.");
+    return;
+  }
+
+  window.open(
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(venue),
+    "_blank"
+  );
+}
+
+// ==========================================
+// LIVE WEDDING COUNTDOWN
+// ==========================================
+
+function updateCountdown() {
+  const date = el("date")?.value;
+  const box = el("countdown");
+
+  if (!box || !date) return;
+
+  const target = new Date(date + "T00:00:00").getTime();
+  const distance = target - Date.now();
+
+  if (distance < 0) {
+    box.textContent = "❤️ The Wedding Day Has Arrived!";
+    return;
+  }
+
+  const days = Math.floor(distance / 86400000);
+  const hours = Math.floor(distance % 86400000 / 3600000);
+  const minutes = Math.floor(distance % 3600000 / 60000);
+  const seconds = Math.floor(distance % 60000 / 1000);
+
+  box.textContent =
+    "❤️ " + days + " Days | " +
+    hours + " Hours | " +
+    minutes + " Minutes | " +
+    seconds + " Seconds ❤️";
+}
+
+// ==========================================
+// CUSTOMER SIGNUP
+// ==========================================
+
+async function signup() {
+  const name = el("signupName")?.value.trim();
+  const email = el("signupEmail")?.value.trim();
+  const password = el("signupPassword")?.value;
+
+  if (!name || !email || !password) {
+    showStatus("Please complete all signup details.");
+    return;
+  }
+
+  if (password.length < 6) {
+    showStatus("Password must contain at least 6 characters.");
+    return;
+  }
+
+  showStatus("Creating your account...");
+
+  try {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: name }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      showStatus("Welcome to Shubh Vivah Studio!");
+      await loadDashboard();
+    } else {
+      showStatus(
+        "Account created! Please verify your email before login."
+      );
+    }
+  } catch (error) {
+    showStatus(error.message);
+  }
+}
+
+// ==========================================
+// CUSTOMER LOGIN
+// ==========================================
+
+async function login() {
+  const email = el("loginEmail")?.value.trim();
+  const password = el("loginPassword")?.value;
+
+  if (!email || !password) {
+    showStatus("Enter your email and password.");
+    return;
+  }
+
+  showStatus("Logging into your account...");
+
+  try {
+    const { error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    showStatus("Login successful!");
+    await loadDashboard();
+
+  } catch (error) {
+    showStatus(error.message);
+  }
+}
+
+// ==========================================
+// FORGOT PASSWORD
+// ==========================================
+
+async function resetPassword() {
+  const email = el("loginEmail")?.value.trim();
+
+  if (!email) {
+    showStatus("Please enter your registered email.");
+    return;
+  }
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
+  });
+
+  showStatus(
+    error ? error.message : "Password reset email sent. Check your inbox."
+  );
+}
+
+// ==========================================
+// CUSTOMER DASHBOARD
+// ==========================================
+
+async function loadDashboard() {
+  const { data, error } = await db.auth.getUser();
+
+  if (error || !data.user) {
+    el("dashboard")?.classList.add("hidden");
+    el("authPanel")?.classList.remove("hidden");
+    return;
+  }
+
+  const user = data.user;
+
+  el("authPanel")?.classList.add("hidden");
+  el("dashboard")?.classList.remove("hidden");
+
+  if (el("welcome")) {
+    el("welcome").textContent =
+      "Welcome, " + (user.user_metadata.full_name || user.email);
+  }
+
+  if (el("accountEmail")) {
+    el("accountEmail").textContent = user.email;
+  }
+
+  await Promise.all([
+    loadOrders(user.id),
+    loadInvitations(user.id)
+  ]);
+}
+
+// ==========================================
+// LOAD CUSTOMER ORDERS
+// ==========================================
+
+async function loadOrders(userId) {
+  const box = el("myOrders");
+
+  if (!box) return;
+
+  box.textContent = "Loading your orders...";
+
+  const { data, error } = await db
+    .from("orders")
+    .select("*")
+    .eq("customer_id", userId)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    box.textContent = "Unable to load orders. Please check database policies.";
+    return;
+  }
+
+  if (!data.length) {
+    box.textContent = "No orders yet. Start creating your invitation!";
+    return;
+  }
+
+  box.innerHTML = "";
+
+  data.forEach(order => {
+    const div = document.createElement("div");
+    div.className = "dashboardCard";
+
+    const title = document.createElement("h3");
+    title.textContent = order.package_name || "Wedding Order";
+
+    const detail = document.createElement("p");
+    detail.textContent =
+      "Order ID: " + order.id +
+      " | Design: " + (order.design || "Not selected");
+
+    div.append(title, detail);
+    box.appendChild(div);
+  });
+}
+
+// ==========================================
+// LOAD CUSTOMER INVITATIONS
+// ==========================================
+
+async function loadInvitations(userId) {
+  const box = el("myInvitations");
+
+  if (!box) return;
+
+  box.textContent = "Loading invitations...";
+
+  const { data, error } = await db
+    .from("invitations")
+    .select("*")
+    .eq("customer_id", userId);
+
+  if (error) {
+    box.textContent = "Unable to load invitations.";
+    return;
+  }
+
+  if (!data.length) {
+    box.textContent = "Your invitations will appear here.";
+    return;
+  }
+
+  box.innerHTML = "";
+
+  data.forEach(inv => {
+    const div = document.createElement("div");
+    div.className = "dashboardCard";
+
+    const title = document.createElement("h3");
+    title.textContent =
+      (inv.bride_name || "Bride") + " ❤️ " +
+      (inv.groom_name || "Groom");
+
+    const date = document.createElement("p");
+    date.textContent = "Wedding: " + (inv.event_date || "Not added");
+
+    div.append(title, date);
+    box.appendChild(div);
+  });
+}
+
+// ==========================================
+// CUSTOMER LOGOUT
+// ==========================================
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showStatus(error.message);
+    return;
+  }
+
+  el("dashboard")?.classList.add("hidden");
+  el("authPanel")?.classList.remove("hidden");
+
+  showStatus("You have logged out successfully.");
+}
+
+// ==========================================
+// PLACE AND SAVE CUSTOMER ORDER
+// ==========================================
+
+async function prepareOrder() {
+  const { data: userData } = await db.auth.getUser();
+
+  if (!userData.user) {
+    showStatus("Please login before placing an order.");
+
+    el("account")?.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+
+  const customer = el("customer")?.value.trim();
+  const mobile = el("mobile")?.value.trim();
+
+  if (!customer || !mobile) {
+    alert("Please enter your name and mobile number.");
+    return;
+  }
+
+  const order = {
+    customer_id: userData.user.id,
+    customer_name: customer,
+    mobile: mobile,
+    package_name: el("package")?.value,
+    design: selectedName,
+    bride_name: el("bride")?.value,
+    groom_name: el("groom")?.value,
+    wedding_date: el("date")?.value || null,
+    venue: el("venue")?.value,
+    requirements: el("requirements")?.value
+  };
+
+  showStatus("Submitting your wedding order...");
+
+  const { data, error } = await db
+    .from("orders")
+    .insert(order)
+    .select();
+
+  if (error) {
+    showStatus("Order could not be saved: " + error.message);
+    return;
+  }
+
+  const summary =
+    "SHUBH VIVAH STUDIO\n\n" +
+    "Customer: " + customer + "\n" +
+    "Mobile: " + mobile + "\n" +
+    "Package: " + order.package_name + "\n" +
+    "Design: " + selectedName + "\n" +
+    "Bride: " + order.bride_name + "\n" +
+    "Groom: " + order.groom_name + "\n" +
+    "Wedding Date: " + order.wedding_date + "\n" +
+    "Venue: " + order.venue + "\n" +
+    "Requirements: " + order.requirements;
+
+  if (el("orderText")) {
+    el("orderText").textContent = summary;
+  }
+
+  el("orderResult")?.classList.remove("hidden");
+
+  showStatus("Congratulations! Your order has been submitted.");
+
+  await loadOrders(userData.user.id);
+}
+
+// ==========================================
+// COPY ORDER DETAILS
+// ==========================================
+
+async function copyOrder() {
+  const text = el("orderText")?.textContent || "";
+
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Order details copied successfully!");
+  } catch (error) {
+    alert("Please copy the order details manually.");
+  }
+}
+
+// ==========================================
+// DOWNLOAD PREMIUM INVITATION PNG
+// ==========================================
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("Image unavailable"));
+
+    img.src = src;
+  });
+}
+
+function drawWrapped(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  const words = String(text || "").split(/\s+/);
+  let line = "";
+  let count = 0;
+
+  for (const word of words) {
+    const test = line + (line ? " " : "") + word;
+
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line, x, y);
+      line = word;
+      y += lineHeight;
+      count++;
+
+      if (count >= maxLines) return y;
+    } else {
+      line = test;
+    }
+  }
+
+  if (line) ctx.fillText(line, x, y);
+
+  return y + lineHeight;
+}
+
+async function downloadCard() {
+  const W = 1080;
+  const H = 1350;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+
+  const ctx = canvas.getContext("2d");
+
+  try {
+    const bg = await loadImage(selectedImage);
+
+    const scale = Math.max(W / bg.width, H / bg.height);
+
+    const iw = bg.width * scale;
+    const ih = bg.height * scale;
+
+    ctx.drawImage(bg, (W - iw) / 2, (H - ih) / 2, iw, ih);
+
+    ctx.fillStyle = "rgba(35,5,18,.55)";
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "#e4c06e";
+    ctx.lineWidth = 12;
+    ctx.strokeRect(30, 30, W - 60, H - 60);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffe8ae";
+    ctx.shadowColor = "#250714";
+    ctx.shadowBlur = 8;
+
+    ctx.font = "bold 32px Georgia";
+    ctx.fillText("TOGETHER WITH OUR FAMILIES", W / 2, 160);
+
+    ctx.font = "30px Georgia";
+    ctx.fillText("Joyfully invite you to celebrate", W / 2, 225);
+
+    let y = 390;
+
+    if (uploadedPhoto) {
+      const photo = await loadImage(uploadedPhoto);
+      const size = 190;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(W / 2, y, size / 2, 0, Math.PI * 2);
+      ctx.clip();
+
+      const s = Math.max(size / photo.width, size / photo.height);
+
+      ctx.drawImage(
+        photo,
+        (W - photo.width * s) / 2,
+        y - photo.height * s / 2,
+        photo.width * s,
+        photo.height * s
+      );
+
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(W / 2, y, size / 2 + 5, 0, Math.PI * 2);
+      ctx.strokeStyle = "#e9c66f";
+      ctx.lineWidth = 9;
+      ctx.stroke();
+
+      y += 145;
+    }
+
+    ctx.font = "bold 64px Georgia";
+
+    ctx.fillText(
+      (el("bride")?.value || "Bride") + " ❤️ " +
+      (el("groom")?.value || "Groom"),
+      W / 2,
+      y
+    );
+
+    ctx.font = "bold 29px Georgia";
+    ctx.fillText("THE WEDDING CELEBRATION", W / 2, y + 85);
+
+    const date = el("date")?.value;
+
+    ctx.font = "bold 48px Georgia";
+
+    ctx.fillText(
+      date
+        ? new Date(date + "T00:00:00").toLocaleDateString(
+            "en-IN",
+            { day: "numeric", month: "long", year: "numeric" }
+          )
+        : "Wedding Date",
+      W / 2,
+      y + 165
+    );
+
+    ctx.font = "34px Georgia";
+    ctx.fillText("Wedding Venue", W / 2, y + 240);
+
+    ctx.font = "32px Georgia";
+
+    drawWrapped(
+      ctx,
+      el("venue")?.value,
+      W / 2,
+      y + 295,
+      850,
+      44,
+      2
+    );
+
+    ctx.font = "28px Georgia";
+
+    drawWrapped(
+      ctx,
+      el("message")?.value,
+      W / 2,
+      y + 390,
+      850,
+      42,
+      3
+    );
+
+    ctx.font = "25px Georgia";
+
+    ctx.fillText(
+      "WE LOOK FORWARD TO CELEBRATING WITH YOU",
+      W / 2,
+      H - 110
+    );
+
+    const link = document.createElement("a");
+
+    link.download = "Shubh-Vivah-Invitation.png";
+    link.href = canvas.toDataURL("image/png");
+
+    link.click();
+
+  } catch (error) {
+    alert(
+      "Unable to download. Please check your selected design image."
+    );
+  }
+}
+
+// ==========================================
+// SHARE WEDDING INVITATION
+// ==========================================
+
+async function shareDetails() {
+  const text =
+    "❤️ Wedding Invitation ❤️\n\n" +
+    (el("bride")?.value || "") + " ❤️ " +
+    (el("groom")?.value || "") + "\n" +
+    (el("date")?.value || "") + "\n" +
+    (el("venue")?.value || "");
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "Wedding Invitation",
+        text: text
+      });
+    } catch (error) {}
+  } else {
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("Invitation details copied!");
+    } catch (error) {
+      alert(text);
+    }
+  }
+}
+
+// ==========================================
+// WHATSAPP CUSTOMER SUPPORT
+// ==========================================
+
+function contactWhatsApp() {
+  const cfg = window.SVS_CONFIG || {};
+  const number = String(cfg.whatsappNumber || "").replace(/\D/g, "");
+  const message = cfg.supportMessage || "Hello Shubh Vivah Studio! I need help.";
+  if (!number) { alert("WhatsApp number setup pending. Please contact us through Instagram until the owner adds the business number in config.js."); return; }
+  window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+}
+
+// ==========================================
+// RESTORE CUSTOMER SESSION
+// ==========================================
+
+async function checkSession() {
+  const { data } = await db.auth.getSession();
+
+  if (data.session) {
+    await loadDashboard();
+  }
+}
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" && session) {
+    setTimeout(() => loadDashboard(), 0);
+  }
+});
+
+// ==========================================
+// INITIALISE WEBSITE
+// ==========================================
+
+updateCard();
+checkSession();
+
+setInterval(updateCountdown, 1000);
+
+</script>
+</body>
+</html>
