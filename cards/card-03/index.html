@@ -8,6 +8,7 @@
   <title>Rahul &amp; Priya — A Garden of Forever</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
@@ -423,9 +424,8 @@
   </div>
     <script>
     "use strict";
-    const SUPABASE_URL = 'https://grrnhomwlcwpamgtyhvk.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM';
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const svsCfg = window.SVS_CONFIG || {};
+    const sb = window.supabase.createClient(svsCfg.supabaseUrl, svsCfg.supabasePublishableKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
 
     const ASSET_BASE = "https://id-preview--f7e3404f-5f34-4ab7-9e9a-476233a2f63e.lovable.app";
     const DEFAULT_PHOTOS = {
@@ -685,8 +685,8 @@
       const id = new URLSearchParams(window.location.search).get("id");
       if (id) {
         try {
-          const res = await sb.from("invitations").select("data").eq("id", id).single();
-          if (res.data && res.data.data) cfg = Object.assign({}, DEFAULT_CFG, res.data.data);
+          const res = await sb.rpc("get_public_invitation", { p_id: id });
+          if (res.data) cfg = Object.assign({}, DEFAULT_CFG, res.data);
         } catch (e) { console.warn("Supabase fetch skipped:", e); }
       }
       buildFiligree();

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Shubh Vivah Studio – Wedding Video Creator</title>
-<meta name="claude:search" content="Shubh Vivah Studio is a wedding invitation video creator. Pick one of twelve styled templates, edit names, date, venue, events, photos, music and timeline on a live 9:16 preview, drag text directly, and export a 1080x1920 H.264 MP4. Resembles Canva or a video editor for Indian wedding invites.">
+<meta name="claude:search" content="Shubh Vivah Studio is a wedding invitation video creator. Pick one of twelve styled templates, edit names, date, venue, events, photos and timeline on a live 9:16 preview, drag text directly, and export a 1080x1920 H.264 MP4. Resembles Canva or a video editor for Indian wedding invites.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Dancing+Script:wght@600&family=Great+Vibes&family=Italiana&family=Playfair+Display:wght@500&family=Tangerine:wght@700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js"></script>
@@ -73,7 +73,6 @@ label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}input:not([t
 <div class="tp" id="t-med">
 <label>Couple photo (names scene)</label><input type="file" accept="image/*" id="p0">
 <label>Closing photo</label><input type="file" accept="image/*" id="p1">
-<label>Background music (mp3/m4a/wav)</label><input type="file" accept="audio/*" id="mu"><small id="mn"></small>
 <label>Animation speed <span id="spv"></span></label><input type="range" id="sp" min="0.5" max="2" step="0.1">
 <label>Scene transition</label><select id="tr"><option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom">Zoom</option></select>
 <label>Custom background colour</label><div class="row"><input type="color" id="bgc" value="#5a0010"><button id="bgr">Use template background</button></div></div>
@@ -103,7 +102,7 @@ const nd=()=>{const d=new Date(Date.now()+90*864e5);return d.toISOString().slice
 const SCN={env:'Envelope',names:'Couple',date:'Save the Date',events:'Events',venue:'Venue',end:'Closing'};
 let S={tpl:0,a:'Aarohi',b:'Kabir',date:nd(),time:'19:00',v:'The Grand Palace',ad:'Lake Road, Udaipur, Rajasthan',
 ev:[{n:'Haldi',d:'',t:'10:00'},{n:'Mehendi',d:'',t:'16:00'},{n:'Sangeet',d:'',t:'20:00'},{n:'Wedding',d:'',t:'19:00'}],
-ph:['',''],mu:'',mun:'',sp:1,tr:'fade',bgc:'',ov:{},sc:Object.keys(SCN).map((k,i)=>({k,d:[5,6,5,7,5,6][i],on:true}))};
+ph:['',''],sp:1,tr:'fade',bgc:'',ov:{},sc:Object.keys(SCN).map((k,i)=>({k,d:[5,6,5,7,5,6][i],on:true}))};
 let H=[],hi=-1,t=0,playing=false,sel=null,cur=0,hits=[],drag=null,IM={},hold=0;
 const TPL=()=>TP[S.tpl];
 function img(src){if(!src)return null;if(!IM[src]){const i=new Image();i.src=src;IM[src]=i}return IM[src].complete&&IM[src].naturalWidth?IM[src]:null}
@@ -177,7 +176,7 @@ if(S.tr=='slide')c.translate(-q*200,0);else if(S.tr=='zoom'){c.translate(540,960
 SF[L.s.k](c,L.ls);c.restore();if(T.o=='cine'){c.fillStyle='#000';c.fillRect(0,0,1080,150);c.fillRect(0,1770,1080,150)}return L}
 /* ---------- state / history ---------- */
 function commit(){const j=JSON.stringify(S);if(H[hi]===j)return;H=H.slice(0,hi+1);H.push(j);if(H.length>40)H.shift();hi=H.length-1;btn()}
-function load(j){const m=S.mu;S=JSON.parse(j);S.mu=m;sync()}
+function load(j){S=JSON.parse(j);sync()}
 const btn=()=>{$('#un').disabled=hi<1;$('#re').disabled=hi>=H.length-1};
 $('#un').onclick=()=>{if(hi>0){hi--;load(H[hi]);btn()}};$('#re').onclick=()=>{if(hi<H.length-1){hi++;load(H[hi]);btn()}};
 /* ---------- UI ---------- */
@@ -196,9 +195,9 @@ $('#evl').onclick=e=>{const x=e.target.dataset.x;if(x!=null){S.ev.splice(x,1);co
 function tlr(){$('#tl').innerHTML=S.sc.map((s,i)=>`<div class="sc ${i==cur?'cur':''}"><b data-p="${i}" style="cursor:pointer">${SCN[s.k]}</b><br><input type="number" min="2" max="15" step="0.5" value="${s.d}" data-d="${i}"> s<br><button data-m="${i}" data-v="-1">←</button><button data-m="${i}" data-v="1">→</button> <input type="checkbox" ${s.on!==false?'checked':''} data-o="${i}"></div>`).join('')}
 $('#tl').onclick=e=>{const d=e.target.dataset;if(d.p!=null)prev(+d.p);if(d.m!=null){const i=+d.m,j=i+ +d.v;if(S.sc[j]){[S.sc[i],S.sc[j]]=[S.sc[j],S.sc[i]];commit();tlr()}}};
 $('#tl').onchange=e=>{const d=e.target.dataset;if(d.d!=null){S.sc[d.d].d=Math.max(2,Math.min(15,+e.target.value||5));commit()}if(d.o!=null){S.sc[d.o].on=e.target.checked;if(!act().length)S.sc[d.o].on=true;commit();tlr()}};
-function prev(i){const A=act();const s=S.sc[i];let a=0;for(const x of A){if(x===s)break;a+=x.d/S.sp}t=s.on===false?t:a+s.d/S.sp*.6;playing=false;$('#pl').textContent='▶';aud()}
+function prev(i){const A=act();const s=S.sc[i];let a=0;for(const x of A){if(x===s)break;a+=x.d/S.sp}t=s.on===false?t:a+s.d/S.sp*.6;playing=false;$('#pl').textContent='▶'}
 function sync(){$('#a').value=S.a;$('#b').value=S.b;$('#d').value=S.date;$('#tmv').value=S.time;$('#v').value=S.v;$('#ad').value=S.ad;$('#sp').value=S.sp;$('#spv').textContent=S.sp+'×';$('#tr').value=S.tr;$('#bgc').value=S.bgc||TPL().bg[0];
-document.querySelectorAll('.tc').forEach(e=>e.classList.toggle('on',+e.dataset.i==S.tpl));$('#mn').textContent=S.mun?'Selected: '+S.mun:'No music selected';evl();tlr();cd();selUI();btn();loadFonts()}
+document.querySelectorAll('.tc').forEach(e=>e.classList.toggle('on',+e.dataset.i==S.tpl));evl();tlr();cd();selUI();btn();loadFonts()}
 window.addEventListener('svs-owner-invitation',e=>{
   const d=e.detail&&e.detail.data;
   if(!d)return;
@@ -221,7 +220,7 @@ window.addEventListener('svs-owner-invitation',e=>{
     (d.bride&&d.bride.photo)||ph.garden||ph.couple||''
   ];
   if(e.detail.template==='royal-emerald')S.tpl=4;
-  S.bgc='';S.ov={};S.mu='';S.mun='';
+  S.bgc='';S.ov={};
   commit();sync();
   $('#st').textContent='Invitation '+e.detail.id+' loaded from Supabase. Review the preview, then download MP4.';
   tab('det');
@@ -230,9 +229,6 @@ $('#sp').oninput=e=>{S.sp=+e.target.value;$('#spv').textContent=S.sp+'×';commit
 $('#bgc').oninput=e=>{S.bgc=e.target.value;commit()};$('#bgr').onclick=()=>{S.bgc='';commit()};
 function shrink(file,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.85))};i.src=r.result};r.readAsDataURL(file)}
 [0,1].forEach(n=>$('#p'+n).onchange=e=>{const f=e.target.files[0];if(f)shrink(f,u=>{S.ph[n]=u;commit()})});
-let audEl=null,audBuf=null,audFile=null;
-$('#mu').onchange=e=>{const f=e.target.files[0];if(!f)return;audFile=f;S.mun=f.name;S.mu='1';if(audEl)audEl.pause();audEl=new Audio(URL.createObjectURL(f));audEl.loop=true;$('#mn').textContent='Selected: '+f.name};
-function aud(){if(!audEl)return;audEl.currentTime=t%(audEl.duration||1e9);playing?audEl.play().catch(()=>{}):audEl.pause()}
 /* style tab */
 function selUI(){const h=hits.find(x=>x.key==sel);$('#sl').textContent=sel?'Editing: '+sel:'Tap a text on the preview.';if(h){$('#ss').value=h.s;$('#sc2').value=/^#[0-9a-f]{6}$/i.test(h.col)?h.col:'#ffffff';$('#sf').value=(S.ov[sel]||{}).f||''}}
 const so=()=>sel&&(S.ov[sel]=S.ov[sel]||{});
@@ -244,32 +240,28 @@ cv.onpointerdown=e=>{const[x,y]=pt(e);const h=[...hits].reverse().find(h=>x>=h.x
 cv.onpointermove=e=>{if(!drag)return;const[x,y]=pt(e);const o=so();o.x=drag.ox+x-drag.x;o.y=drag.oy+y-drag.y};
 cv.onpointerup=()=>{if(drag){drag=null;commit()}};
 /* playback */
-$('#pl').onclick=()=>{if(t>=total()-.05)t=0;playing=!playing;$('#pl').textContent=playing?'❚❚':'▶';aud()};
-$('#sb').oninput=e=>{t=e.target.value/1000*total();aud()};
+$('#pl').onclick=()=>{if(t>=total()-.05)t=0;playing=!playing;$('#pl').textContent=playing?'❚❚':'▶'};
+$('#sb').oninput=e=>{t=e.target.value/1000*total()};
 let last=performance.now();
-function frame(n){const dt=(n-last)/1000;last=n;if(playing&&!hold){t+=dt;if(t>=total()){t=0;playing=false;$('#pl').textContent='▶';aud()}}
+function frame(n){const dt=(n-last)/1000;last=n;if(playing&&!hold){t+=dt;if(t>=total()){t=0;playing=false;$('#pl').textContent='▶'}}
 if(!hold){const L=draw(ctx,t);{const x=[...S.sc.keys()].filter(k=>S.sc[k].on!==false)[L.i];if(cur!==x){cur=x;tlr()}}
 $('#sb').value=t/total()*1000;const s=Math.floor(t);$('#tm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}requestAnimationFrame(frame)}
 function loadFonts(){return Promise.all([...new Set([...FONTS,...Object.values(S.ov).map(o=>o.f)])].filter(Boolean).map(f=>document.fonts.load(`40px "${f}"`)))}
-/* ---------- MP4 export (WebCodecs H.264 + AAC, mp4-muxer) ---------- */
+/* ---------- MP4 export (WebCodecs H.264, mp4-muxer) ---------- */
 $('#ex').onclick=async()=>{const st=$('#st'),pg=$('#prog');
 if(!window.VideoEncoder||!window.Mp4Muxer){st.textContent='This browser lacks WebCodecs. Use current Chrome or Edge on Android or desktop.';return}
 const W=1080,H2=1920,FPS=30,T=total(),N=Math.ceil(T*FPS);
 const cfg={codec:'avc1.640028',width:W,height:H2,bitrate:8e6,framerate:FPS};
 try{const sp=await VideoEncoder.isConfigSupported(cfg);if(!sp.supported){st.textContent='H.264 1080x1920 encoding is not supported on this device.';return}}catch(e){st.textContent='Encoder check failed: '+e.message;return}
-hold=1;playing=false;$('#pl').textContent='▶';if(audEl)audEl.pause();$('#ex').disabled=true;pg.style.display='block';pg.value=0;
+hold=1;playing=false;$('#pl').textContent='▶';$('#ex').disabled=true;pg.style.display='block';pg.value=0;
 try{await loadFonts();
-let ab=null,note='',useA=!!audFile;if(useA){try{useA=!!window.AudioEncoder&&(await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:44100,numberOfChannels:2,bitrate:128000})).supported}catch(e){useA=false}if(!useA)note=' Music was NOT included: this device cannot encode AAC audio.'}if(useA){st.textContent='Decoding audio…';const ac=new AudioContext(),raw=await ac.decodeAudioData(await audFile.arrayBuffer()),oc=new OfflineAudioContext(2,Math.ceil(44100*T),44100),src=oc.createBufferSource();src.buffer=raw;src.loop=true;src.connect(oc.destination);src.start();ab=await oc.startRendering()}
-const mo={target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H2},fastStart:'in-memory'};if(ab)mo.audio={codec:'aac',numberOfChannels:2,sampleRate:44100};
+const mo={target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H2},fastStart:'in-memory'};
 const mx=new Mp4Muxer.Muxer(mo);let err=null;
 const ve=new VideoEncoder({output:(c,m)=>mx.addVideoChunk(c,m),error:e=>err=e});ve.configure(cfg);
 const oc2=document.createElement('canvas');oc2.width=W;oc2.height=H2;const x=oc2.getContext('2d');
 for(let i=0;i<N;i++){if(err)throw err;draw(x,i/FPS);const f=new VideoFrame(oc2,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});ve.encode(f,{keyFrame:i%60==0});f.close();
-while(ve.encodeQueueSize>8)await new Promise(r=>setTimeout(r,5));if(i%10==0){pg.value=i/N*(ab?85:100);st.textContent=`Rendering frame ${i}/${N}`;await new Promise(r=>setTimeout(r))}}
+while(ve.encodeQueueSize>8)await new Promise(r=>setTimeout(r,5));if(i%10==0){pg.value=i/N*100;st.textContent=`Rendering frame ${i}/${N}`;await new Promise(r=>setTimeout(r))}}
 await ve.flush();
-if(ab){st.textContent='Encoding audio…';const ae=new AudioEncoder({output:(c,m)=>mx.addAudioChunk(c,m),error:e=>err=e});ae.configure({codec:'mp4a.40.2',sampleRate:44100,numberOfChannels:2,bitrate:128000});
-const ch0=ab.getChannelData(0),ch1=ab.getChannelData(1),B=4096;for(let o=0;o<ab.length;o+=B){const n=Math.min(B,ab.length-o),d=new Float32Array(n*2);d.set(ch0.subarray(o,o+n),0);d.set(ch1.subarray(o,o+n),n);const a=new AudioData({format:'f32-planar',sampleRate:44100,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(o/44100*1e6),data:d});ae.encode(a);a.close();if(ae.encodeQueueSize>20)await new Promise(r=>setTimeout(r,5))}
-await ae.flush();pg.value=95}
 if(err)throw err;mx.finalize();const blob=new Blob([mx.target.buffer],{type:'video/mp4'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(S.a+'-weds-'+S.b+'.mp4').replace(/\s+/g,'-');document.body.appendChild(a);a.click();a.remove();pg.value=100;st.textContent=`Done: ${(blob.size/1048576).toFixed(1)} MB MP4, 1080×1920, 30 fps.`+note}
 catch(e){st.textContent='Export failed: '+(e.message||e)}
 hold=0;$('#ex').disabled=false};
@@ -277,7 +269,7 @@ hold=0;$('#ex').disabled=false};
 const PK='svs_projects',gp=()=>{try{return JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){return{}}};
 function pls(){const p=gp();$('#pls').innerHTML=Object.keys(p).map(n=>`<div class="row" style="margin-top:6px"><b style="flex:1">${esc(n)}</b><button data-o="${esc(n)}">Open</button><button data-r="${esc(n)}">Delete</button></div>`).join('')||'<small>No saved projects yet.</small>'}
 $('#psv').onclick=()=>{const n=$('#pn').value.trim()||S.a+' & '+S.b,p=gp();p[n]=JSON.stringify(S);try{localStorage.setItem(PK,JSON.stringify(p));$('#st').textContent='Saved “'+n+'”.'}catch(e){$('#st').textContent='Save failed: browser storage is full. Remove a project or use smaller photos.'}pls()};
-$('#pls').onclick=e=>{const p=gp(),d=e.target.dataset;if(d.o){S=JSON.parse(p[d.o]);S.mu='';S.mun='';commit();sync()}if(d.r){delete p[d.r];localStorage.setItem(PK,JSON.stringify(p));pls()}};
+$('#pls').onclick=e=>{const p=gp(),d=e.target.dataset;if(d.o){S=JSON.parse(p[d.o]);commit();sync()}if(d.r){delete p[d.r];localStorage.setItem(PK,JSON.stringify(p));pls()}};
 const mapq=()=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(S.v+' '+S.ad);
 $('#mp').onclick=()=>window.open(mapq(),'_blank');
 $('#wa').onclick=()=>{const D=dstr(S.date),m=`🙏 ${S.a} & ${S.b} are getting married${D?' on '+D.getDate()+' '+MO[D.getMonth()]+' '+D.getFullYear():''} at ${tstr(S.time)}.\n📍 ${S.v}, ${S.ad}\n${mapq()}\nYour presence will make our day special.`;window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')};
