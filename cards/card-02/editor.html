@@ -115,6 +115,7 @@
       color: var(--gold-light);
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <div class="wrap">
@@ -157,7 +158,7 @@
       <div class="grid-2" style="margin-top:12px;">
         <div>
           <label for="mantraText">Top Mantra / Blessing</label>
-          <input id="mantraText" type="text" placeholder="॥ श्री गणेशाय नमः ॥" />
+                    <input id="mantraText" type="text" placeholder="॥ श्री गणेशाय नमः ॥" />
         </div>
         <div>
           <label for="defaultTheme">Default Theme</label>
@@ -227,6 +228,7 @@
       <div class="row" style="margin-top:10px;">
         <button id="saveBtn" type="button" class="btn">Save &amp; Publish to Supabase</button>
         <button id="copyGuestBtn" type="button" class="btn btn-ghost">Copy Guest Link</button>
+        <button id="adminVideoBtn" type="button" class="btn" style="display:none;background:#14734a;color:#fff;border:1px solid #d9b879;">⬇ Download Reel Video (Owner Only)</button>
       </div>
       <div style="margin-top:12px;">
         <label>Customer Guest Link (No Edit Controls)</label>
@@ -243,6 +245,32 @@
         SUPABASE_URL: "https://grrnhomwlcwpamgtyhvk.supabase.co",
         SUPABASE_PUBLISHABLE_KEY: "sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM"
       };
+      const sb = window.supabase.createClient(SUPABASE_CONFIG.SUPABASE_URL, SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY);
+    // Shubh Vivah Studio: editor access requires a verified customer session.
+    window.SVS_USER = null;
+    async function svsRefreshAdminVideoButton(user) {
+      const btn = document.getElementById("adminVideoBtn");
+      if (!btn) return;
+      btn.style.display = "none";
+      if (!user) return;
+      try {
+        const { data: profile, error } = await sb.from("profiles").select("role").eq("id", user.id).maybeSingle();
+        if (!error && profile && profile.role === "admin") btn.style.display = "inline-flex";
+      } catch (_) { btn.style.display = "none"; }
+    }
+    function svsEditorAuth() {
+      if (document.getElementById('svsEditorAuth')) return;
+      const wrap=document.createElement('div'); wrap.id='svsEditorAuth';
+      wrap.style.cssText='position:fixed;inset:0;z-index:999999;background:rgba(10,4,8,.96);display:grid;place-items:center;padding:18px;font-family:Arial,sans-serif';
+      wrap.innerHTML='<div style="width:min(420px,100%);background:#24121b;border:1px solid #c7a45b;border-radius:18px;padding:24px;color:#fff"><h2 style="color:#f2d99a;margin:0 0 8px">Customer Login Required</h2><p style="font-size:13px;line-height:1.5;color:#ddd;margin:0 0 16px">Apne Shubh Vivah Studio account se login karein. Aapki invitation private rahegi.</p><input id="svsAuthEmail" type="email" placeholder="Email address" autocomplete="email" style="box-sizing:border-box;width:100%;padding:13px;margin:6px 0;background:#120910;color:white;border:1px solid #92734a;border-radius:8px"><input id="svsAuthPass" type="password" placeholder="Password (minimum 6 characters)" autocomplete="current-password" style="box-sizing:border-box;width:100%;padding:13px;margin:6px 0;background:#120910;color:white;border:1px solid #92734a;border-radius:8px"><div style="display:flex;gap:8px;margin-top:12px"><button id="svsLogin" style="flex:1;padding:12px;background:#d8b66c;border:0;border-radius:8px;font-weight:bold">Login</button><button id="svsSignup" style="flex:1;padding:12px;background:transparent;color:#f2d99a;border:1px solid #d8b66c;border-radius:8px">Create account</button></div><p id="svsAuthMsg" style="font-size:12px;color:#f4d58b;line-height:1.5"></p><a href="../../saved.html" style="color:#e9d39f;font-size:12px">Open Customer Portal</a></div>';
+      document.body.appendChild(wrap);
+      const msg=wrap.querySelector('#svsAuthMsg');
+      async function finish(mode){const email=wrap.querySelector('#svsAuthEmail').value.trim();const password=wrap.querySelector('#svsAuthPass').value;if(!email||!password){msg.textContent='Email aur password bharein.';return;}msg.textContent='Please wait...';let result=mode==='login'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});if(result.error){msg.textContent=result.error.message;return;}if(!result.data.session){msg.textContent='Account created. Email confirmation ke baad login karein.';return;}window.SVS_USER=result.data.user;wrap.remove();}
+      wrap.querySelector('#svsLogin').onclick=()=>finish('login');wrap.querySelector('#svsSignup').onclick=()=>finish('signup');
+    }
+    (async function(){const {data}=await sb.auth.getSession();if(data.session){window.SVS_USER=data.session.user;await svsRefreshAdminVideoButton(window.SVS_USER);}else{svsEditorAuth();}})();
+    sb.auth.onAuthStateChange((_event,session)=>{window.SVS_USER=session?.user||null;svsRefreshAdminVideoButton(window.SVS_USER);});
+
 
       const DEFAULTS = {
         id: "aarav-priya",
@@ -290,7 +318,7 @@
       function setStatus(msg, isErr) {
         const box = $("statusBox");
         box.textContent = msg;
-        box.className = "status show " + (isErr ? "err" : "ok");
+                box.className = "status show " + (isErr ? "err" : "ok");
       }
 
       function fileToCompressedDataUrl(file, maxSide, quality) {
@@ -450,7 +478,7 @@
             startISO: base.startISO,
             endISO: base.endISO,
             venue: card.querySelector('[data-f="venue"]').value.trim() || base.venue,
-            dress: card.querySelector('[data-f="dress"]').value.trim() || base.dress,
+                        dress: card.querySelector('[data-f="dress"]').value.trim() || base.dress,
             swatch: card.querySelector('[data-f="swatch"]').value.trim() || base.swatch,
             img: card.querySelector('[data-f="img"]').value.trim() || base.img,
             map: card.querySelector('[data-f="map"]').value.trim() || base.map
@@ -488,15 +516,10 @@
         const id = slugify($("invId").value);
         $("loadBtn").disabled = true;
         try {
-          const res = await fetch(`${SUPABASE_CONFIG.SUPABASE_URL}/rest/v1/invitations?id=eq.${encodeURIComponent(id)}&select=data`, {
-            headers: {
-              apikey: SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY,
-              Authorization: `Bearer ${SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY}`
-            }
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const rows = await res.json();
-          if (!rows || !rows[0] || !rows[0].data) throw new Error("Not found");
+          if (!window.SVS_USER) throw new Error("Please login first");
+          const { data: row, error } = await sb.from("invitations").select("data").eq("id", id).single();
+          if (error || !row) throw error || new Error("Not found");
+          const rows = [row];
           fillForm({ id, ...rows[0].data });
           setStatus(`Loaded "${id}" from Supabase.`, false);
         } catch (_) {
@@ -508,27 +531,21 @@
 
       async function saveToSupabase() {
         const payload = collectPayload();
+        if (!window.SVS_USER) { setStatus("Please login first.", true); return; }
+        if (!payload.id || payload.id === DEFAULTS.id) payload.id = "svs-" + Math.random().toString(36).slice(2, 9);
+        $("invId").value = payload.id;
         $("saveBtn").disabled = true;
         $("saveBtn").textContent = "Saving…";
         try {
-          const res = await fetch(`${SUPABASE_CONFIG.SUPABASE_URL}/rest/v1/invitations?on_conflict=id`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Prefer: "resolution=merge-duplicates,return=minimal",
-              apikey: SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY,
-              Authorization: `Bearer ${SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY}`
-            },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) {
-            const txt = await res.text().catch(() => "");
-            throw new Error(txt || `HTTP ${res.status}`);
-          }
+          if (!window.SVS_USER) throw new Error("Please login first");
+          const { error } = await sb.from("invitations").upsert({ ...payload, user_id: window.SVS_USER.id });
+          if (error) throw error;
           refreshGuestLink();
           setStatus(`Saved "${payload.id}"! Customer ko neeche diya gaya guest link bhej sakte ho.`, false);
+          return true;
         } catch (_) {
           setStatus("Save fail hua. Photos thodi zyada badi ho sakti hain ya RLS policy check karo.", true);
+          return false;
         } finally {
           $("saveBtn").disabled = false;
           $("saveBtn").textContent = "Save & Publish to Supabase";
@@ -572,6 +589,30 @@
       $("invId").addEventListener("input", refreshGuestLink);
       $("loadBtn").addEventListener("click", loadFromSupabase);
       $("saveBtn").addEventListener("click", saveToSupabase);
+      $("adminVideoBtn").addEventListener("click", async () => {
+        const { data: sessionData } = await sb.auth.getSession();
+        const user = sessionData.session && sessionData.session.user;
+        if (!user) { setStatus("Owner login required.", true); return; }
+        const { data: profile, error: profileError } = await sb.from("profiles").select("role").eq("id", user.id).maybeSingle();
+        if (profileError || !profile || profile.role !== "admin") { setStatus("Ye feature sirf Owner/Admin ke liye hai.", true); $("adminVideoBtn").style.display = "none"; return; }
+        const saved = await saveToSupabase();
+        if (!saved) return;
+        const d = collectPayload().data;
+        const firstFunction = Array.isArray(d.functions) ? d.functions[0] : null;
+        const videoData = {
+          brideName: d.bride && d.bride.name || "Bride",
+          groomName: d.groom && d.groom.name || "Groom",
+          weddingDate: d.weddingDateISO || "",
+          weddingTime: (d.weddingDateISO || "").slice(11, 16),
+          venue: firstFunction && firstFunction.venue || d.cityLabel || "",
+          address: d.cityLabel || "",
+          message: d.mantra || "",
+          couplePhotos: [d.bride && d.bride.photo || "", d.groom && d.groom.photo || ""].filter(Boolean),
+          events: (d.functions || []).map(ev => ({ name: ev.name, date: ev.date, time: ev.startISO ? ev.startISO.slice(11,16) : "18:00", venue: ev.venue, map: ev.map }))
+        };
+        sessionStorage.setItem("svs_admin_invitation", JSON.stringify({ id: $("invId").value, template: "royal-emerald", data: videoData }));
+        window.location.href = "../../index%20(3).html";
+      });
       $("copyGuestBtn").addEventListener("click", async () => {
         const url = $("guestLinkBox").textContent;
         try { await navigator.clipboard.writeText(url); setStatus("Guest link copied!", false); }
@@ -587,5 +628,6 @@
       }
     })();
   </script>
+<a href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20need%20help" target="_blank" rel="noopener" style="position:fixed;right:14px;bottom:14px;z-index:9999;background:#168b50;color:white;padding:11px 15px;border-radius:25px;text-decoration:none;font:600 13px Arial,sans-serif">WhatsApp Support</a>
 </body>
 </html>
