@@ -6,6 +6,7 @@
 <title>Shubh Vivah Studio - Card 01 Editor</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../config.js"></script>
 <style>
 body{font-family:Arial,sans-serif;background:#100306;color:#fff8e8}
 .card{background:linear-gradient(145deg,#2d060a,#1a0305);border:1px solid #80652a;border-radius:16px;padding:18px;margin-bottom:16px}
@@ -112,9 +113,8 @@ button,.btn{padding:11px 14px;border-radius:9px;background:#d4af37;color:#210509
 <button class="secondary" style="width:100%;margin-top:10px" onclick="copyGuestLink()">COPY GUEST LINK</button>
 </div>
 <script>
-const SUPABASE_URL='https://grrnhomwlcwpamgtyhvk.supabase.co';
-const SUPABASE_KEY='sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const svsCfg=window.SVS_CONFIG||{};
+const sb=window.supabase.createClient(svsCfg.supabaseUrl,svsCfg.supabasePublishableKey);
 
 let currentUser=null;
 
