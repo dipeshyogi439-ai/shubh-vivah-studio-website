@@ -197,7 +197,8 @@
       const id = $("edId").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
       if (!id) return msg("Pehle Invitation ID daalo.");
       msg("Loading...");
-      const res = await sb.from("invitations").select("data").eq("id", id).single();
+      if (!window.SVS_USER) return msg("Please login first.");
+      const res = await sb.from("invitations").select("data").eq("id", id).eq("user_id", window.SVS_USER.id).single();
             if (res.data && res.data.data) { cfg = Object.assign(cfg, res.data.data); fillForm(); syncViewBtn(id); msg("Loaded from Supabase!"); }
       else msg("Ye ID nahi mili. Naya save kar sakte ho.");
     }
