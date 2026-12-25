@@ -234,7 +234,7 @@
   </main>
     <script>
     var svsCfg = window.SVS_CONFIG || {};
-    var sb = window.supabase.createClient(svsCfg.supabaseUrl, svsCfg.supabasePublishableKey);
+    var sb = window.supabase.createClient(svsCfg.supabaseUrl, svsCfg.supabasePublishableKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
 
     function makeSvgPortrait(label) {
       var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='480' viewBox='0 0 360 480'><rect width='360' height='480' fill='#260407'/><circle cx='180' cy='180' r='70' fill='#d4af37' fill-opacity='0.22' stroke='#d4af37' stroke-width='2'/><path d='M90 420 C90 310 270 310 270 420' fill='#d4af37' fill-opacity='0.18' stroke='#d4af37' stroke-width='2'/><text x='180' y='455' fill='#f3e5ab' font-family='serif' font-size='20' text-anchor='middle'>" + label + "</text></svg>";
