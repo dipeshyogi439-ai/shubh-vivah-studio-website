@@ -1,5 +1,3 @@
-# shubh-vivah-studio-website
-Premium Digital Wedding Invitation Website
 # Shubh Vivah Studio — secure project bundle
 
 This bundle preserves the showroom homepage, all three invitation cards and separate editors, guest pages, customer portal, admin page, video studio page, and supplied image assets.
