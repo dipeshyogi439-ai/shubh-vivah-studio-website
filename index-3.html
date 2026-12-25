@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14080e">
+<title>Shubh Vivah Studio | Luxury Digital Wedding Invitations</title>
+<meta name="description" content="Create unforgettable luxury digital wedding invitations with Shubh Vivah Studio. Explore royal wedding invitation designs.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#14080e;
+  --panel:#201017;
+  --panel2:#2b151f;
+  --gold:#dfb96e;
+  --gold2:#f5dfa9;
+  --cream:#fbf3e6;
+  --muted:#c4b3ab;
+  --line:rgba(223,185,110,.26);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'DM Sans',sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(ellipse 85% 45% at 50% 0%,rgba(110,28,48,.34),transparent 65%),var(--bg);
+  color:var(--cream);
+  font-family:var(--sans);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+
+.announcement{
+  background:linear-gradient(90deg,#1d0d14,#331823,#1d0d14);
+  color:var(--gold2);
+  text-align:center;
+  padding:9px 12px;
+  font-size:10px;
+  letter-spacing:2.4px;
+  text-transform:uppercase;
+  border-bottom:1px solid rgba(223,185,110,.14);
+}
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(20,8,14,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;
+  display:grid;place-items:center;color:var(--gold2);font-family:var(--serif);font-size:25px;
+  box-shadow:0 0 18px rgba(223,185,110,.16);
+}
+.brand-name{display:block;font-family:var(--serif);font-size:23px;line-height:1.05;color:var(--gold2)}
+.brand-sub{display:block;font-size:9px;letter-spacing:2.8px;color:var(--muted);text-transform:uppercase}
+
+.nav-links{display:flex;align-items:center;gap:25px;font-size:12px;color:#eadfd8}
+.nav-links a:hover{color:var(--gold2)}
+
+.nav-cta,.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--gold);padding:12px 20px;color:#190c11;
+  background:linear-gradient(135deg,var(--gold2),var(--gold) 58%,#b38832);
+  font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  cursor:pointer;transition:.25s;border-radius:3px;
+}
+.nav-cta:hover,.btn:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 12px;font-size:20px}
+
+.hero{
+  position:relative;overflow:hidden;padding:106px 0 90px;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,#542230 0%,#26111b 50%,#14080e 80%);
+}
+.hero:before,.hero:after{
+  content:"";position:absolute;width:270px;height:270px;
+  border:1px solid rgba(223,185,110,.14);border-radius:50%;top:70px;
+}
+.hero:before{left:-165px}.hero:after{right:-165px}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:var(--serif);font-size:clamp(48px,8vw,88px);font-weight:500;line-height:.98;max-width:850px;margin:0 auto 22px}
+.hero h1 em{color:var(--gold2);font-style:italic;font-weight:400}
+.hero p{max-width:590px;margin:0 auto 30px;color:#d9cac3;font-size:14px}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn-outline{background:rgba(223,185,110,.05);color:var(--gold2)}
+.hero-note{margin-top:42px;color:#c2aea6;font-size:10px;letter-spacing:2.2px;text-transform:uppercase}
+
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#1b0e15}
+.trust-inner{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0;text-align:center}
+.trust-item{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#dccbc2}
+.trust-item strong{display:block;color:var(--gold2);font-size:12px;margin-bottom:3px}
+
+section{padding:88px 0}
+.section-head{text-align:center;max-width:650px;margin:0 auto 44px}
+.kicker{color:var(--gold);font-size:10px;letter-spacing:3.2px;text-transform:uppercase}
+.section-head h2{font:500 clamp(36px,5vw,54px)/1.05 var(--serif);margin:10px 0;color:var(--cream)}
+.section-head p{font-size:13px;color:var(--muted)}
+  .design-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.design-card{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:.28s;
+  box-shadow:0 20px 45px rgba(0,0,0,.35);
+}
+.design-card:hover{transform:translateY(-5px);border-color:rgba(245,223,169,.65)}
+.design-visual{height:280px;position:relative;display:grid;place-items:center;overflow:hidden}
+.design-visual:before,.design-visual:after{content:"";position:absolute;border:1px solid rgba(229,194,132,.52)}
+.design-visual:before{inset:15px}
+.design-visual:after{inset:23px;border-color:rgba(229,194,132,.22)}
+.design-visual.rose{background:linear-gradient(135deg,#722534,#220c15)}
+.design-visual.emerald{background:linear-gradient(135deg,#174b3b,#091f19)}
+.design-visual.ivory{background:linear-gradient(135deg,#6f5848,#261a14)}
+.edition-tag{
+  position:absolute;top:30px;right:30px;z-index:2;font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold2);background:rgba(20,8,14,.72);
+  border:1px solid var(--line);padding:4px 9px;
+}
+
+.visual-copy{position:relative;z-index:1;text-align:center;padding:25px}
+.visual-copy small{display:block;color:var(--gold2);font-size:9px;letter-spacing:3px;text-transform:uppercase}
+.visual-copy strong{display:block;font:500 42px/.95 var(--serif);color:#f8e3b7;margin:13px 0}
+.visual-copy span{font:italic 15px var(--serif);color:#ead9c6}
+
+.design-info{padding:22px;display:flex;flex-direction:column;gap:16px}
+.design-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.design-info h3{font:600 26px/1.05 var(--serif);color:var(--gold2)}
+.design-info p{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.action-view,.action-edit{
+  display:inline-flex;align-items:center;justify-content:center;padding:11px 12px;
+  font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  border-radius:3px;transition:.25s;
+}
+.action-view{border:1px solid var(--gold);color:var(--gold2);background:transparent}
+.action-view:hover{background:rgba(223,185,110,.14)}
+.action-edit{
+  border:1px solid var(--gold2);color:#180b10;
+  background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#b58931);
+  box-shadow:0 8px 18px rgba(223,185,110,.18);
+}
+.action-edit:hover{filter:brightness(1.07)}
+
+.package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.package-card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:28px 23px}
+.package-card.featured{border-color:var(--gold);background:linear-gradient(160deg,#39212c,#201017)}
+.package-label{font-size:9px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold)}
+.package-card h3{font:500 37px var(--serif);color:var(--gold2);margin:8px 0}
+.package-card p{font-size:12px;color:var(--muted);min-height:58px}
+.package-card ul{list-style:none;margin:20px 0 25px}
+.package-card li{font-size:11.5px;color:#e5d8d0;padding:8px 0;border-bottom:1px solid rgba(223,185,110,.12)}
+.package-card li:before{content:"✦";color:var(--gold);margin-right:9px}
+.package-card .btn{width:100%}
+
+.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step-card{padding:26px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.step-card span{font:500 36px var(--serif);color:var(--gold)}
+.step-card h3{font:600 24px var(--serif);color:var(--gold2);margin:8px 0}
+.step-card p{font-size:12px;color:var(--muted)}
+
+.contact{background:radial-gradient(ellipse at center,#4d212d,#190c12 70%);text-align:center}
+.contact h2{font:500 clamp(38px,6vw,56px)/1.05 var(--serif);margin:12px 0;color:var(--gold2)}
+.contact p{font-size:13px;color:#d7c7c0;max-width:540px;margin:0 auto 25px}
+
+footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-brand{font:500 25px var(--serif);color:var(--gold2)}
+.footer-copy{font-size:10.5px;color:var(--muted)}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#dcd0c9}
+.footer-links a:hover{color:var(--gold2)}
+
+#toast{
+  position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);
+  background:var(--gold);color:#160b10;padding:12px 20px;font-size:12px;
+  z-index:100;opacity:0;visibility:hidden;transition:.25s;
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media(max-width:760px){
+  .nav{min-height:68px}.nav-cta{display:none}.menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:68px;left:0;right:0;
+    background:#1b0e14;padding:18px 25px;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:17px;
+  }
+  .nav-links.open{display:flex}
+  .hero{padding:80px 0 68px}
+  .trust-inner{grid-template-columns:1fr;gap:16px}
+  .design-grid{grid-template-columns:1fr}.design-visual{height:240px}
+  .package-grid,.steps-grid{grid-template-columns:1fr}
+  section{padding:65px 0}.package-card p{min-height:0}
+  .footer-inner{justify-content:center;text-align:center}.footer-links{justify-content:center}
+}
+
+#svsWhatsAppFloat{position:fixed;right:18px;bottom:18px;z-index:9999;background:#168b50;color:#fff;padding:13px 18px;border-radius:999px;font:600 13px Arial,sans-serif;box-shadow:0 6px 22px #0006}
+#svsWhatsAppFloat:hover{filter:brightness(1.08)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<div class="announcement">
+  Bespoke Royal Digital Invitations · Signature Atelier Editions
+</div>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <span class="brand-mark">शु</span>
+      <span>
+        <span class="brand-name">Shubh Vivah Studio</span>
+        <span class="brand-sub">Luxury Digital Invitations</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#designs">Invitations</a>
+      <a href="#packages">Packages</a>
+      <a href="#how">How It Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#designs">Explore Designs</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" type="button">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="eyebrow">Private Bridal Atelier</div>
+    <h1>Your Wedding Story,<br><em>Beautifully Invited.</em></h1>
+    <p>Discover royal, couture digital wedding invitations with dedicated per-card studios, crafted to make your announcement unforgettable.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#designs">Explore Invitations</a>
+      <a class="btn btn-outline" href="#how">How It Works</a>
+    </div>
+    <div class="hero-note">Made with elegance · Shared with love · Remembered forever</div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="container trust-inner">
+    <div class="trust-item"><strong>Private Card Studios</strong>Separate editor per design</div>
+    <div class="trust-item"><strong>Personalised Details</strong>Your story, your way</div>
+    <div class="trust-item"><strong>Easy to Share</strong>Instant WhatsApp &amp; mobile ready</div>
+  </div>
+</div>
+
+<section id="designs">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">The Signature Collection</div>
+      <h2>Invitations Made to Impress</h2>
+      <p>Preview any edition or open its dedicated personal editor to customize details.</p>
+    </div>
+
+    <div class="design-grid">
+      <article class="design-card">
+        <div class="design-visual rose">
+          <span class="edition-tag">Edition 01</span>
+          <div class="visual-copy">
+            <small>A Royal Celebration</small>
+            <strong>Forever<br>Begins</strong>
+            <span>With love &amp; blessings</span>
+          </div>
+        </div>
+        <div class="design-info">
+          <div class="design-meta">
+            <div>
+              <h3>Royal Red</h3>
+              <p>Classic royal wedding experience</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="action-view" href="cards/card-01/index.html">View Card ↗</a>
+            <a class="action-edit" href="cards/card-01/editor.html">Edit Card ✎</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="design-card">
+        <div class="design-visual emerald">
+          <span class="edition-tag">Edition 02</span>
+          <div class="visual-copy">
+            <small>Our Wedding Invitation</small>
+            <strong>A Royal<br>Promise</strong>
+            <span>Two hearts, one journey</span>
+          </div>
+        </div>
+        <div class="design-info">
+          <div class="design-meta">
+            <div>
+              <h3>Royal Emerald</h3>
+              <p>Elegant palace-inspired invitation</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="action-view" href="cards/card-02/index.html">View Card ↗</a>
+            <a class="action-edit" href="cards/card-02/editor.html">Edit Card ✎</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="design-card">
+        <div class="design-visual ivory">
+          <span class="edition-tag">Edition 03</span>
+          <div class="visual-copy">
+            <small>A Garden of Forever</small>
+            <strong>Ivory<br>Couture</strong>
+            <span>Gatefold seal &amp; garden theme</span>
+          </div>
+        </div>
+        <div class="design-info">
+          <div class="design-meta">
+            <div>
+              <h3>A Garden of Forever</h3>
+              <p>Luxury ivory &amp; rose gatefold card</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="action-view" href="cards/card-03/index.html">View Card ↗</a>
+            <a class="action-edit" href="cards/card-03/editor.html">Edit Card ✎</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="packages" style="background:#1b0e14;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Choose Your Experience</div>
+      <h2>A Package for Every Celebration</h2>
+      <p>Choose a package for any of our three invitation designs: Royal Red (Card 01), Royal Emerald (Card 02), or Ivory Couture (Card 03). Package features can be paired with any of our three invitation designs. Contact us on WhatsApp for personalised pricing.</p>
+    </div>
+
+    <div class="package-grid">
+      <article class="package-card">
+        <div class="package-label">The Essential</div>
+        <h3>Classic</h3>
+        <p>Elegant digital invitation for a refined announcement.</p>
+        <ul>
+          <li>Personalised wedding details</li>
+          <li>Elegant invitation design</li>
+          <li>Easy sharing with family</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20am%20interested%20in%20the%20Essential%20package.%20Please%20share%20the%20price%20and%20details." target="_blank" rel="noopener">Get Price on WhatsApp</a>
+      </article>
+
+      <article class="package-card featured">
+        <div class="package-label">Most Loved</div>
+        <h3>Premium</h3>
+        <p>A richer invitation experience with dedicated studio access.</p>
+        <ul>
+          <li>Premium visual styling</li>
+          <li>Personalised couple details</li>
+          <li>Event information &amp; map links</li>
+          <li>Mobile-friendly experience</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20am%20interested%20in%20the%20Premium%20package.%20Please%20share%20the%20price%20and%20details." target="_blank" rel="noopener">Get Price on WhatsApp</a>
+      </article>
+
+      <article class="package-card">
+        <div class="package-label">Couture Atelier</div>
+        <h3>Luxury</h3>
+        <p>A statement-making invitation inspired by royal celebrations.</p>
+        <ul>
+          <li>Luxury invitation styling</li>
+          <li>Private per-card editor access</li>
+          <li>Wedding events &amp; galleries</li>
+          <li>Concierge presentation</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20am%20interested%20in%20the%20Luxury%20package.%20Please%20share%20the%20price%20and%20details." target="_blank" rel="noopener">Get Price on WhatsApp</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Simple &amp; Personal</div>
+      <h2>Your Invitation in Three Steps</h2>
+      <p>A smooth process from choosing a design to sharing your invitation.</p>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step-card">
+        <span>01</span>
+        <h3>Choose Your Design</h3>
+        <p>Preview Royal Red, Royal Emerald, or A Garden of Forever and pick your signature edition.</p>
+      </article>
+      <article class="step-card">
+        <span>02</span>
+        <h3>Edit in Private Studio</h3>
+        <p>Open that card's own editor to update names, dates, venues, and photos.</p>
+      </article>
+      <article class="step-card">
+        <span>03</span>
+        <h3>Receive &amp; Share</h3>
+        <p>Share your finished guest link effortlessly with family on WhatsApp.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="kicker">Let’s Create Something Beautiful</div>
+    <h2>Your Story Deserves<br>A Grand Invitation.</h2>
+    <p>DM @shubh.vivah.studio on Instagram and let us craft an invitation your guests will remember.</p>
+    <a class="btn" href="https://www.instagram.com/shubh.vivah.studio/" target="_blank" rel="noopener noreferrer">
+      Message @shubh.vivah.studio
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">Shubh Vivah Studio</div>
+      <div class="footer-copy">Luxury Digital Wedding Invitations</div>
+    </div>
+
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#designs">Designs</a>
+      <a href="#packages">Packages</a>
+      <a href="https://www.instagram.com/shubh.vivah.studio/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="saved.html">Client Portal</a>
+    </div>
+
+    <div class="footer-copy">© <span id="year"></span> Shubh Vivah Studio</div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="svsCheckoutModal" style="display:none;position:fixed;inset:0;z-index:10000;background:#090509ed;place-items:center;padding:18px">
+ <div style="width:min(430px,100%);background:#24121b;border:1px solid #c7a45b;border-radius:16px;padding:24px;color:#fff">
+  <h2 style="color:#f2d99a;margin:0 0 8px;font-family:Georgia,serif">Secure Checkout</h2><p id="svsCheckoutInfo" style="color:#ddd;font-size:13px">Login to continue.</p>
+  <input id="svsCheckoutEmail" type="email" placeholder="Email address" autocomplete="email" style="box-sizing:border-box;width:100%;padding:12px;margin:6px 0;background:#120910;color:white;border:1px solid #92734a;border-radius:8px">
+  <input id="svsCheckoutPassword" type="password" placeholder="Password" autocomplete="current-password" style="box-sizing:border-box;width:100%;padding:12px;margin:6px 0;background:#120910;color:white;border:1px solid #92734a;border-radius:8px">
+  <div style="display:flex;gap:8px;margin-top:12px"><button id="svsCheckoutLogin" class="btn" type="button">Login & Pay</button><button id="svsCheckoutSignup" class="btn btn-outline" type="button">Create Account</button></div>
+  <p id="svsCheckoutMessage" style="font-size:12px;color:#f4d58b;line-height:1.5"></p><button id="svsCheckoutClose" type="button" style="background:none;border:0;color:#ddd;text-decoration:underline">Close</button>
+ </div>
+</div>
+
+
+<script>
+"use strict";
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+  menuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+  menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Open menu");
+    menuBtn.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<script src="config.js"></script>
+<script>
+(function(){
+ const cfg=window.SVS_CONFIG||{}; if(!window.supabase||!cfg.supabaseUrl||!cfg.supabasePublishableKey)return;
+ const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey);
+ const modal=document.getElementById('svsCheckoutModal'),msg=document.getElementById('svsCheckoutMessage'),info=document.getElementById('svsCheckoutInfo');
+ let selectedPackage=null;
+ const prices={Essential:299,Premium:499,Luxury:899};
+ function open(pkg){selectedPackage=pkg;info.textContent=pkg+' package · ₹'+prices[pkg]+'. Login or create an account to pay securely.';modal.style.display='grid';msg.textContent='';}
+ document.querySelectorAll('.svs-buy').forEach(b=>b.addEventListener('click',()=>open(b.dataset.package)));
+ document.getElementById('svsCheckoutClose').onclick=()=>modal.style.display='none';
+ async function startPayment(){
+  const {data:{session}}=await db.auth.getSession(); if(!session){msg.textContent='Login/signup required.';return;}
+  msg.textContent='Creating secure Razorpay order...';
+  const {data:order,error}=await db.functions.invoke(cfg.razorpayCreateOrderFunction||'create-razorpay-order',{body:{packageName:selectedPackage}});
+  if(error||!order||!order.razorpayOrderId){msg.textContent=(order&&order.error)||error?.message||'Could not create order. Please try again.';return;}
+  if(!window.Razorpay){msg.textContent='Razorpay checkout library did not load.';return;}
+  const checkout=new Razorpay({key:order.keyId,amount:order.amount,currency:order.currency,order_id:order.razorpayOrderId,name:'Shubh Vivah Studio',description:selectedPackage+' Wedding Invitation',prefill:{email:session.user.email},theme:{color:'#c7a45b'},handler:async function(response){
+    msg.textContent='Verifying payment securely...';
+    const {data:verified,error:verifyError}=await db.functions.invoke(cfg.razorpayVerifyFunction||'verify-razorpay-payment',{body:{...response,localOrderId:order.localOrderId}});
+    if(verifyError||!verified?.paid){msg.textContent=verified?.error||verifyError?.message||'Payment confirmation is pending. Please contact WhatsApp support; do not pay again.';return;}
+    msg.textContent='Payment confirmed! Opening your customer dashboard...';window.location.href='saved.html?payment=success';
+  },modal:{ondismiss:function(){msg.textContent='Checkout closed. Your order remains unpaid; you can retry.';}}});
+  checkout.on('payment.failed',function(){msg.textContent='Payment failed. No order will be marked paid. You can retry.';});checkout.open();
+ }
+ document.getElementById('svsCheckoutLogin').onclick=async()=>{const email=document.getElementById('svsCheckoutEmail').value.trim(),password=document.getElementById('svsCheckoutPassword').value;if(!email||!password){msg.textContent='Email and password required.';return;}msg.textContent='Logging in...';const {error}=await db.auth.signInWithPassword({email,password});if(error){msg.textContent=error.message;return;}await startPayment();};
+ document.getElementById('svsCheckoutSignup').onclick=async()=>{const email=document.getElementById('svsCheckoutEmail').value.trim(),password=document.getElementById('svsCheckoutPassword').value;if(!email||!password){msg.textContent='Email and password required.';return;}if(password.length<6){msg.textContent='Password minimum 6 characters.';return;}msg.textContent='Creating account...';const {data,error}=await db.auth.signUp({email,password});if(error){msg.textContent=error.message;return;}if(!data.session){msg.textContent='Account created. Confirm email, then login here.';return;}await startPayment();};
+})();
+</script>
+
+
+<a id="svsWhatsAppFloat" href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20want%20to%20know%20about%20wedding%20invitations" target="_blank" rel="noopener">WhatsApp Us</a>
+</body>
+</html>
