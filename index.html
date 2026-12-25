@@ -489,8 +489,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
  const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey);
  const modal=document.getElementById('svsCheckoutModal'),msg=document.getElementById('svsCheckoutMessage'),info=document.getElementById('svsCheckoutInfo');
  let selectedPackage=null;
- const prices={Essential:299,Premium:499,Luxury:899};
- function open(pkg){selectedPackage=pkg;info.textContent=pkg+' package · ₹'+prices[pkg]+'. Login or create an account to pay securely.';modal.style.display='grid';msg.textContent='';}
+ function open(pkg){selectedPackage=pkg;info.textContent=pkg+' package selected. Login or create an account to continue securely.';modal.style.display='grid';msg.textContent='';}
  document.querySelectorAll('.svs-buy').forEach(b=>b.addEventListener('click',()=>open(b.dataset.package)));
  document.getElementById('svsCheckoutClose').onclick=()=>modal.style.display='none';
  async function startPayment(){
