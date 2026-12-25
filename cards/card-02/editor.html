@@ -116,6 +116,7 @@
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../config.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -241,11 +242,8 @@
       "use strict";
       const $ = (id) => document.getElementById(id);
 
-      const SUPABASE_CONFIG = {
-        SUPABASE_URL: "https://grrnhomwlcwpamgtyhvk.supabase.co",
-        SUPABASE_PUBLISHABLE_KEY: "sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM"
-      };
-      const sb = window.supabase.createClient(SUPABASE_CONFIG.SUPABASE_URL, SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY);
+      const svsCfg = window.SVS_CONFIG || {};
+      const sb = window.supabase.createClient(svsCfg.supabaseUrl, svsCfg.supabasePublishableKey);
     // Shubh Vivah Studio: editor access requires a verified customer session.
     window.SVS_USER = null;
     async function svsRefreshAdminVideoButton(user) {
