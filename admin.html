@@ -1,116 +1,15 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SVS Owner Studio</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#160b10;color:#f7e8c8;font:15px Arial,sans-serif;padding:20px}
-main{max-width:850px;margin:auto}
-h1,h2{color:#dfc17c}
-section{background:#28141e;border:1px solid #87663c;border-radius:14px;padding:20px;margin:16px 0}
-input,textarea,button{font:inherit;padding:12px;border-radius:8px;border:1px solid #987749;width:100%;margin:7px 0;background:#160b10;color:#fff}
-button{background:#d8b66c;color:#24130d;font-weight:bold;cursor:pointer}
-small{color:#d7c5a8}
-.hidden{display:none}
-.row{display:flex;gap:10px}
-.row>*{flex:1}
-</style>
-</head>
-<body>
-<main>
-<h1>Shubh Vivah Studio · Owner Studio</h1>
-<p><small>Private owner workspace. Customers are not shown a video add-on or a ₹200 purchase button.</small></p>
-
-<section id="login">
-<h2>Owner sign in</h2>
-<input id="email" type="email" placeholder="Owner email">
-<input id="password" type="password" placeholder="Password">
-<button id="loginBtn">Sign in</button>
-<p id="status"></p>
-</section>
-
-<section id="workspace" class="hidden">
-<div class="row">
-<div>
-<h2>Private video add-on</h2>
-<p>Internal owner reference price: <b>₹200</b>. This is not a customer-facing offer.</p>
-</div>
-<button id="logoutBtn">Log out</button>
-</div>
-<p id="who"></p>
-
-<p>
-<a href="index%20(3).html" style="display:inline-block;background:#d5b36a;color:#24120d;padding:12px 16px;border-radius:8px;font-weight:bold;text-decoration:none">Open Private Video Studio &amp; MP4 Download</a>
-</p>
-
-<h2>Reel / invitation video work tracker</h2>
-<label>Customer / order reference</label>
-<input id="customer" placeholder="Customer name or order ID">
-<label>Private notes</label>
-<textarea id="notes" rows="4" placeholder="Brief, scenes, photos received, revisions..."></textarea>
-<label>Final video URL (private or share link)</label>
-<input id="videoUrl" type="url" placeholder="https://...">
-<button id="copyBtn">Copy work summary</button>
-<p id="workStatus"><small>This owner-only page is a work tracker; it does not render/export video or collect payment. Upload/render the final video using your chosen editor, then paste its share link here.</small></p>
-</section>
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script>
-const $=id=>document.getElementById(id),c=window.SVS_CONFIG||{};
-let db;
-if(c.supabaseUrl&&c.supabasePublishableKey)
-db=window.supabase.createClient(c.supabaseUrl,c.supabasePublishableKey);
-
-async function check(){
-if(!db){
-$('status').textContent='Supabase config missing.';
-return;
-}
-const {data:{user}}=await db.auth.getUser();
-if(!user){
-$('login').classList.remove('hidden');
-$('workspace').classList.add('hidden');
-return;
-}
-const {data:profile,error}=await db.from('profiles').select('role,full_name').eq('id',user.id).maybeSingle();
-if(error||profile?.role!=='admin'){
-await db.auth.signOut();
-$('status').textContent='Access denied. This account is not marked as admin in Supabase profiles.';
-return;
-}
-$('login').classList.add('hidden');
-$('workspace').classList.remove('hidden');
-$('who').textContent='Signed in: '+user.email+' · Owner access verified.';
-}
-
-$('loginBtn').onclick=async()=>{
-const {error}=await db.auth.signInWithPassword({
-email:$('email').value.trim(),
-password:$('password').value
-});
-$('status').textContent=error?error.message:'Checking owner permission…';
-if(!error)await check();
-};
-
-$('logoutBtn').onclick=async()=>{
-await db.auth.signOut();
-location.reload();
-};
-
-$('copyBtn').onclick=async()=>{
-const t='SVS PRIVATE VIDEO WORK\nCustomer/order: '+$('customer').value+'\nInternal add-on reference: ₹200\nNotes: '+$('notes').value+'\nFinal video: '+$('videoUrl').value;
-try{
-await navigator.clipboard.writeText(t);
-$('workStatus').textContent='Summary copied.';
-}catch(e){
-$('workStatus').textContent=t;
-}
-};
-check();
-</script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shubh Vivah Studio · Admin</title><style>
+*{box-sizing:border-box}body{margin:0;background:#160b10;color:#f7e8c8;font:15px Arial,sans-serif;padding:18px}main{max-width:900px;margin:auto}h1,h2{color:#dfc17c}section{background:#28141e;border:1px solid #87663c;border-radius:14px;padding:18px;margin:15px 0}input,button{font:inherit;padding:12px;border-radius:8px;border:1px solid #987749;width:100%;margin:7px 0;background:#160b10;color:#fff}button{background:#d8b66c;color:#24130d;font-weight:bold;cursor:pointer}small,.muted{color:#d7c5a8}.hidden{display:none}.item{border:1px solid #755738;border-radius:10px;padding:12px;margin:10px 0}.item button{max-width:260px}.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.top button{width:auto;min-width:120px}
+</style></head><body><main><h1>Shubh Vivah Studio · Owner Dashboard</h1><p class="muted">Private admin workspace. Reel video tools are visible only after Admin role verification.</p>
+<section id="login"><h2>Owner sign in</h2><input id="email" type="email" autocomplete="username" placeholder="Owner email"><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="loginBtn">Sign in</button><p id="status"></p></section>
+<section id="workspace" class="hidden"><div class="top"><div><h2>Saved customer invitations</h2><small>Choose an invitation to open it in the private Reel Video Studio.</small></div><button id="logoutBtn">Log out</button></div><p id="who"></p><button id="refreshBtn">Refresh invitations</button><p id="listStatus" class="muted"></p><div id="invList"></div><p><a href="index%20(3).html" style="color:#f2d28a">Open Video Studio without a selected invitation</a></p></section>
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
+const $=id=>document.getElementById(id),cfg=window.SVS_CONFIG||{};let db,adminUser=null;
+if(cfg.supabaseUrl&&cfg.supabasePublishableKey)db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey);
+async function verify(){if(!db){$('status').textContent='Supabase config missing.';return false}const {data:{user},error:userErr}=await db.auth.getUser();if(userErr||!user)return false;const {data:profile,error}=await db.from('profiles').select('role,full_name').eq('id',user.id).maybeSingle();if(error||profile?.role!=='admin'){await db.auth.signOut();$('status').textContent='Access denied. This account is not marked as admin.';return false}adminUser=user;$('login').classList.add('hidden');$('workspace').classList.remove('hidden');$('who').textContent='Signed in: '+user.email+' · Owner access verified.';return true}
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadInvitations(){if(!adminUser||!db)return;$('listStatus').textContent='Loading invitations…';$('invList').innerHTML='';const {data,error}=await db.from('invitations').select('id,user_id,template,data,created_at').order('created_at',{ascending:false}).limit(100);if(error){$('listStatus').textContent='Could not load invitations: '+error.message;return}if(!data?.length){$('listStatus').textContent='No saved invitations found in the invitations table.';return}$('listStatus').textContent=data.length+' invitation(s) found.';for(const row of data){const d=row.data&&typeof row.data==='object'?row.data:{};const name=d.brideName||d.bride_name||d.bride||d.a||d.coupleName||d.couple_name||'Wedding Invitation';const groom=d.groomName||d.groom_name||d.groom||d.b||'';const date=d.weddingDate||d.wedding_date||d.date||'';const div=document.createElement('div');div.className='item';div.innerHTML='<b>'+safe(name+(groom?' & '+groom:''))+'</b><br><small>Template: '+safe(row.template||'Not specified')+' · Date: '+safe(date||'Not specified')+'</small><br><small>Invitation ID: '+safe(row.id)+'</small><br><button type="button">Download Reel Video · Open Studio</button>';div.querySelector('button').onclick=()=>openInStudio(row);$('invList').appendChild(div)}}
+function openInStudio(row){try{sessionStorage.setItem('svs_admin_invitation',JSON.stringify({id:row.id,template:row.template,data:row.data||{},created_at:row.created_at}));location.href='index%20(3).html'}catch(e){$('listStatus').textContent='Could not pass invitation to Video Studio: '+e.message}}
+$('loginBtn').onclick=async()=>{if(!db){$('status').textContent='Supabase config missing.';return}const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('status').textContent=error?error.message:'Checking Admin permission…';if(!error&&await verify())await loadInvitations()};$('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};$('refreshBtn').onclick=loadInvitations;
+(async()=>{if(await verify())await loadInvitations()})();
+</script></body></html>
