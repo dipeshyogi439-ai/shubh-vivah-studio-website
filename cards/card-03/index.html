@@ -425,7 +425,7 @@
     <script>
     "use strict";
     const svsCfg = window.SVS_CONFIG || {};
-    const sb = window.supabase.createClient(svsCfg.supabaseUrl, svsCfg.supabasePublishableKey);
+    const sb = window.supabase.createClient(svsCfg.supabaseUrl, svsCfg.supabasePublishableKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
 
     const ASSET_BASE = "https://id-preview--f7e3404f-5f34-4ab7-9e9a-476233a2f63e.lovable.app";
     const DEFAULT_PHOTOS = {
