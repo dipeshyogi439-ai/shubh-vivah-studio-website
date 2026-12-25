@@ -54,7 +54,7 @@ a{color:inherit}.wrap{max-width:850px;margin:auto;padding:20px 14px 60px}.paper{
 <script>
 (function(){
  const cfg=window.SVS_CONFIG||{};
- const client=window.supabase&&cfg.supabaseUrl&&cfg.supabasePublishableKey?window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey):null;
+ const client=window.supabase&&cfg.supabaseUrl&&cfg.supabasePublishableKey?window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}):null;
  const $=id=>document.getElementById(id);
  const params=new URLSearchParams(location.search),id=params.get('id');
  const safeImg=v=>{const s=String(v||'');return /^https?:\/\//i.test(s)||/^data:image\/(jpeg|png|webp|gif);base64,/i.test(s)?s:''};
