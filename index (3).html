@@ -32,13 +32,23 @@ label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}input:not([t
 #svsOwnerGate{position:fixed;inset:0;z-index:100000;background:#170d0b;color:#f6e8c9;display:grid;place-items:center;padding:20px;font:15px Arial}#svsOwnerGate .gatebox{width:min(420px,100%);background:#281b13;border:1px solid #b8892b;border-radius:16px;padding:22px}#svsOwnerGate input{display:block;width:100%;margin:10px 0;padding:12px}#svsOwnerGate button{background:#d7b45f;color:#211506;padding:11px 16px;font-weight:bold}#svsOwnerGate p{line-height:1.5}
 </style></head><body style="visibility:hidden">
 <header><span class="logo">Shubh Vivah Studio</span><span class="tag">Every Wedding Deserves a Royal Invitation.</span><button id="th">◐</button></header>
-<div id="svsOwnerGate"><div class="gatebox"><h2 style="color:#e0b655">Shubh Vivah Studio — Owner Video Studio</h2><p>Ye private video editor sirf Admin account ke liye hai. Login karke hi preview aur MP4 download khulega.</p><input id="svsAdminEmail" type="email" placeholder="Admin email"><input id="svsAdminPassword" type="password" placeholder="Password"><button id="svsAdminLogin">Admin Login</button><p id="svsGateMsg"></p></div></div>
+<div id="svsOwnerGate"><div class="gatebox"><h2 style="color:#e0b655">Shubh Vivah Studio — Owner Video Studio</h2><p>Ye private video editor sirf Admin/Owner account ke liye hai. Login karke hi preview aur MP4 download khulega.</p><input id="svsAdminEmail" type="email" placeholder="Admin / Owner email"><input id="svsAdminPassword" type="password" placeholder="Password"><button id="svsAdminLogin">Admin / Owner Login</button><p id="svsGateMsg"></p></div></div>
 <script>
 (async()=>{
  const cfg=window.SVS_CONFIG||{}; const msg=document.getElementById('svsGateMsg');
  if(!window.supabase||!cfg.supabaseUrl||!cfg.supabasePublishableKey){msg.textContent='Supabase configuration missing. Contact the site owner.';document.body.style.visibility='visible';return;}
  const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey);
- async function authorize(){const {data:{user}}=await db.auth.getUser();if(!user)return false;const {data:profile,error}=await db.from('profiles').select('role').eq('id',user.id).maybeSingle();if(error||profile?.role!=='admin'){await db.auth.signOut();msg.textContent='Access denied. This account is not an Admin.';return false;}document.getElementById('svsOwnerGate').remove();document.body.style.visibility='visible';return true;}
+ async function loadPendingInvitation(){
+  let handoff=null;
+  try{handoff=JSON.parse(sessionStorage.getItem('svs_admin_invitation')||'null');}catch(e){}
+  if(!handoff||!handoff.id)return;
+  msg.textContent='Loading saved invitation…';
+  const {data,error}=await db.from('invitations').select('data').eq('id',handoff.id).maybeSingle();
+  if(error||!data||!data.data){msg.textContent='Invitation load failed: '+(error?.message||'ID not found or access denied.');return;}
+  sessionStorage.removeItem('svs_admin_invitation');
+  window.dispatchEvent(new CustomEvent('svs-owner-invitation',{detail:{id:handoff.id,data:data.data,template:handoff.template||'royal-emerald'}}));
+ }
+ async function authorize(){const {data:{user}}=await db.auth.getUser();if(!user)return false;const {data:profile,error}=await db.from('profiles').select('role').eq('id',user.id).maybeSingle();if(error||!['admin','owner'].includes(String(profile?.role||'').toLowerCase())){await db.auth.signOut();msg.textContent='Access denied. This account is not an Admin/Owner.';return false;}document.getElementById('svsOwnerGate').remove();document.body.style.visibility='visible';await loadPendingInvitation();return true;}
  document.getElementById('svsAdminLogin').onclick=async()=>{msg.textContent='Checking Admin access…';const email=document.getElementById('svsAdminEmail').value.trim(),password=document.getElementById('svsAdminPassword').value;if(!email||!password){msg.textContent='Enter Admin email and password.';return;}const {error}=await db.auth.signInWithPassword({email,password});if(error){msg.textContent=error.message;return;}await authorize();};
  if(await authorize())return;document.body.style.visibility='visible';
 })();
@@ -74,7 +84,7 @@ label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}input:not([t
 <small>Projects are stored in this browser only. Online accounts need a server.</small></div>
 </section></main>
 <script>
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),$=s=>document.querySelector(s),PI=Math.PI,cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-x,3);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),$=s=>document.querySelector(s),PI=Math.PI,cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-x,3);
 const TP=[
 {n:'Royal Red & Gold Palace',bg:['#6a0012','#1c0005'],ac:'#e6c068',tx:'#fbeccb',sf:'Great Vibes',f:'Cinzel',o:'palace',p:'sparkle',an:'rise',ph:'arch'},
 {n:'Luxury Beige & Champagne',bg:['#f6ecd9','#d9c4a0'],ac:'#9a7b3f',tx:'#4a3a22',sf:'Italiana',f:'Cormorant Garamond',o:'rose',p:'dust',an:'fade',ph:'oval'},
@@ -103,7 +113,128 @@ function eye(c,x,y,r,a){c.save();c.globalAlpha*=a;[['#0e8a6a',1],['#1b4fa0',.66]
 function orn(c,tt){const T=TPL(),ac=T.ac;c.save();c.strokeStyle=ac;c.fillStyle=ac;c.lineWidth=4;
 switch(T.o){
 case'palace':c.strokeRect(40,40,1000,1840);c.globalAlpha=.5;c.strokeRect(62,62,956,1796);c.globalAlpha=.14;for(let i=0;i<5;i++){c.beginPath();c.moveTo(i*216+10,1880);c.lineTo(i*216+10,1600);c.arc(i*216+118,1600,108,PI,0);c.lineTo(i*216+226,1880);c.stroke()}c.globalAlpha=.9;for(let i=0;i<9;i++){c.beginPath();c.arc(60+i*120,130+Math.sin(tt*2+i)*8,9,0,7);c.fill()}break;
-    function selUI(){const h=hits.find(x=>x.key==sel);$('#sl').textContent=sel?'Editing: '+sel:'Tap a text on the preview.';if(h){$('#ss').value=h.s;$('#sc2').value=/^#[0-9a-f]{6}$/i.test(h.col)?h.col:'#ffffff';$('#sf').value=(S.ov[sel]||{}).f||''}}
+case'mandala':break;
+case'floral':for(const[x,y]of[[0,0],[1080,0],[0,1920],[1080,1920]]){flower(c,x,y,340,9,'#f08aa8',tt*.08,.5);flower(c,x,y,230,7,'#ffd36b',-tt*.1,.55);flower(c,x,y,110,6,'#fff',tt*.2,.7)}break;
+case'mughal':c.globalAlpha=.55;for(const y0 of[0,1]){for(let i=0;i<5;i++){const x=i*216,s=y0?-1:1,b=y0?1920:0;c.beginPath();c.moveTo(x,b+s*260);c.quadraticCurveTo(x,b+s*120,x+108,b+s*30);c.quadraticCurveTo(x+216,b+s*120,x+216,b+s*260);c.stroke()}}c.globalAlpha=.2;for(let y=320;y<1620;y+=120)for(let x=60;x<1080;x+=120){c.beginPath();c.arc(x+(y/120%2)*60,y,4,0,7);c.fill()}break;
+case'emerald':c.globalAlpha=.25;for(let i=0;i<28;i++){const a=PI+i*PI/27;c.beginPath();c.moveTo(540,1920);c.lineTo(540+Math.cos(a)*1900,1920+Math.sin(a)*1900);c.stroke()}c.globalAlpha=.7;c.strokeRect(50,50,980,1820);c.beginPath();c.moveTo(50,200);c.lineTo(200,50);c.moveTo(880,50);c.lineTo(1030,200);c.stroke();break;
+case'rose':for(let i=0;i<14;i++){const sd=i*53.7,x=(Math.sin(sd)*.5+.5)*1080,y=((Math.cos(sd*1.9)*.5+.5)*2200-tt*25*(1+i%3))%2200,r=40+i%5*30;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.arc(x,(y+2200)%2200-140,r,0,7);c.fill()}break;
+case'trad':for(let k=0;k<3;k++)for(let i=0;i<=24;i++){const u=i/24,x=u*1080,y=70+k*45+Math.sin(u*PI)*90+Math.sin(tt*2+i)*3;c.fillStyle=i%2?'#ffd23f':'#ff7a00';c.globalAlpha=.9;c.beginPath();c.arc(x,y,16,0,7);c.fill()}c.globalAlpha=.4;c.strokeRect(36,36,1008,1848);break;
+case'deco':c.globalAlpha=.3;for(let i=-12;i<=12;i++){c.beginPath();c.moveTo(540+i*18,1920);c.lineTo(540+i*70,1100);c.stroke()}c.globalAlpha=.9;c.strokeRect(50,50,980,1820);c.globalAlpha=.4;c.strokeRect(74,74,932,1772);break;
+case'blossom':for(const[x,y]of[[60,160],[1020,1760],[1000,260],[80,1700]]){flower(c,x,y,260,8,'#f59ab8',tt*.1,.55);flower(c,x,y,150,8,'#fff',-tt*.12,.7);flower(c,x,y,40,6,'#f7c948',0,.9)}break;
+case'peacock':for(let i=0;i<7;i++){const y=250+i*230,x=i%2?60:1020;eye(c,x,y+Math.sin(tt*1.2+i)*10,130,.7)}c.globalAlpha=.5;c.beginPath();c.moveTo(60,0);c.bezierCurveTo(300,700,-100,1300,60,1920);c.moveTo(1020,0);c.bezierCurveTo(780,700,1180,1300,1020,1920);c.stroke();break;
+case'cine':c.fillStyle='#000';c.fillRect(0,0,1080,150);c.fillRect(0,1770,1080,150);const g=c.createRadialGradient(540,960,500,540,960,1200);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.65)');c.fillStyle=g;c.fillRect(0,0,1080,1920);break;
+case'minimal':c.globalAlpha=.8;c.lineWidth=2;c.beginPath();c.moveTo(90,120);c.lineTo(90,1800);c.moveTo(990,120);c.lineTo(990,1800);c.stroke();c.globalAlpha=.12;c.beginPath();c.arc(540,960+Math.sin(tt)*10,400,0,7);c.stroke()}
+c.restore()}
+function parts(c,tt){const T=TPL();if(T.p=='none')return;c.save();for(let i=0;i<34;i++){const sd=i*97.13,x=(Math.sin(sd)*.5+.5)*1080,r0=Math.cos(sd*1.7)*.5+.5;
+if(T.p=='petal'){const y=((tt*70+r0*2200)%2200)-140;c.fillStyle=i%2?T.ac:'#fff';c.globalAlpha=.7;c.save();c.translate(x+Math.sin(tt+sd)*50,y);c.rotate(tt+sd);c.beginPath();c.ellipse(0,0,10,18,0,0,7);c.fill();c.restore()}
+else if(T.p=='sparkle'){const y=r0*1920,a=.5+.5*Math.sin(tt*3+sd),s=6+a*10;c.fillStyle=T.ac;c.globalAlpha=a*.9;c.beginPath();c.moveTo(x,y-s*1.8);c.lineTo(x+s*.4,y-s*.4);c.lineTo(x+s*1.8,y);c.lineTo(x+s*.4,y+s*.4);c.lineTo(x,y+s*1.8);c.lineTo(x-s*.4,y+s*.4);c.lineTo(x-s*1.8,y);c.lineTo(x-s*.4,y-s*.4);c.fill()}
+else{const y=1920-((tt*30+r0*2000)%2000);c.fillStyle=T.ac;c.globalAlpha=.35;c.beginPath();c.arc(x,y,3+i%4,0,7);c.fill()}}c.restore()}
+function wrap(s,n){const o=[];let l='';for(const w of(s||'').split(/\s+/)){if((l+' '+w).trim().length>n&&l){o.push(l);l=w}else l=(l+' '+w).trim()}if(l)o.push(l);return o.join('\n')}
+function tx(c,key,str,y,size,kind,ls,dl,x=540,col){const T=TPL(),o=(key&&S.ov[key])||{};const e=ease(cl((ls-dl)/.9));let dx=0,dy=0,sc=1;
+if(T.an=='rise')dy=(1-e)*70;else if(T.an=='slide')dx=-(1-e)*130;else if(T.an=='zoom')sc=.7+.3*e;
+const font=o.f||(kind=='s'?T.sf:T.f);size*=o.s||1;const L=String(str).split('\n');c.save();c.font=`${size}px "${font}"`;let w=Math.max(...L.map(l=>c.measureText(l).width));if(w>980){size*=980/w;w=980;c.font=`${size}px "${font}"`}
+const px=x+(o.x||0),py=y+(o.y||0);if(key)hits.push({key,x:px-w/2,y:py-size*L.length*.6,w,h:size*L.length*1.2,col:o.c||col||(kind=='a'?T.ac:T.tx),f:font,s:o.s||1});
+c.globalAlpha*=e;c.translate(px+dx,py+dy);c.scale(sc,sc);c.fillStyle=o.c||col||(kind=='a'?T.ac:T.tx);c.textAlign='center';c.textBaseline='middle';L.forEach((l,i)=>c.fillText(l,0,(i-(L.length-1)/2)*size*1.2));c.restore()}
+function shape(c,x,y,w,h,sh){c.beginPath();if(sh=='circle'){const r=Math.min(w,h)/2;c.arc(x+w/2,y+h/2,r,0,7)}else if(sh=='oval')c.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,7);else if(sh=='arch'){c.moveTo(x,y+h);c.lineTo(x,y+w/2);c.arc(x+w/2,y+w/2,w/2,PI,0);c.lineTo(x+w,y+h);c.closePath()}else c.rect(x,y,w,h)}
+function photo(c,src,x,y,w,h,sh,ls,mono){const T=TPL(),e=ease(cl(ls/1.2));c.save();c.globalAlpha*=e;shape(c,x,y,w,h,sh);const im=img(src);c.save();c.clip();if(im){const k=1.16-.16*cl(ls/6),s=Math.max(w/im.naturalWidth,h/im.naturalHeight)*k;c.drawImage(im,x+w/2-im.naturalWidth*s/2,y+h/2-im.naturalHeight*s/2,im.naturalWidth*s,im.naturalHeight*s)}else{c.fillStyle=T.ac;c.globalAlpha*=.18;c.fillRect(x,y,w,h);c.globalAlpha=e*.8;c.fillStyle=T.ac;c.font=`${w*.3}px "${T.sf}"`;c.textAlign='center';c.textBaseline='middle';c.fillText(mono,x+w/2,y+h/2)}c.restore();
+if(sh!='full'){c.strokeStyle=T.ac;c.lineWidth=7;shape(c,x,y,w,h,sh);c.stroke()}c.restore()}
+const mon=()=>((S.a[0]||'')+' & '+(S.b[0]||''));
+function dstr(d){const x=new Date(d+'T00:00:00');return isNaN(x)?null:x}
+function tstr(v){if(!v)return'';const[h,m]=v.split(':').map(Number);return`${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
+const MO=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ function sEnv(c,ls){const T=TPL(),cx=540,cy=1080,w=800,h=540,o=ease(cl((ls-.8)/1.1)),r=ease(cl((ls-1.8)/1.6)),top=cy-h/2;
+tx(c,'env.t','You are invited',420,70,'s',ls,0,540,undefined);
+c.fillStyle=T.ac;c.fillRect(cx-w/2,top,w,h);
+const flap=()=>{c.save();c.translate(0,top);c.scale(1,1-2*o);c.fillStyle=T.ac;c.beginPath();c.moveTo(cx-w/2,0);c.lineTo(cx+w/2,0);c.lineTo(cx,300);c.closePath();c.fill();c.fillStyle='rgba(0,0,0,.18)';c.fill();c.restore()};
+if(o>.5)flap();
+c.save();c.translate(0,-r*470);c.fillStyle='#fff8ea';c.fillRect(cx-350,top+30,700,480);c.strokeStyle=T.ac;c.lineWidth=5;c.strokeRect(cx-335,top+45,670,450);c.restore();
+c.save();c.translate(0,-r*470);tx(c,null,S.a+' & '+S.b,top+270,80,'s',ls,2.4,540,'#5a3a1a');c.restore();
+c.fillStyle='rgba(0,0,0,.2)';[[cx-w/2,top,cx,cy+60,cx-w/2,top+h],[cx+w/2,top,cx,cy+60,cx+w/2,top+h],[cx-w/2,top+h,cx,cy+20,cx+w/2,top+h]].forEach(p=>{c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[2],p[3]);c.lineTo(p[4],p[5]);c.fill()});
+if(o<=.5)flap();
+if(o<.3){c.save();c.globalAlpha=1-o/.3;c.fillStyle='#7a1020';c.beginPath();c.arc(cx,top+300,48,0,7);c.fill();c.fillStyle=T.ac;c.font='40px "'+T.sf+'"';c.textAlign='center';c.textBaseline='middle';c.fillText('SV',cx,top+300);c.restore()}}
+function sNames(c,ls){const T=TPL(),full=T.ph=='full';
+if(full){photo(c,S.ph[0],0,0,1080,1920,'full',ls,mon());c.save();const g=c.createLinearGradient(0,900,0,1920);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.85)');c.fillStyle=g;c.fillRect(0,900,1080,1020);c.restore()}
+else photo(c,S.ph[0],T.ph=='circle'?190:220,T.ph=='circle'?300:300,T.ph=='circle'?700:640,T.ph=='circle'?700:800,T.ph,ls,mon());
+tx(c,'n.h','WE ARE GETTING MARRIED',full?1290:200,44,'a',ls,.3);
+tx(c,'n.a',S.a,1260,150,'s',ls,.8);tx(c,'n.and','&',1385,80,'a',ls,1.2);tx(c,'n.b',S.b,1510,150,'s',ls,1.6);tx(c,'n.f','Together with their families',1680,40,'f',ls,2.2)}
+function sDate(c,ls){const D=dstr(S.date);tx(c,'d.h','SAVE THE DATE',420,70,'a',ls,0);
+if(!D){tx(c,'d.x','Set a date',900,100,'s',ls,0);return}
+tx(c,'d.d',String(D.getDate()).padStart(2,'0'),860,420,'s',ls,.5);tx(c,'d.m',MO[D.getMonth()].toUpperCase()+' '+D.getFullYear(),1180,80,'f',ls,1);tx(c,'d.w',WD[D.getDay()],1300,60,'a',ls,1.4);tx(c,'d.t',tstr(S.time),1420,60,'f',ls,1.8);
+const n=Math.ceil((D-new Date())/864e5);tx(c,'d.c',n>0?n+' days to go':n==0?'Today is the day!':'With your blessings',1620,56,'s',ls,2.4)}
+function sEvents(c,ls){tx(c,'e.h','Wedding Celebrations',260,110,'s',ls,0);const n=Math.min(S.ev.length,6),gap=Math.min(190,1200/Math.max(n,1));
+S.ev.slice(0,6).forEach((e,i)=>{const y=560+i*gap,D=dstr(e.d||S.date),ds=D?`${D.getDate()} ${MO[D.getMonth()].slice(0,3)}`:'';tx(c,'e.n'+i,e.n,y,100,'s',ls,.6+i*.5,540,TPL().ac);tx(c,'e.i'+i,[ds,tstr(e.t)].filter(Boolean).join('  ·  '),y+72,42,'f',ls,.8+i*.5)})}
+function sVenue(c,ls){tx(c,'v.h','THE VENUE',300,60,'a',ls,0);
+const e=ease(cl((ls-.5)/1)),b=Math.abs(Math.sin(cl((ls-.5)/1)*PI*2.5))*(1-e)*120;c.save();c.globalAlpha*=e;c.translate(540,640-b);c.fillStyle=TPL().ac;c.beginPath();c.arc(0,0,90,PI*.85,PI*.15,false);c.lineTo(0,150);c.closePath();c.fill();c.fillStyle=TPL().bg[1];c.beginPath();c.arc(0,-10,34,0,7);c.fill();c.restore();
+tx(c,'v.n',wrap(S.v,18),1000,110,'s',ls,1.2);tx(c,'v.a',wrap(S.ad,30),1330,48,'f',ls,1.8);tx(c,'v.t',tstr(S.time),1560,56,'a',ls,2.4)}
+function sEnd(c,ls){const T=TPL();photo(c,S.ph[1]||S.ph[0],240,300,600,600,T.ph=='full'?'circle':T.ph=='arch'?'oval':T.ph,ls,mon());
+tx(c,'x.h','With love & blessings',1090,80,'s',ls,.8);tx(c,'x.n',S.a+' & '+S.b,1260,110,'s',ls,1.3,540,T.ac);const D=dstr(S.date);tx(c,'x.d',D?`${D.getDate()} ${MO[D.getMonth()]} ${D.getFullYear()}`:'',1410,56,'f',ls,1.8);tx(c,'x.f','Your presence is our greatest gift',1530,42,'f',ls,2.3);tx(c,null,'SHUBH VIVAH STUDIO',1750,30,'a',ls,3)}
+const SF={env:sEnv,names:sNames,date:sDate,events:sEvents,venue:sVenue,end:sEnd};
+const act=()=>S.sc.filter(s=>s.on!==false),total=()=>act().reduce((a,s)=>a+s.d/S.sp,0);
+function loc(tt){let a=0;const A=act();for(let i=0;i<A.length;i++){const d=A[i].d/S.sp;if(tt<a+d||i==A.length-1)return{i,s:A[i],ls:Math.max(0,tt-a)*S.sp,d,st:a,rl:tt-a};a+=d}}
+function draw(c,tt){const T=TPL();hits=[];const g=c.createLinearGradient(0,0,0,1920),b=S.bgc?[S.bgc,S.bgc]:T.bg;g.addColorStop(0,b[0]);g.addColorStop(1,b[1]);c.globalAlpha=1;c.fillStyle=g;c.fillRect(0,0,1080,1920);
+orn(c,tt);parts(c,tt);const L=loc(tt);c.save();const al=Math.min(1,cl(L.rl/.35),cl((L.d-L.rl)/.5)),q=cl((L.rl-(L.d-.5))/.5);c.globalAlpha=al;
+if(S.tr=='slide')c.translate(-q*200,0);else if(S.tr=='zoom'){c.translate(540,960);c.scale(1+q*.12,1+q*.12);c.translate(-540,-960)}
+SF[L.s.k](c,L.ls);c.restore();if(T.o=='cine'){c.fillStyle='#000';c.fillRect(0,0,1080,150);c.fillRect(0,1770,1080,150)}return L}
+/* ---------- state / history ---------- */
+function commit(){const j=JSON.stringify(S);if(H[hi]===j)return;H=H.slice(0,hi+1);H.push(j);if(H.length>40)H.shift();hi=H.length-1;btn()}
+function load(j){const m=S.mu;S=JSON.parse(j);S.mu=m;sync()}
+const btn=()=>{$('#un').disabled=hi<1;$('#re').disabled=hi>=H.length-1};
+$('#un').onclick=()=>{if(hi>0){hi--;load(H[hi]);btn()}};$('#re').onclick=()=>{if(hi<H.length-1){hi++;load(H[hi]);btn()}};
+/* ---------- UI ---------- */
+const TABS=[['tpl','Templates'],['det','Details'],['ev','Events'],['med','Media'],['sel','Style'],['pr','Projects']];
+$('#tabs').innerHTML=TABS.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
+function tab(k){document.querySelectorAll('.tp').forEach(e=>e.classList.toggle('on',e.id=='t-'+k));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k==k))}
+$('#tabs').onclick=e=>e.target.dataset.k&&tab(e.target.dataset.k);tab('tpl');
+$('#tg').innerHTML=TP.map((p,i)=>`<div class="tc" data-i="${i}" style="background:linear-gradient(160deg,${p.bg[0]},${p.bg[1]});color:${p.tx};border-color:${p.ac}44">${p.n}</div>`).join('');
+$('#tg').onclick=e=>{const i=e.target.dataset.i;if(i!=null){S.tpl=+i;S.bgc='';S.ov={};commit();sync()}};
+ $('#sf').innerHTML='<option value="">Template font</option>'+FONTS.map(f=>`<option>${f}</option>`).join('');
+const bnd=(id,k)=>$(id).oninput=e=>{S[k]=e.target.value;commit();cd()};[['#a','a'],['#b','b'],['#d','date'],['#tmv','time'],['#v','v'],['#ad','ad']].forEach(x=>bnd(...x));
+function cd(){const D=dstr(S.date);if(!D){$('#cd').textContent='';return}const n=Math.ceil((D-new Date())/864e5);$('#cd').textContent=n>0?`Countdown: ${n} days to go`:'Date has arrived or passed'}
+function evl(){$('#evl').innerHTML=S.ev.map((e,i)=>`<div class="ev"><input data-i="${i}" data-f="n" value="${esc(e.n)}"><input type="date" data-i="${i}" data-f="d" value="${e.d}"><input type="time" data-i="${i}" data-f="t" value="${e.t}"><button data-x="${i}">✕</button></div>`).join('')+'<small>Date left blank uses the wedding date. First 6 events appear in the video.</small>'}
+$('#evl').oninput=e=>{const d=e.target.dataset;if(d.i!=null){S.ev[d.i][d.f]=e.target.value;commit()}};
+$('#evl').onclick=e=>{const x=e.target.dataset.x;if(x!=null){S.ev.splice(x,1);commit();evl()}};$('#eva').onclick=()=>{S.ev.push({n:'New Event',d:'',t:'18:00'});commit();evl()};
+function tlr(){$('#tl').innerHTML=S.sc.map((s,i)=>`<div class="sc ${i==cur?'cur':''}"><b data-p="${i}" style="cursor:pointer">${SCN[s.k]}</b><br><input type="number" min="2" max="15" step="0.5" value="${s.d}" data-d="${i}"> s<br><button data-m="${i}" data-v="-1">←</button><button data-m="${i}" data-v="1">→</button> <input type="checkbox" ${s.on!==false?'checked':''} data-o="${i}"></div>`).join('')}
+$('#tl').onclick=e=>{const d=e.target.dataset;if(d.p!=null)prev(+d.p);if(d.m!=null){const i=+d.m,j=i+ +d.v;if(S.sc[j]){[S.sc[i],S.sc[j]]=[S.sc[j],S.sc[i]];commit();tlr()}}};
+$('#tl').onchange=e=>{const d=e.target.dataset;if(d.d!=null){S.sc[d.d].d=Math.max(2,Math.min(15,+e.target.value||5));commit()}if(d.o!=null){S.sc[d.o].on=e.target.checked;if(!act().length)S.sc[d.o].on=true;commit();tlr()}};
+function prev(i){const A=act();const s=S.sc[i];let a=0;for(const x of A){if(x===s)break;a+=x.d/S.sp}t=s.on===false?t:a+s.d/S.sp*.6;playing=false;$('#pl').textContent='▶';aud()}
+function sync(){$('#a').value=S.a;$('#b').value=S.b;$('#d').value=S.date;$('#tmv').value=S.time;$('#v').value=S.v;$('#ad').value=S.ad;$('#sp').value=S.sp;$('#spv').textContent=S.sp+'×';$('#tr').value=S.tr;$('#bgc').value=S.bgc||TPL().bg[0];
+document.querySelectorAll('.tc').forEach(e=>e.classList.toggle('on',+e.dataset.i==S.tpl));$('#mn').textContent=S.mun?'Selected: '+S.mun:'No music selected';evl();tlr();cd();selUI();btn();loadFonts()}
+window.addEventListener('svs-owner-invitation',e=>{
+  const d=e.detail&&e.detail.data;
+  if(!d)return;
+  const weddingDate=d.weddingDateISO||d.weddingDate||'';
+  S.a=(d.bride&&d.bride.name)||d.brideName||S.a;
+  S.b=(d.groom&&d.groom.name)||d.groomName||S.b;
+  S.date=String(weddingDate).slice(0,10)||S.date;
+  S.time=String(weddingDate).length>=16?String(weddingDate).slice(11,16):(d.weddingTime||S.time);
+  S.v=d.venueNote||d.venue||d.city||S.v;
+  S.ad=[d.city,d.state].filter(Boolean).join(', ')||d.address||S.ad;
+  S.ev=(Array.isArray(d.events)?d.events:[]).map(ev=>({
+    n:ev.name||ev.n||'Wedding Event',
+    d:/^\d{4}-\d{2}-\d{2}$/.test(ev.date||ev.d||'')?(ev.date||ev.d):'',
+    t:ev.time||ev.t||'18:00'
+  }));
+  if(!S.ev.length)S.ev=[{n:'Wedding',d:S.date,t:S.time}];
+  const ph=d.photos||{};
+  S.ph=[
+    ph.couple||ph.couplePhone||(d.groom&&d.groom.photo)||'',
+    (d.bride&&d.bride.photo)||ph.garden||ph.couple||''
+  ];
+  if(e.detail.template==='royal-emerald')S.tpl=4;
+  S.bgc='';S.ov={};S.mu='';S.mun='';
+  commit();sync();
+  $('#st').textContent='Invitation '+e.detail.id+' loaded from Supabase. Review the preview, then download MP4.';
+  tab('det');
+});
+$('#sp').oninput=e=>{S.sp=+e.target.value;$('#spv').textContent=S.sp+'×';commit()};$('#tr').onchange=e=>{S.tr=e.target.value;commit()};
+$('#bgc').oninput=e=>{S.bgc=e.target.value;commit()};$('#bgr').onclick=()=>{S.bgc='';commit()};
+function shrink(file,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.85))};i.src=r.result};r.readAsDataURL(file)}
+[0,1].forEach(n=>$('#p'+n).onchange=e=>{const f=e.target.files[0];if(f)shrink(f,u=>{S.ph[n]=u;commit()})});
+let audEl=null,audBuf=null,audFile=null;
+$('#mu').onchange=e=>{const f=e.target.files[0];if(!f)return;audFile=f;S.mun=f.name;S.mu='1';if(audEl)audEl.pause();audEl=new Audio(URL.createObjectURL(f));audEl.loop=true;$('#mn').textContent='Selected: '+f.name};
+function aud(){if(!audEl)return;audEl.currentTime=t%(audEl.duration||1e9);playing?audEl.play().catch(()=>{}):audEl.pause()}
+/* style tab */
+function selUI(){const h=hits.find(x=>x.key==sel);$('#sl').textContent=sel?'Editing: '+sel:'Tap a text on the preview.';if(h){$('#ss').value=h.s;$('#sc2').value=/^#[0-9a-f]{6}$/i.test(h.col)?h.col:'#ffffff';$('#sf').value=(S.ov[sel]||{}).f||''}}
 const so=()=>sel&&(S.ov[sel]=S.ov[sel]||{});
 $('#ss').oninput=e=>{if(so()){so().s=+e.target.value;commit()}};$('#sc2').oninput=e=>{if(so()){so().c=e.target.value;commit()}};$('#sf').onchange=e=>{if(so()){so().f=e.target.value||undefined;loadFonts();commit()}};$('#srs').onclick=()=>{if(sel){delete S.ov[sel];commit();selUI()}};
 /* direct manipulation */
@@ -128,7 +259,7 @@ const cfg={codec:'avc1.640028',width:W,height:H2,bitrate:8e6,framerate:FPS};
 try{const sp=await VideoEncoder.isConfigSupported(cfg);if(!sp.supported){st.textContent='H.264 1080x1920 encoding is not supported on this device.';return}}catch(e){st.textContent='Encoder check failed: '+e.message;return}
 hold=1;playing=false;$('#pl').textContent='▶';if(audEl)audEl.pause();$('#ex').disabled=true;pg.style.display='block';pg.value=0;
 try{await loadFonts();
-let ab=null,note='',useA=!!audFile;if(useA){try{useA=!!window.AudioEncoder&&(await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:44100,numberOfChannels:2,bitrate:128000})).supported}catch(e){useA=false}if(!useA)note=' Music was NOT included: this device cannot encode AAC audio.'}if(useA){st.textContent='Decoding audio…';const ac=new AudioContext(),raw=await ac.decodeAudioData(await audFile.arrayBuffer());const oc=new OfflineAudioContext(2,Math.ceil(44100*T),44100),src=oc.createBufferSource();src.buffer=raw;src.loop=true;src.connect(oc.destination);src.start();ab=await oc.startRendering()}
+let ab=null,note='',useA=!!audFile;if(useA){try{useA=!!window.AudioEncoder&&(await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:44100,numberOfChannels:2,bitrate:128000})).supported}catch(e){useA=false}if(!useA)note=' Music was NOT included: this device cannot encode AAC audio.'}if(useA){st.textContent='Decoding audio…';const ac=new AudioContext(),raw=await ac.decodeAudioData(await audFile.arrayBuffer()),oc=new OfflineAudioContext(2,Math.ceil(44100*T),44100),src=oc.createBufferSource();src.buffer=raw;src.loop=true;src.connect(oc.destination);src.start();ab=await oc.startRendering()}
 const mo={target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H2},fastStart:'in-memory'};if(ab)mo.audio={codec:'aac',numberOfChannels:2,sampleRate:44100};
 const mx=new Mp4Muxer.Muxer(mo);let err=null;
 const ve=new VideoEncoder({output:(c,m)=>mx.addVideoChunk(c,m),error:e=>err=e});ve.configure(cfg);
@@ -151,21 +282,5 @@ const mapq=()=>'https://www.google.com/maps/search/?api=1&query='+encodeURICompo
 $('#mp').onclick=()=>window.open(mapq(),'_blank');
 $('#wa').onclick=()=>{const D=dstr(S.date),m=`🙏 ${S.a} & ${S.b} are getting married${D?' on '+D.getDate()+' '+MO[D.getMonth()]+' '+D.getFullYear():''} at ${tstr(S.time)}.\n📍 ${S.v}, ${S.ad}\n${mapq()}\nYour presence will make our day special.`;window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')};
 $('#th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()=='#120d09';r.dataset.theme=d?'light':'dark'};
-// Import the invitation explicitly selected in the owner dashboard.
-try{const raw=sessionStorage.getItem('svs_admin_invitation');if(raw){sessionStorage.removeItem('svs_admin_invitation');const rec=JSON.parse(raw),d=rec.data&&typeof rec.data==='object'?rec.data:{};
-const pick=(...keys)=>{for(const k of keys){const v=d[k];if(v!==undefined&&v!==null&&v!=='')return v}return undefined};
-S.a=String(pick('brideName','bride_name','bride','bride_name_text','a')??S.a);
-S.b=String(pick('groomName','groom_name','groom','groom_name_text','b')??S.b);
-S.date=String(pick('weddingDate','wedding_date','date')??S.date).slice(0,10);
-S.time=String(pick('weddingTime','wedding_time','time')??S.time).slice(0,5);
-S.v=String(pick('venue','venueName','venue_name','location')??S.v);
-S.ad=String(pick('address','fullAddress','full_address','venueAddress')??S.ad);
-const photos=pick('couplePhotos','couple_photos','photos','gallery');if(Array.isArray(photos)&&photos.length){S.ph=[String(photos[0]?.url||photos[0]?.data||photos[0]||''),String(photos[1]?.url||photos[1]?.data||photos[1]||'')]}else{const p0=pick('couplePhoto','couple_photo','bridePhoto','bride_photo','photo');const p1=pick('closingPhoto','closing_photo','groomPhoto','groom_photo');if(p0)S.ph[0]=String(p0.url||p0.data||p0);if(p1)S.ph[1]=String(p1.url||p1.data||p1)}
-const ev=pick('events','functions');if(Array.isArray(ev)&&ev.length)S.ev=ev.map(x=>({n:String(x.name||x.title||x.event||'Event'),d:String(x.date||''),t:String(x.time||'18:00')}));
-const template=String(rec.template||'').toLowerCase();if(template.includes('emerald'))S.tpl=4;else if(template.includes('red'))S.tpl=0;else if(template.includes('ivory')||template.includes('beige'))S.tpl=1;
-S.ov=S.ov||{};S.ph=Array.isArray(S.ph)?S.ph:['',''];
-$('#pn').value='Invitation '+rec.id;
-$('#st').textContent='Loaded invitation '+rec.id+'. Check all details and add/select the couple photos before exporting.';
-}}catch(e){console.warn('Invitation import skipped',e)}
 commit();sync();pls();loadFonts();requestAnimationFrame(frame);
 </script></body></html>
