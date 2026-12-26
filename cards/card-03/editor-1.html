@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f3ec">
+  <title>Shubh Vivah Studio — Card-03 Editor</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light}*{box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:#f8f3ec;color:#3a2d24}.font-serif{font-family:'Cormorant Garamond',serif}.card{background:#fffdf9;border:1px solid #e2d5c3;box-shadow:0 12px 30px rgba(70,50,30,.08)}.inp{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #d8c7b2;background:#fff;font-size:14px;outline:none;min-height:43px}.inp:focus{border-color:#a77a51;box-shadow:0 0 0 2px #a77a5120}.lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8c6b4f;margin:0 0 5px}.field{display:grid;gap:5px}.btn{min-height:43px;border-radius:11px;padding:10px 14px;font-size:12px;font-weight:700;letter-spacing:.04em}.btn:disabled{opacity:.55;cursor:wait}.photo-preview{width:74px;height:74px;object-fit:cover;border-radius:10px;border:1px solid #d8c7b2;background:#f3e9dc}.event-box{border:1px solid #e2d5c3;background:#faf6ef;border-radius:14px;padding:13px;display:grid;gap:10px}.auth-shade{position:fixed;inset:0;z-index:10000;background:rgba(18,9,14,.94);display:grid;place-items:center;padding:16px}.auth-panel{width:min(430px,100%);background:#24121b;color:white;border:1px solid #c7a45b;border-radius:18px;padding:22px}.auth-panel input{width:100%;padding:13px;margin:6px 0;background:#120910;color:white;border:1px solid #92734a;border-radius:9px}.muted{color:#806e5d}.status{font-size:12px;line-height:1.5;overflow-wrap:anywhere}.small-note{font-size:11px;line-height:1.5;color:#806e5d}.thumbs{display:flex;gap:8px;flex-wrap:wrap}.event-actions{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+  </style>
+</head>
+<body class="min-h-screen py-5 px-3 flex justify-center">
+  <main class="w-full max-w-xl space-y-4 pb-28">
+    <header class="card rounded-2xl p-5 text-center">
+      <p class="text-[10px] tracking-[.3em] uppercase text-[#a6805e] font-bold">Shubh Vivah Studio · Card-03</p>
+      <h1 class="font-serif text-3xl font-bold mt-1">A Garden of Forever</h1>
+      <p class="text-xs muted mt-1">Apni invitation details edit karein, photos upload karein aur save karein.</p>
+      <div class="mt-3 flex items-center justify-center gap-2 text-xs"><span id="accountLabel" class="rounded-full bg-[#f2eadf] px-3 py-1">Checking login…</span><button id="signOutBtn" type="button" class="hidden underline">Sign out</button></div>
+    </header>
+
+    <section class="card rounded-2xl p-4 space-y-3">
+      <h2 class="text-xs font-bold uppercase tracking-widest border-b border-[#eee2d3] pb-2 text-[#8c6b4f]">Invitation ID</h2>
+      <div class="flex gap-2"><input id="edId" class="inp min-w-0 flex-1" maxlength="80" placeholder="Example: rahul-priya-garden" autocomplete="off"><button id="loadBtn" class="btn border border-[#b08968] text-[#8c6b4f]" type="button">Load</button></div>
+      <p class="small-note">Purani invitation edit karne ke liye uski ID daalein aur Load dabayein. Nayi invitation ke liye ID khaali chhod sakte hain.</p>
+      <p id="loadedLabel" class="small-note font-semibold" aria-live="polite">Abhi koi saved invitation load nahi hui.</p>
+    </section>
+
+    <section class="card rounded-2xl p-4 space-y-3">
+      <h2 class="text-xs font-bold uppercase tracking-widest border-b border-[#eee2d3] pb-2 text-[#8c6b4f]">1. Couple & family details</h2>
+      <div class="field"><label class="lbl" for="edGroomName">Groom name</label><input id="edGroomName" class="inp" maxlength="100"></div>
+      <div class="field"><label class="lbl" for="edGroomParents">Groom parents</label><input id="edGroomParents" class="inp" maxlength="180"></div>
+      <div class="field"><label class="lbl" for="edGroomBio">Groom short message</label><input id="edGroomBio" class="inp" maxlength="220"></div>
+      <div class="field"><label class="lbl" for="edBrideName">Bride name</label><input id="edBrideName" class="inp" maxlength="100"></div>
+      <div class="field"><label class="lbl" for="edBrideParents">Bride parents</label><input id="edBrideParents" class="inp" maxlength="180"></div>
+      <div class="field"><label class="lbl" for="edBrideBio">Bride short message</label><input id="edBrideBio" class="inp" maxlength="220"></div>
+      <div class="field"><label class="lbl" for="edTagline">Invitation tagline</label><input id="edTagline" class="inp" maxlength="180"></div>
+    </section>
+
+    <section class="card rounded-2xl p-4 space-y-3">
+      <h2 class="text-xs font-bold uppercase tracking-widest border-b border-[#eee2d3] pb-2 text-[#8c6b4f]">2. Wedding date & venue</h2>
+      <div class="field"><label class="lbl" for="edDateLabel">Date display text</label><input id="edDateLabel" class="inp" placeholder="12 APRIL 2027" maxlength="100"></div>
+      <div class="field"><label class="lbl" for="edDateISO">Countdown date & time</label><input id="edDateISO" type="datetime-local" class="inp"></div>
+      <div class="field"><label class="lbl" for="edCity">City</label><input id="edCity" class="inp" maxlength="100"></div>
+      <div class="field"><label class="lbl" for="edState">State / country</label><input id="edState" class="inp" maxlength="160"></div>
+      <div class="field"><label class="lbl" for="edVenueNote">Venue note</label><textarea id="edVenueNote" class="inp" rows="3" maxlength="500"></textarea></div>
+    </section>
+
+    <section class="card rounded-2xl p-4 space-y-3">
+      <h2 class="text-xs font-bold uppercase tracking-widest border-b border-[#eee2d3] pb-2 text-[#8c6b4f]">3. Couple & opening photos</h2>
+      <p class="small-note">Phone se photo select karein. Photo automatically resize/compress hokar secure invitation media storage mein upload hogi.</p>
+      <div class="grid grid-cols-1 gap-3" id="singlePhotoFields">
+        <div class="flex items-center gap-3"><img id="previewCouple" class="photo-preview" alt="Hero couple preview"><div class="min-w-0 flex-1"><label class="lbl" for="photoCouple">Hero couple photo</label><input id="photoCouple" type="file" accept="image/jpeg,image/png,image/webp" class="text-xs w-full"></div></div>
+        <div class="flex items-center gap-3"><img id="previewGarden" class="photo-preview" alt="Opening background preview"><div class="min-w-0 flex-1"><label class="lbl" for="photoGarden">Opening garden background</label><input id="photoGarden" type="file" accept="image/jpeg,image/png,image/webp" class="text-xs w-full"></div></div>
+        <div class="flex items-center gap-3"><img id="previewGroom" class="photo-preview" alt="Groom preview"><div class="min-w-0 flex-1"><label class="lbl" for="photoGroom">Groom portrait</label><input id="photoGroom" type="file" accept="image/jpeg,image/png,image/webp" class="text-xs w-full"></div></div>
+        <div class="flex items-center gap-3"><img id="previewBride" class="photo-preview" alt="Bride preview"><div class="min-w-0 flex-1"><label class="lbl" for="photoBride">Bride portrait</label><input id="photoBride" type="file" accept="image/jpeg,image/png,image/webp" class="text-xs w-full"></div></div>
+      </div>
+    </section>
+
+    <section class="card rounded-2xl p-4 space-y-3">
+      <h2 class="text-xs font-bold uppercase tracking-widest border-b border-[#eee2d3] pb-2 text-[#8c6b4f]">4. Couple gallery</h2>
+      <input id="galleryFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple class="text-xs w-full">
+      <p class="small-note">Ek baar mein maximum 6 photos select karein. Nayi selection purani gallery ko replace karegi.</p>
+      <div id="galleryPreview" class="thumbs"></div>
+    </section>
+
+    <section class="card rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between gap-3 border-b border-[#eee2d3] pb-2"><h2 class="text-xs font-bold uppercase tracking-widest text-[#8c6b4f]">5. Events & slideshow</h2><button id="addEventBtn" type="button" class="btn border border-[#b08968] text-[#8c6b4f]">+ Add event</button></div>
+      <div id="eventsList" class="space-y-3"></div>
+    </section>
+
+    <section class="card rounded-2xl p-4 space-y-3 sticky bottom-2">
+      <button id="saveBtn" type="button" class="btn w-full bg-[#8c6b4f] text-white">Save invitation</button>
+      <div class="grid grid-cols-2 gap-2"><a id="viewBtn" href="index.html" target="_blank" rel="noopener" class="btn border border-[#8c6b4f] text-[#8c6b4f] text-center">View card</a><button id="copyBtn" type="button" class="btn border border-[#cbb7a0] text-[#5e4735]">Copy guest link</button></div>
+      <button id="adminVideoBtn" type="button" class="hidden btn w-full bg-[#14734a] text-white">Download Reel Video · Owner only</button>
+      <p id="status" class="status text-center" role="status" aria-live="polite">Ready.</p>
+    </section>
+  </main>
+
+  <div id="authShade" class="auth-shade" hidden>
+    <div class="auth-panel">
+      <p class="text-[10px] tracking-[.25em] uppercase text-[#e3c77e]">Shubh Vivah Studio</p>
+      <h2 class="font-serif text-3xl font-bold mt-1">Customer Login</h2>
+      <p class="text-xs text-gray-300 mt-2">Invitation edit aur save karne ke liye login karein.</p>
+      <input id="authEmail" type="email" placeholder="Email address" autocomplete="email">
+      <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password" minlength="6">
+      <div class="flex gap-2 mt-3"><button id="loginBtn" type="button" class="btn flex-1 bg-[#d8b66c] text-[#24121b]">Login</button><button id="signupBtn" type="button" class="btn flex-1 border border-[#d8b66c] text-[#f2d99a]">Create account</button></div>
+      <p id="authMessage" class="text-xs text-[#f4d58b] mt-3" aria-live="polite"></p>
+      <a href="../../saved.html" class="text-xs text-[#e9d39f] underline inline-block mt-2">Open Customer Portal</a>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    "use strict";
+    const CONFIG = window.SVS_CONFIG || {};
+    const BUCKET = "svs-invitation-media";
+    const DEFAULT_PHOTOS = {
+      garden: "https://id-preview--f7e3404f-5f34-4ab7-9e9a-476233a2f63e.lovable.app/__l5e/assets-v1/1e48a2ec-d912-4668-a601-100f834a4e9d/romantic-garden.png",
+      couple: "https://id-preview--f7e3404f-5f34-4ab7-9e9a-476233a2f63e.lovable.app/__l5e/assets-v1/2284094e-d3f4-4f2b-9f57-6aff43dd4e62/couple-hq.webp",
+      groom: "https://id-preview--f7e3404f-5f34-4ab7-9e9a-476233a2f63e.lovable.app/__l5e/assets-v1/92986b47-4e0d-4534-8a16-d873324cc3e1/groom.webp",
+      bride: "https://id-preview--f7e3404f-5f34-4f7b-8a6b-91b6d187acc1/bride.webp"
+    };
+    const DEFAULT_CFG = {
+      weddingDateISO:"2027-04-12T00:00", dateLabel:"12 APRIL 2027", city:"Ujjain", state:"Madhya Pradesh, India",
+      venueNote:"Exact venue and ceremony timings to follow.", tagline:"Two souls. One beautiful beginning.",
+      groom:{name:"Rahul",parents:"Mrs. Soniya & Mr. Mukesh",bio:"His favourite adventure? A lifetime with her.",photo:DEFAULT_PHOTOS.groom},
+      bride:{name:"Priya",parents:"Mrs. Ridhi & Mr. Ashok",bio:"Her favourite place? Right beside him.",photo:DEFAULT_PHOTOS.bride},
+      photos:{garden:DEFAULT_PHOTOS.garden,couple:DEFAULT_PHOTOS.couple,couplePhone:DEFAULT_PHOTOS.couple},
+      gallery:[DEFAULT_PHOTOS.couple,DEFAULT_PHOTOS.garden],
+      events:[
+        {name:"Haldi & Mehendi",tag:"SUNSHINE & HENNA",detail:"Golden moments. Colourful beginnings.",date:"Schedule to be announced",images:[]},
+        {name:"Sangeet Night",tag:"DANCE UNDER THE STARS",detail:"An evening of music, magic & a little mischief.",date:"Schedule to be announced",images:[]},
+        {name:"The Wedding",tag:"SEVEN VOWS. ONE FOREVER.",detail:"A sacred promise, surrounded by love.",date:"12 April 2027 · Ujjain",images:[]}
+      ]
+    };
+    const $ = id => document.getElementById(id);
+    const clone = value => JSON.parse(JSON.stringify(value));
+    const safeText = (v, fallback="") => typeof v === "string" ? v.slice(0,2000) : fallback;
+    let cfg = clone(DEFAULT_CFG), currentUser = null, currentRole = "customer", loadedRecord = null, busy = false;
+
+    if (!CONFIG.supabaseUrl || !CONFIG.supabasePublishableKey || !window.supabase) {
+      $("status").textContent = "config.js missing/incomplete. Root config.js ko check karein.";
+      $("saveBtn").disabled = true;
+      return;
+    }
+    const sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabasePublishableKey);
+
+    function setStatus(message, isError=false) {
+      $("status").textContent = message;
+      $("status").style.color = isError ? "#b42318" : "#5e4735";
+    }
+    function cleanId(value) {
+      const id = String(value || "").trim();
+      return /^[a-zA-Z0-9_-]{1,80}$/.test(id) ? id : "";
+    }
+    function mergeConfig(data) {
+      const d = data && typeof data === "object" ? data : {};
+      return {
+        ...clone(DEFAULT_CFG), ...d,
+        groom:{...clone(DEFAULT_CFG.groom),...(d.groom || {})},
+        bride:{...clone(DEFAULT_CFG.bride),...(d.bride || {})},
+        photos:{...clone(DEFAULT_CFG.photos),...(d.photos || {})},
+        gallery:Array.isArray(d.gallery) ? d.gallery.filter(x=>typeof x === "string") : clone(DEFAULT_CFG.gallery),
+        events:Array.isArray(d.events) ? d.events.map(ev=>({...ev,images:Array.isArray(ev.images)?ev.images:[]})) : clone(DEFAULT_CFG.events)
+      };
+    }
+    function setPreview(id,url) {
+      const img=$(id);
+      if (!img) return;
+      img.src = typeof url === "string" && /^https:\/\//i.test(url) ? url : "";
+    }
+    function fillForm() {
+      $("edGroomName").value=cfg.groom.name||""; $("edGroomParents").value=cfg.groom.parents||""; $("edGroomBio").value=cfg.groom.bio||"";
+      $("edBrideName").value=cfg.bride.name||""; $("edBrideParents").value=cfg.bride.parents||""; $("edBrideBio").value=cfg.bride.bio||"";
+      $("edTagline").value=cfg.tagline||""; $("edDateLabel").value=cfg.dateLabel||""; $("edDateISO").value=(cfg.weddingDateISO||"2027-04-12T00:00").slice(0,16);
+      $("edCity").value=cfg.city||""; $("edState").value=cfg.state||""; $("edVenueNote").value=cfg.venueNote||"";
+      setPreview("previewCouple",cfg.photos.couple); setPreview("previewGarden",cfg.photos.garden); setPreview("previewGroom",cfg.groom.photo); setPreview("previewBride",cfg.bride.photo);
+      renderGallery(); renderEvents();
+    }
+    function collectForm() {
+      cfg.groom.name=$("edGroomName").value.trim(); cfg.groom.parents=$("edGroomParents").value.trim(); cfg.groom.bio=$("edGroomBio").value.trim();
+      cfg.bride.name=$("edBrideName").value.trim(); cfg.bride.parents=$("edBrideParents").value.trim(); cfg.bride.bio=$("edBrideBio").value.trim();
+      cfg.tagline=$("edTagline").value.trim(); cfg.dateLabel=$("edDateLabel").value.trim(); cfg.weddingDateISO=$("edDateISO").value;
+      cfg.city=$("edCity").value.trim(); cfg.state=$("edState").value.trim(); cfg.venueNote=$("edVenueNote").value.trim();
+      cfg.events=Array.from($("eventsList").children).map(box=>({
+        name:box.querySelector("[data-field=name]").value.trim(), tag:box.querySelector("[data-field=tag]").value.trim(),
+        detail:box.querySelector("[data-field=detail]").value.trim(), date:box.querySelector("[data-field=date]").value.trim(),
+        images:Array.isArray(box._eventImages)?box._eventImages:[]
+      })).filter(ev=>ev.name);
+      return cfg;
+    }
+    function renderGallery() {
+      const wrap=$("galleryPreview"); wrap.replaceChildren();
+      (cfg.gallery||[]).forEach((url,index)=>{
+        const img=document.createElement("img"); img.className="photo-preview"; img.alt="Gallery photo "+(index+1); img.src=url; wrap.append(img);
+      });
+      if (!cfg.gallery.length) wrap.textContent="No gallery photos added yet.";
+    }
+    function makeField(label,value,field,placeholder="") {
+      const wrap=document.createElement("div"); wrap.className="field";
+      const lab=document.createElement("label"); lab.className="lbl"; lab.textContent=label;
+      const input=document.createElement("input"); input.className="inp"; input.value=value||""; input.placeholder=placeholder; input.maxLength=field==="detail"?500:180; input.dataset.field=field;
+      wrap.append(lab,input); return wrap;
+    }
+    function renderEvents() {
+      const wrap=$("eventsList"); wrap.replaceChildren();
+      cfg.events.forEach((ev,index)=>{
+        const box=document.createElement("div"); box.className="event-box"; box._eventImages=Array.isArray(ev.images)?[...ev.images]:[];
+        const heading=document.createElement("p"); heading.className="text-xs font-bold text-[#8c6b4f]"; heading.textContent="Event "+(index+1); box.append(heading);
+        box.append(makeField("Event name",ev.name,"name","Haldi / Sangeet / Wedding"));
+        box.append(makeField("Tagline",ev.tag,"tag","Celebration tagline"));
+        box.append(makeField("Short detail",ev.detail,"detail","Event description"));
+        box.append(makeField("Date / venue",ev.date,"date","Date and time"));
+        const photoWrap=document.createElement("div"); photoWrap.className="field";
+        const lab=document.createElement("label"); lab.className="lbl"; lab.textContent="Event slideshow photos (up to 4)";
+        const file=document.createElement("input"); file.type="file"; file.accept="image/jpeg,image/png,image/webp"; file.multiple=true; file.className="text-xs w-full";
+        const count=document.createElement("p"); count.className="small-note"; count.textContent=box._eventImages.length+" photo(s) saved for this event.";
+        file.addEventListener("change",async e=>{
+          const files=Array.from(e.target.files||[]).slice(0,4); if(!files.length)return;
+          try{setStatus("Event photos uploading…"); const urls=await uploadFiles(files,"event-"+(index+1)); box._eventImages=urls; count.textContent=urls.length+" photo(s) uploaded."; setStatus("Event photos uploaded. Save invitation to publish the changes.");}
+          catch(err){setStatus(err.message||String(err),true);} finally{file.value="";}
+        });
+        photoWrap.append(lab,file,count); box.append(photoWrap);
+        const actions=document.createElement("div"); actions.className="event-actions";
+        const remove=document.createElement("button"); remove.type="button"; remove.className="text-xs font-bold text-red-700 underline"; remove.textContent="Remove event"; remove.addEventListener("click",()=>{box.remove();});
+        const photoCount=document.createElement("span"); photoCount.className="small-note"; photoCount.textContent="";
+        actions.append(remove,photoCount); box.append(actions); wrap.append(box);
+      });
+    }
+    async function compressImage(file) {
+      if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Sirf JPG, PNG ya WEBP photo select karein.");
+      if (file.size > 15*1024*1024) throw new Error("Photo 15 MB se chhoti honi chahiye.");
+      const source=await new Promise((resolve,reject)=>{const img=new Image(); const url=URL.createObjectURL(file); img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Photo open nahi ho paayi."));};img.src=url;});
+      const scale=Math.min(1,1800/Math.max(source.width,source.height)); const canvas=document.createElement("canvas"); canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));
+      const ctx=canvas.getContext("2d"); if(!ctx)throw new Error("Image compression browser mein available nahi hai.");ctx.drawImage(source,0,0,canvas.width,canvas.height);
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.82)); if(!blob)throw new Error("Photo compress nahi ho paayi."); return blob;
+    }
+    async function uploadFiles(files,label) {
+      if(!currentUser)throw new Error("Photo upload ke liye login zaroori hai.");
+      const uploaded=[];
+      for(const file of files){
+        const blob=await compressImage(file); const ext="jpg"; const id=cleanId($("edId").value)||"new-"+Date.now().toString(36);
+        const path=currentUser.id+"/"+id+"/"+label+"-"+crypto.randomUUID()+"."+ext;
+        const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:"image/jpeg",cacheControl:"31536000",upsert:false});
+        if(error)throw new Error("Photo upload error: "+error.message);
+        const {data}=sb.storage.from(BUCKET).getPublicUrl(path);
+        if(!data?.publicUrl)throw new Error("Uploaded photo ka public URL nahi mila.");
+        uploaded.push(data.publicUrl);
+      }
+      return uploaded;
+    }
+    async function uploadSingle(inputId,target,previewId) {
+      const file=$(inputId).files?.[0]; if(!file)return;
+      try{setStatus("Photo upload ho rahi hai…"); const [url]=await uploadFiles([file],target); if(target==="couple"){cfg.photos.couple=url;cfg.photos.couplePhone=url;} else if(target==="garden")cfg.photos.garden=url; else if(target==="groom")cfg.groom.photo=url; else if(target==="bride")cfg.bride.photo=url; setPreview(previewId,url);setStatus("Photo upload ho gayi. Save invitation dabakar publish karein.");}
+      catch(err){setStatus(err.message||String(err),true);} finally{$(inputId).value="";}
+    }
+    [ ["photoCouple","couple","previewCouple"],["photoGarden","garden","previewGarden"],["photoGroom","groom","previewGroom"],["photoBride","bride","previewBride"] ].forEach(([input,target,preview])=>$(input).addEventListener("change",()=>uploadSingle(input,target,preview)));
+    $("galleryFiles").addEventListener("change",async e=>{
+      const files=Array.from(e.target.files||[]).slice(0,6); if(!files.length)return;
+      try{setStatus("Gallery photos upload ho rahi hain…");cfg.gallery=await uploadFiles(files,"gallery");renderGallery();setStatus("Gallery photos upload ho gayi. Save invitation dabayein.");}
+      catch(err){setStatus(err.message||String(err),true);} finally{e.target.value="";}
+    });
+
+    async function refreshRole() {
+      currentRole="customer"; $("adminVideoBtn").classList.add("hidden");
+      if(!currentUser)return;
+      const {data,error}=await sb.from("profiles").select("role").eq("id",currentUser.id).maybeSingle();
+      if(!error && data && ["admin","owner"].includes(String(data.role||"").toLowerCase())){currentRole=String(data.role).toLowerCase();$("adminVideoBtn").classList.remove("hidden");}
+    }
+    function showAuth(show){$("authShade").hidden=!show;$("signOutBtn").classList.toggle("hidden",show||!currentUser);}
+    async function setUser(user) {
+      currentUser=user||null;
+      $("accountLabel").textContent=currentUser?"Logged in: "+(currentUser.email||"Customer"):"Login required";
+      showAuth(!currentUser);
+      if(currentUser)await refreshRole();else{$("adminVideoBtn").classList.add("hidden");currentRole="customer";}
+    }
+    async function authAction(mode) {
+      const email=$("authEmail").value.trim(),password=$("authPassword").value;
+      if(!email||!password){$("authMessage").textContent="Email aur password dono bharein.";return;}
+      if(password.length<6){$("authMessage").textContent="Password minimum 6 characters ka hona chahiye.";return;}
+      $("authMessage").textContent="Please wait…";
+      const result=mode==="login"?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});
+      if(result.error){$("authMessage").textContent=result.error.message;return;}
+      if(!result.data.session){$("authMessage").textContent="Account create ho gaya. Email confirmation ke baad login karein.";return;}
+      await setUser(result.data.user);$("authMessage").textContent="Login successful.";setStatus("Login successful.");
+    }
+    $("loginBtn").addEventListener("click",()=>authAction("login"));$("signupBtn").addEventListener("click",()=>authAction("signup"));
+    $("authPassword").addEventListener("keydown",e=>{if(e.key==="Enter")authAction("login");});
+    $("signOutBtn").addEventListener("click",async()=>{const {error}=await sb.auth.signOut();if(error)setStatus(error.message,true);else{loadedRecord=null;await setUser(null);setStatus("You have been signed out.");}});
+    sb.auth.onAuthStateChange((_event,session)=>{Promise.resolve().then(()=>setUser(session?.user||null));});
+
+    async function loadCard() {
+      if(!currentUser){showAuth(true);setStatus("Pehle login karein.",true);return;}
+      const id=cleanId($("edId").value);if(!id){setStatus("Valid Invitation ID daalein (letters, numbers, _ ya -).",true);return;}
+      setStatus("Invitation load ho rahi hai…");
+      const {data,error}=await sb.from("invitations").select("id,user_id,template,data").eq("id",id).maybeSingle();
+      if(error){setStatus("Load error: "+error.message,true);return;}
+      if(!data){loadedRecord=null;$("loadedLabel").textContent="Is ID par saved invitation nahi mili. Save karne par nayi invitation create hogi.";setStatus("Invitation nahi mili. Nayi invitation create kar sakte hain.");return;}
+      const isAdmin=["admin","owner"].includes(currentRole);
+      if(data.user_id!==currentUser.id&&!isAdmin){loadedRecord=null;setStatus("Access denied: ye invitation aapke account ki nahi hai.",true);return;}
+      loadedRecord={id:data.id,user_id:data.user_id,template:data.template};cfg=mergeConfig(data.data);fillForm();
+      $("loadedLabel").textContent="Loaded: "+id+" · Owner verified";syncViewBtn(id);setStatus("Saved invitation load ho gayi. Changes karke Save dabayein.");
+    }
+    function syncViewBtn(id){const url=new URL("index.html",window.location.href);url.searchParams.set("id",id);$("viewBtn").href=url.href;}
+    function makeNewId(){return "card3-"+crypto.randomUUID().replace(/-/g,"").slice(0,16);}
+    async function saveCard() {
+      if(busy)return false;if(!currentUser){showAuth(true);setStatus("Save karne ke liye login karein.",true);return false;}
+      collectForm();
+      if(!cfg.groom.name||!cfg.bride.name){setStatus("Groom aur Bride dono ke naam zaroor bharein.",true);return false;}
+      if(!cfg.weddingDateISO||Number.isNaN(Date.parse(cfg.weddingDateISO))){setStatus("Valid wedding countdown date/time select karein.",true);return false;}
+      let id=cleanId($("edId").value);if($("edId").value.trim()&&!id){setStatus("Invitation ID mein sirf letters, numbers, _ aur - allowed hain (max 80).",true);return false;}if(!id)id=makeNewId();
+      if(loadedRecord&&loadedRecord.id!==id){setStatus("ID badal gayi hai. Nayi ID save karne ke liye pehle Load na karein; ya purani ID wapas daalein.",true);return false;}
+      $("edId").value=id;busy=true;$("saveBtn").disabled=true;setStatus("Supabase par save ho raha hai…");
+      const payload={id,user_id:currentUser.id,template:"card-03",data:cfg};let result;
+      if(loadedRecord){
+        let query=sb.from("invitations").update({template:"card-03",data:cfg}).eq("id",id);
+        if(currentRole!=="admin"&&currentRole!=="owner")query=query.eq("user_id",currentUser.id);
+        result=await query.select("id,user_id").maybeSingle();
+      } else {
+        result=await sb.from("invitations").insert(payload).select("id,user_id").maybeSingle();
+      }
+      busy=false;$("saveBtn").disabled=false;
+      if(result.error){setStatus("Save error: "+result.error.message,true);return false;}
+      if(!result.data){setStatus("Save nahi hua: database ne update allow nahi kiya. Login/ownership aur RLS policy check karein.",true);return false;}
+      loadedRecord={id:result.data.id,user_id:result.data.user_id,template:"card-03"};syncViewBtn(id);$("loadedLabel").textContent="Saved: "+id+" · Invitation live";setStatus("Invitation successfully save ho gayi! View Card ya Copy Guest Link use karein.");return true;
+    }
+    async function copyLink(){const id=cleanId($("edId").value);if(!id){setStatus("Pehle invitation save karein, tab guest link milega.",true);return;}const url=new URL("index.html",window.location.href);url.searchParams.set("id",id);try{await navigator.clipboard.writeText(url.href);setStatus("Guest link copied: "+url.href);}catch(_){setStatus("Guest link: "+url.href);}}
+    async function downloadReelVideo(){
+      if(!currentUser){setStatus("Owner/Admin login required.",true);return;}
+      await refreshRole();if(!["admin","owner"].includes(currentRole)){setStatus("Ye feature sirf Owner/Admin ke liye hai.",true);$("adminVideoBtn").classList.add("hidden");return;}
+      const btn=$("adminVideoBtn");btn.disabled=true;const ok=await saveCard();btn.disabled=false;if(!ok)return;
+      const id=cleanId($("edId").value);try{sessionStorage.setItem("svs_admin_invitation",JSON.stringify({id,template:"card-03"}));window.location.href="../../index%20(3).html";}catch(err){setStatus("Video Studio open nahi hua: "+(err.message||err),true);}
+    }
+    $("loadBtn").addEventListener("click",loadCard);$("saveBtn").addEventListener("click",saveCard);$("copyBtn").addEventListener("click",copyLink);$("adminVideoBtn").addEventListener("click",downloadReelVideo);
+    $("addEventBtn").addEventListener("click",()=>{collectForm();cfg.events.push({name:"New Event",tag:"CELEBRATION",detail:"",date:"",images:[]});renderEvents();});
+    (async()=>{
+      fillForm();const {data,error}=await sb.auth.getUser();if(error)setStatus("Login status check: "+error.message,true);await setUser(data?.user||null);
+      const urlId=new URLSearchParams(location.search).get("id");if(urlId&&cleanId(urlId)){$("edId").value=urlId;if(currentUser)await loadCard();}
+    })();
+  })();
+  </script>
+  <a href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20need%20help" target="_blank" rel="noopener" style="position:fixed;right:14px;bottom:14px;z-index:999;background:#168b50;color:white;padding:11px 15px;border-radius:25px;text-decoration:none;font:600 13px Arial,sans-serif">WhatsApp Support</a>
+</body>
+</html>
