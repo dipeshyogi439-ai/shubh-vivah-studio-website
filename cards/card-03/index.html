@@ -709,16 +709,15 @@
       if (rawId && !id) console.warn("Invalid invitation ID; showing sample invitation.");
       if (id) {
         try {
-          const { data: result, error } = await sb.rpc("get_public_invitation", { p_id: id });
+          const { data, error } = await sb.rpc("get_public_invitation", { p_id: id });
           if (error) throw error;
-          const data = Array.isArray(result) ? result[0] : result;
-          if (data && data.data && typeof data.data === "object") {
-            cfg = { ...DEFAULT_CFG, ...data.data,
-              groom: { ...DEFAULT_CFG.groom, ...(data.data.groom || {}) },
-              bride: { ...DEFAULT_CFG.bride, ...(data.data.bride || {}) },
-              photos: { ...DEFAULT_CFG.photos, ...(data.data.photos || {}) },
-              gallery: Array.isArray(data.data.gallery) ? data.data.gallery : DEFAULT_CFG.gallery,
-              events: Array.isArray(data.data.events) ? data.data.events : DEFAULT_CFG.events
+          if (data && typeof data === "object" && !Array.isArray(data)) {
+            cfg = { ...DEFAULT_CFG, ...data,
+              groom: { ...DEFAULT_CFG.groom, ...(data.groom || {}) },
+              bride: { ...DEFAULT_CFG.bride, ...(data.bride || {}) },
+              photos: { ...DEFAULT_CFG.photos, ...(data.photos || {}) },
+              gallery: Array.isArray(data.gallery) ? data.gallery : DEFAULT_CFG.gallery,
+              events: Array.isArray(data.events) ? data.events : DEFAULT_CFG.events
             };
           } else { console.warn("Invitation not found; showing sample invitation."); }
         } catch (e) { console.warn("Invitation could not be loaded; showing sample invitation:", e); }
