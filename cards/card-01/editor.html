@@ -1,4 +1,120 @@
-        </button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubh Vivah Studio — Card-01 Editor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../config.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Montserrat', sans-serif; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .royal-card {
+      background: linear-gradient(145deg, #2d060a 0%, #1a0305 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .editor-input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      background: #2b0509; border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #fdf8ec; outline: none; font-size: 13px;
+    }
+    .editor-input:focus { border-color: #d4af37; }
+    .editor-label {
+      display: block; font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.1em; color: #d4af37; margin-bottom: 4px; font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-[#0f0204] text-[#fdf8ec] min-h-screen py-6 px-3 flex justify-center">
+
+  <div class="w-full max-w-lg space-y-5">
+    <div class="royal-card rounded-2xl p-5 text-center">
+      <p class="text-[10px] tracking-[0.3em] uppercase text-[#d4af37] font-semibold">Shubh Vivah Studio · Card-01</p>
+      <h1 class="font-serif text-2xl font-bold text-white mt-1">Royal Palace Editor</h1>
+      <p class="text-xs text-[#f3e5ab]/75 mt-1">Edit Card-01 &amp; save to Supabase — synced with guest link.</p>
+    </div>
+
+    <!-- 0. Invitation ID -->
+    <div class="royal-card rounded-2xl p-5 space-y-3">
+      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">0. Unique Invitation ID</h2>
+      <div class="flex gap-2">
+        <input id="edInviteId" type="text" placeholder="e.g. rahul-priya" class="editor-input flex-1" />
+        <button type="button" onclick="loadExistingCard()" class="px-4 py-2 rounded-xl border border-[#d4af37] text-[#d4af37] text-xs font-semibold uppercase">Load</button>
+      </div>
+      <p class="text-[10px] text-[#f3e5ab]/70">Guest link: <b>index.html?id=rahul-priya</b></p>
+    </div>
+
+    <!-- 1. Gate, Hero & Closing Text -->
+    <div class="royal-card rounded-2xl p-5 space-y-3">
+      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">1. Gate, Hero &amp; Closing Text</h2>
+      <div><label class="editor-label">Mantra / Top Line</label><input id="edMantra" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Blessing Line</label><input id="edBlessing" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Hero Heading</label><input id="edHeroHeading" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Footer Thank You Heading</label><input id="edThankYouTitle" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Footer Closing Note</label><input id="edThankYouNote" type="text" class="editor-input" /></div>
+    </div>
+
+    <!-- 2. Couple & Date -->
+    <div class="royal-card rounded-2xl p-5 space-y-3">
+      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">2. Couple &amp; Wedding Date</h2>
+      <div><label class="editor-label">Groom Name</label><input id="edGroomName" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Groom Parents</label><input id="edGroomParents" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Groom Bio</label><input id="edGroomBio" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Bride Name</label><input id="edBrideName" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Bride Parents</label><input id="edBrideParents" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Bride Bio</label><input id="edBrideBio" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Date Display Text</label><input id="edDateLabel" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">City / Location</label><input id="edCity" type="text" class="editor-input" /></div>
+      <div><label class="editor-label">Countdown Date &amp; Time</label><input id="edDateISO" type="datetime-local" class="editor-input" /></div>
+    </div>
+        <!-- 3. Photos & Previews -->
+    <div class="royal-card rounded-2xl p-5 space-y-4">
+      <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold border-b border-[#d4af37]/25 pb-2">3. Photos &amp; Previews</h2>
+      <div>
+        <label class="editor-label">Groom Photos (up to 3)</label>
+        <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event, 'groom')" class="text-xs text-[#f3e5ab] w-full" />
+        <div id="previewGroom" class="grid grid-cols-3 gap-2 mt-2"></div>
+      </div>
+      <div>
+        <label class="editor-label">Bride Photos (up to 3)</label>
+        <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event, 'bride')" class="text-xs text-[#f3e5ab] w-full" />
+        <div id="previewBride" class="grid grid-cols-3 gap-2 mt-2"></div>
+      </div>
+      <div>
+        <label class="editor-label">Royal Gallery Photos (up to 12)</label>
+        <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event, 'gallery')" class="text-xs text-[#f3e5ab] w-full" />
+        <div id="previewGallery" class="grid grid-cols-3 gap-2 mt-2"></div>
+      </div>
+    </div>
+
+    <!-- 4. Our Story -->
+    <div class="royal-card rounded-2xl p-5 space-y-3">
+      <div class="flex justify-between items-center border-b border-[#d4af37]/25 pb-2">
+        <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold">4. Our Story</h2>
+        <button type="button" onclick="addStoryRow()" class="text-[10px] px-3 py-1 rounded-full border border-[#d4af37] text-[#d4af37]">+ Add</button>
+      </div>
+      <div id="edStoryList" class="space-y-2.5"></div>
+    </div>
+
+    <!-- 5. Functions -->
+    <div class="royal-card rounded-2xl p-5 space-y-3">
+      <div class="flex justify-between items-center border-b border-[#d4af37]/25 pb-2">
+        <h2 class="text-xs tracking-widest uppercase text-[#f3e5ab] font-bold">5. Functions (Haldi, Mehendi...)</h2>
+        <button type="button" onclick="addFunctionRow()" class="text-[10px] px-3 py-1 rounded-full border border-[#d4af37] text-[#d4af37]">+ Add</button>
+      </div>
+      <div id="edFunctionList" class="space-y-2.5"></div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="royal-card rounded-2xl p-4 space-y-2.5 sticky bottom-3">
+      <button type="button" onclick="saveToSupabase()" id="saveBtn"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-[#f3e5ab] via-[#d4af37] to-[#b0891d] text-[#1a0305] font-bold text-xs uppercase tracking-wider">
+        Save To Supabase (Card-01)
+      </button>
       <div class="grid grid-cols-2 gap-2">
         <a id="openGuestBtn" href="index.html" target="_blank"
           class="py-2.5 rounded-xl border border-[#d4af37] text-[#d4af37] font-semibold text-[11px] uppercase tracking-wider text-center">
@@ -12,112 +128,7 @@
       <p id="statusMsg" class="hidden text-[11px] text-center text-[#f3e5ab] break-all"></p>
     </div>
   </div>
-    <script>
-    const svsPublicConfig = window.SVS_CONFIG || {};
-    if (!svsPublicConfig.supabaseUrl || !svsPublicConfig.supabasePublishableKey) throw new Error('Supabase config.js missing');
-    var sb = window.supabase.createClient(svsPublicConfig.supabaseUrl, svsPublicConfig.supabasePublishableKey);
-    // Shubh Vivah Studio: editor access requires a verified customer session.
-    window.SVS_USER = null;
-    function svsEditorAuth() {
-      if (document.getElementById('svsEditorAuth')) return;
-      const wrap=document.createElement('div'); wrap.id='svsEditorAuth';
-      wrap.style.cssText='position:fixed;inset:0;z-index:999999;background:rgba(10,4,8,.96);display:grid;place-items:center;padding:18px;font-family:Arial,sans-serif';
-      wrap.innerHTML='<div style="width:min(420px,100%);background:#24121b;border:1px solid #c7a45b;border-radius:18px;padding:24px;color:#fff"><h2 style="color:#f2d99a;margin:0 0 8px">Customer / Owner Login Required</h2><p style="font-size:13px;line-height:1.5;color:#ddd;margin:0 0 16px">Customer ya Owner/Admin account se login karein. Invitation private rahegi.</p><input id="svsAuthEmail" type="email" placeholder="Email address" autocomplete="email" style="box-sizing:border-box;width:100%;padding:13px;margin:6px 0;background:#120910;color:white;border:1px solid #92734a;border-radius:8px"><input id="svsAuthPass" type="password" placeholder="Password (minimum 6 characters)" autocomplete="current-password" style="box-sizing:border-box;width:100%;padding:13px;margin:6px 0;background:#120910;color:white;border:1px solid #92734a;border-radius:8px"><div style="display:flex;gap:8px;margin-top:12px"><button id="svsLogin" style="flex:1;padding:12px;background:#d8b66c;border:0;border-radius:8px;font-weight:bold">Login</button><button id="svsSignup" style="flex:1;padding:12px;background:transparent;color:#f2d99a;border:1px solid #d8b66c;border-radius:8px">Create account</button></div><p id="svsAuthMsg" style="font-size:12px;color:#f4d58b;line-height:1.5"></p><a href="../../saved.html" style="color:#e9d39f;font-size:12px">Open Customer Portal</a></div>';
-      document.body.appendChild(wrap);
-      const msg=wrap.querySelector('#svsAuthMsg');
-      async function finish(mode){const email=wrap.querySelector('#svsAuthEmail').value.trim();const password=wrap.querySelector('#svsAuthPass').value;if(!email||!password){msg.textContent='Email aur password bharein.';return;}msg.textContent='Please wait...';let result=mode==='login'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});if(result.error){msg.textContent=result.error.message;return;}if(!result.data.session){msg.textContent='Account created. Email confirmation ke baad login karein.';return;}window.SVS_USER=result.data.user;wrap.remove();}
-      wrap.querySelector('#svsLogin').onclick=()=>finish('login');wrap.querySelector('#svsSignup').onclick=()=>finish('signup');
-    }
-    (async function(){const {data}=await sb.auth.getSession();if(data.session){window.SVS_USER=data.session.user;}else{svsEditorAuth();}})();
-    sb.auth.onAuthStateChange((_event,session)=>{window.SVS_USER=session?.user||null;});
-
-
-    function makeSvgPortrait(label) {
-      var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='480' viewBox='0 0 360 480'><rect width='360' height='480' fill='#260407'/><circle cx='180' cy='180' r='70' fill='#d4af37' fill-opacity='0.22' stroke='#d4af37' stroke-width='2'/><path d='M90 420 C90 310 270 310 270 420' fill='#d4af37' fill-opacity='0.18' stroke='#d4af37' stroke-width='2'/><text x='180' y='455' fill='#f3e5ab' font-family='serif' font-size='20' text-anchor='middle'>" + label + "</text></svg>";
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-    var DEFAULT_CFG = {
-      inviteId: 'SVS-DEMO01',
-      mantra: '|| Shri Ganeshaya Namah ||',
-      blessing: 'With the blessings of our elders',
-      heroHeading: 'Royal Wedding Invitation',
-      thankYouTitle: 'Thank You',
-      thankYouNote: 'Your gracious presence and blessings will make our special day truly unforgettable.',
-      weddingDateISO: '2027-02-14T19:00',
-      weddingDateLabel: 'Sunday, 14th February 2027',
-      cityLabel: 'Ujjain, Madhya Pradesh',
-      groom: { name: 'Aarav', parents: 'Son of Mr. & Mrs. Sharma', bio: 'A loving son with a royal heart.', photos: [] },
-      bride: { name: 'Priya', parents: 'Daughter of Mr. & Mrs. Verma', bio: 'A graceful soul with a beautiful smile.', photos: [] },
-      gallery: [],
-      story: [],
-      functions: []
-    };
-
-    var cfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
-
-    function showStatus(msg) {
-      var el = document.getElementById('statusMsg');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
-
-    function escAttr(value) {
-      return String(value || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function mergeCfg(saved) {
-      var merged = JSON.parse(JSON.stringify(DEFAULT_CFG));
-      if (saved && typeof saved === 'object') {
-        Object.keys(saved).forEach(function(k) {
-          if (k === 'groom' || k === 'bride') merged[k] = Object.assign({}, merged[k], saved[k]);
-          else merged[k] = saved[k];
-        });
-      }
-      return merged;
-    }
-
-    function updateGuestLinkBtn(id) {
-      var url = window.location.href.replace(/editor\.html.*$/i, 'index.html') + '?id=' + encodeURIComponent(id);
-      document.getElementById('openGuestBtn').href = url;
-    }
-
-    function loadForm() {
-      document.getElementById('edInviteId').value = cfg.inviteId;
-      document.getElementById('edMantra').value = cfg.mantra;
-      document.getElementById('edBlessing').value = cfg.blessing;
-      document.getElementById('edHeroHeading').value = cfg.heroHeading;
-      document.getElementById('edThankYouTitle').value = cfg.thankYouTitle;
-      document.getElementById('edThankYouNote').value = cfg.thankYouNote;
-      document.getElementById('edGroomName').value = cfg.groom.name;
-      document.getElementById('edGroomParents').value = cfg.groom.parents;
-      document.getElementById('edGroomBio').value = cfg.groom.bio;
-      document.getElementById('edBrideName').value = cfg.bride.name;
-      document.getElementById('edBrideParents').value = cfg.bride.parents;
-      document.getElementById('edBrideBio').value = cfg.bride.bio;
-      document.getElementById('edDateLabel').value = cfg.weddingDateLabel;
-      document.getElementById('edCity').value = cfg.cityLabel;
-      document.getElementById('edDateISO').value = cfg.weddingDateISO;
-      updateGuestLinkBtn(cfg.inviteId);
-      renderPhotoPreviews();
-      renderStoryEditor();
-      renderFunctionEditor();
-    }
-           </button>
-      <div class="grid grid-cols-2 gap-2">
-        <a id="openGuestBtn" href="index.html" target="_blank"
-          class="py-2.5 rounded-xl border border-[#d4af37] text-[#d4af37] font-semibold text-[11px] uppercase tracking-wider text-center">
-          Open Guest Card
-        </a>
-        <button type="button" onclick="copyGuestLink()"
-          class="py-2.5 rounded-xl border border-[#d4af37]/60 text-[#f3e5ab] font-semibold text-[11px] uppercase tracking-wider">
-          Copy Guest Link
-        </button>
-      </div>
-      <p id="statusMsg" class="hidden text-[11px] text-center text-[#f3e5ab] break-all"></p>
-    </div>
-  </div>
-    <script>
+      <script>
     const svsPublicConfig = window.SVS_CONFIG || {};
     if (!svsPublicConfig.supabaseUrl || !svsPublicConfig.supabasePublishableKey) throw new Error('Supabase config.js missing');
     var sb = window.supabase.createClient(svsPublicConfig.supabaseUrl, svsPublicConfig.supabasePublishableKey);
@@ -207,35 +218,42 @@
         },
         story: Array.isArray(d.story) ? d.story : DEFAULT_CFG.story.slice(),
         functions: Array.isArray(d.functions) ? d.functions : DEFAULT_CFG.functions.slice(),
-        gallery: Array.isArray(d.gallery) ? d.gallery.slice(0, 12) : DEFAULT_CFG.gallery.slice()
+        gallery: Array.isArray(d.gallery) && d.gallery.length ? d.gallery.slice(0, 12) : DEFAULT_CFG.gallery.slice()
       };
     }
 
-    function showStatus(msg) {
+    function escAttr(value) {
+      return String(value || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function showStatus(message) {
       var el = document.getElementById('statusMsg');
-      el.textContent = msg;
+      el.textContent = message;
       el.classList.remove('hidden');
     }
 
     function updateGuestLinkBtn(id) {
-      var btn = document.getElementById('openGuestBtn');
-           if (btn) btn.href = 'index.html?id=' + encodeURIComponent(id);
+      document.getElementById('openGuestBtn').href = 'index.html?id=' + encodeURIComponent(id);
     }
-
-    function escAttr(v) {
-      return String(v || '').replace(/"/g, '&quot;');
-    }
-
-    function renderPhotoPreviews() {
-      function paint(target, list, maxCount) {
-        var el = document.getElementById('preview' + target.charAt(0).toUpperCase() + target.slice(1));
-        if (!el) return;
-        el.innerHTML = (list || []).slice(0, maxCount).map(function(src, idx) {
-          return '<div class="relative rounded-lg overflow-hidden border border-[#d4af37]/35 aspect-square bg-[#1a0305]">' +
-            '<img src="' + escAttr(src) + '" class="w-full h-full object-cover" />' +
-            '<button type="button" onclick="removePhoto(\'' + target + '\',' + idx + ')" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/75 text-[#f3e5ab] text-[10px]">✕</button>' +
-            '</div>';
-        }).join('');
+                  function renderPhotoPreviews() {
+      function paint(target, list, max) {
+        var wrap = document.getElementById(target === 'groom' ? 'previewGroom' : target === 'bride' ? 'previewBride' : 'previewGallery');
+        wrap.innerHTML = '';
+        (list || []).slice(0, max).forEach(function(src, idx) {
+          var box = document.createElement('div');
+          box.className = 'relative';
+          var img = document.createElement('img');
+          img.src = src;
+          img.className = 'w-full h-24 object-cover rounded-lg border border-[#d4af37]/40';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = '×';
+          btn.className = 'absolute top-1 right-1 bg-black/80 text-white rounded-full w-6 h-6';
+          btn.onclick = function() { removePhoto(target, idx); };
+          box.appendChild(img);
+          box.appendChild(btn);
+          wrap.appendChild(box);
+        });
       }
       paint('groom', cfg.groom.photos, 3);
       paint('bride', cfg.bride.photos, 3);
@@ -272,33 +290,18 @@
       renderFunctionEditor();
     }
 
-    async function svsRequireCurrentUser() {
-      const sessionResult = await sb.auth.getSession();
-      if (sessionResult.error || !sessionResult.data || !sessionResult.data.session) {
-        window.SVS_USER = null;
-        svsEditorAuth();
-        showStatus('Session expire ho gaya. Dobara login karein.');
-        return null;
-      }
-      window.SVS_USER = sessionResult.data.session.user;
-      return window.SVS_USER;
-    }
-
     async function loadExistingCard() {
-      var user = await svsRequireCurrentUser();
-      if (!user) return;
       var id = document.getElementById('edInviteId').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
       if (!id) return showStatus('Pehle Invitation ID daalo.');
-      showStatus('Loading your invitation...');
-      var res = await sb.from('invitations').select('data').eq('id', id).eq('user_id', user.id).maybeSingle();
-      if (res.error) return showStatus('Load error: ' + res.error.message);
+      showStatus('Loading...');
+      var res = await sb.from('invitations').select('data').eq('id', id).single();
       if (res.data && res.data.data) {
         cfg = mergeCfg(res.data.data);
         cfg.inviteId = id;
         loadForm();
-        showStatus('Aapki invitation load ho gayi.');
+        showStatus('Card loaded from Supabase!');
       } else {
-        showStatus('Is ID par aapki invitation nahi mili. Nayi ID se save karein.');
+        showStatus('Ye ID nahi mili. Naya card save kar sakte hain.');
       }
     }
 
@@ -335,7 +338,7 @@
         box.querySelector('input[type="file"]').onchange = function(e) {
           var file = e.target.files[0];
           if (!file) return;
-                   var r = new FileReader();
+          var r = new FileReader();
           r.onload = function() { cfg.functions[idx].image = r.result; showStatus('Event photo updated! Tap Save To Supabase.'); };
           r.readAsDataURL(file);
         };
@@ -372,10 +375,8 @@
         showStatus('Photos loaded! Tap Save To Supabase.');
       });
     }
-
-    async function saveToSupabase() {
-      var user = await svsRequireCurrentUser();
-      if (!user) return;
+                  async function saveToSupabase() {
+      if (!window.SVS_USER) { showStatus('Please login first.'); return; }
       var cleanId = (document.getElementById('edInviteId').value.trim() || cfg.inviteId).replace(/[^a-zA-Z0-9_-]/g, '');
       if (!cleanId || cleanId === DEFAULT_CFG.inviteId) cleanId = 'SVS-' + Math.random().toString(36).slice(2, 9).toUpperCase();
       cfg.inviteId = cleanId;
@@ -420,10 +421,10 @@
 
       var res = await sb.from('invitations').upsert({
         id: cleanId,
-        user_id: user.id,
+        user_id: window.SVS_USER.id,
         template: 'card-01',
         data: cfg
-      }, { onConflict: 'id' });
+      });
 
       btn.disabled = false;
       if (res.error) {
