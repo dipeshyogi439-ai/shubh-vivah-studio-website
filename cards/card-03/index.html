@@ -709,8 +709,9 @@
       if (rawId && !id) console.warn("Invalid invitation ID; showing sample invitation.");
       if (id) {
         try {
-          const { data, error } = await sb.from("invitations").select("data").eq("id", id).maybeSingle();
+          const { data: result, error } = await sb.rpc("get_public_invitation", { p_id: id });
           if (error) throw error;
+          const data = Array.isArray(result) ? result[0] : result;
           if (data && data.data && typeof data.data === "object") {
             cfg = { ...DEFAULT_CFG, ...data.data,
               groom: { ...DEFAULT_CFG.groom, ...(data.data.groom || {}) },
