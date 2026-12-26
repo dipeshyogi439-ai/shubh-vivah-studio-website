@@ -56,7 +56,7 @@
       position: absolute; top: -12px; width: 120px; height: 120px; border-radius: 50%;
       border: 1px solid rgba(212, 175, 55, 0.5); animation: pulseRing 2.2s infinite ease-out; pointer-events: none;
     }
-    @keyframes pulseRing {
+        @keyframes pulseRing {
       0% { transform: scale(0.9); opacity: 0.9; }
       100% { transform: scale(1.35); opacity: 0; }
     }
@@ -114,7 +114,7 @@
 
   <!-- Main Container (100% Clean Guest View) -->
   <main id="mainContent" class="relative w-full max-w-[480px] min-h-screen bg-[#1a0305] jaali-bg opacity-0 transition-opacity duration-1000 pb-24">
-    <!-- 1. HERO -->
+        <!-- 1. HERO -->
     <section class="min-h-[88vh] flex flex-col justify-between items-center text-center px-6 py-12">
       <div>
         <p class="text-[10px] tracking-[0.35em] text-[#d4af37] uppercase font-semibold">|| Shri Ganeshaya Namah ||</p>
@@ -141,7 +141,7 @@
         <p class="text-[10px] tracking-[0.3em] text-[#d4af37] uppercase">Counting Down To Forever</p>
         <div class="grid grid-cols-4 gap-2 mt-4">
           <div class="bg-[#1a0305]/80 border border-[#d4af37]/30 rounded-xl py-3">
-                        <div id="cd-days" class="font-serif text-2xl font-bold gold-text">00</div>
+            <div id="cd-days" class="font-serif text-2xl font-bold gold-text">00</div>
             <div class="text-[9px] uppercase tracking-wider text-[#f3e5ab]/70">Days</div>
           </div>
           <div class="bg-[#1a0305]/80 border border-[#d4af37]/30 rounded-xl py-3">
@@ -173,7 +173,7 @@
           <button type="button" onclick="changeCoupleSlide('groom', -1)" class="slide-btn left-2"><i class="fa-solid fa-chevron-left"></i></button>
           <button type="button" onclick="changeCoupleSlide('groom', 1)" class="slide-btn right-2"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
-        <span class="inline-block mt-4 text-[9px] tracking-[0.28em] uppercase text-[#d4af37] border border-[#d4af37]/40 px-3 py-1 rounded-full">Groom</span>
+                <span class="inline-block mt-4 text-[9px] tracking-[0.28em] uppercase text-[#d4af37] border border-[#d4af37]/40 px-3 py-1 rounded-full">Groom</span>
         <h3 id="groomName" class="font-serif text-2xl font-bold text-white mt-2"></h3>
         <p id="groomParents" class="text-xs italic text-[#f3e5ab]/80 mt-1"></p>
         <p id="groomBio" class="text-xs text-[#fdf8ec]/75 mt-2"></p>
@@ -231,7 +231,7 @@
       <p class="mt-2 text-[9px] tracking-[0.25em] text-[#fdf8ec]/40 uppercase">Crafted by Shubh Vivah Studio</p>
     </section>
   </main>
-    <script>
+      <script>
     var SUPABASE_URL = 'https://grrnhomwlcwpamgtyhvk.supabase.co';
     var SUPABASE_KEY = 'sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM';
     var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -264,11 +264,11 @@
         { year: '2026', title: 'The Proposal', desc: 'Two hearts and two families united with blessings.' }
       ],
       functions: [
-        { name: 'Haldi', date: '12 Feb 2027 • 10:00 AM', venue: 'Hotel Rudraksh Resort, Ujjain', map: 'https://maps.google.com/?q=Hotel+Rudraksh+Resort+Ujjain', image: '01_Haldi.jpg' },
-        { name: 'Mehendi', date: '12 Feb 2027 • 4:00 PM', venue: 'Heritage Courtyard, Ujjain', map: 'https://maps.google.com/?q=Ujjain+Madhya+Pradesh', image: '02_Mehendi.jpg' },
-        { name: 'Sangeet', date: '13 Feb 2027 • 7:00 PM', venue: 'Grand Ballroom, Indore Road, Ujjain', map: 'https://maps.google.com/?q=Indore+Road+Ujjain', image: '03_Sangeet.jpg' },
-                { name: 'Wedding', date: '14 Feb 2027 • 7:00 PM', venue: 'Royal Mandap, Ujjain', map: 'https://maps.google.com/?q=Ujjain+Madhya+Pradesh', image: '04_Wedding.jpg' },
-        { name: 'Reception', date: '15 Feb 2027 • 7:30 PM', venue: 'Mahakal Heritage Garden, Ujjain', map: 'https://maps.google.com/?q=Mahakal+Lok+Ujjain', image: '05_Reception.jpg' }
+        { name: 'Haldi', date: '12 Feb 2027 • 10:00 AM', venue: 'Hotel Rudraksh Resort, Ujjain', map: 'https://maps.google.com/?q=Hotel+Rudraksh+Resort+Ujjain', image: '3709.jpg' },
+        { name: 'Mehendi', date: '12 Feb 2027 • 4:00 PM', venue: 'Heritage Courtyard, Ujjain', map: 'https://maps.google.com/?q=Ujjain+Madhya+Pradesh', image: '3708.jpg' },
+        { name: 'Sangeet', date: '13 Feb 2027 • 7:00 PM', venue: 'Grand Ballroom, Indore Road, Ujjain', map: 'https://maps.google.com/?q=Indore+Road+Ujjain', image: '3706.jpg' },
+        { name: 'Wedding', date: '14 Feb 2027 • 7:00 PM', venue: 'Royal Mandap, Ujjain', map: 'https://maps.google.com/?q=Ujjain+Madhya+Pradesh', image: '3707.jpg' },
+        { name: 'Reception', date: '15 Feb 2027 • 7:30 PM', venue: 'Mahakal Heritage Garden, Ujjain', map: 'https://maps.google.com/?q=Mahakal+Lok+Ujjain', image: '3710.jpg' }
       ],
       gallery: [makeSvgPortrait('Memory 1'), makeSvgPortrait('Memory 2'), makeSvgPortrait('Memory 3'), makeSvgPortrait('Memory 4')]
     };
@@ -290,7 +290,7 @@
           setTimeout(function() { gate.style.display = 'none'; }, 800);
         }
       }, 1900);
-    }
+          }
 
     function changeCoupleSlide(who, dir) {
       if (who === 'groom' && cfg.groom.photos.length) {
@@ -348,7 +348,7 @@
     function updateCountdown() {
       var target = new Date(cfg.weddingDateISO).getTime();
       var diff = Math.max(0, target - Date.now());
-      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
       document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
       document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
       document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
