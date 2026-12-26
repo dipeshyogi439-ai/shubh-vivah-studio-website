@@ -321,11 +321,10 @@
             body: JSON.stringify({ p_id: cleanId })
           });
           if (!res.ok) throw new Error(`Database returned HTTP ${res.status}. The secure guest invitation service is unavailable.`);
-          const rows = await res.json();
-          if (!Array.isArray(rows) || !rows.length || !rows[0].data || typeof rows[0].data !== "object") {
+          const d = await res.json();
+          if (!d || typeof d !== "object" || Array.isArray(d)) {
             throw new Error("This invitation was not found or is not publicly readable. Please ask the owner for the correct guest link.");
           }
-          const d = rows[0].data;
           STATE.id = cleanId;
           if (typeof d.mantra === "string") STATE.mantra = d.mantra.slice(0, 180);
           if (["emerald", "burgundy", "ivory", "midnight", "rosegold", "pastel", "redpalace", "classic"].includes(d.theme)) {
