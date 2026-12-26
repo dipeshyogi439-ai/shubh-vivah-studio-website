@@ -218,42 +218,35 @@
         },
         story: Array.isArray(d.story) ? d.story : DEFAULT_CFG.story.slice(),
         functions: Array.isArray(d.functions) ? d.functions : DEFAULT_CFG.functions.slice(),
-        gallery: Array.isArray(d.gallery) && d.gallery.length ? d.gallery.slice(0, 12) : DEFAULT_CFG.gallery.slice()
+                gallery: Array.isArray(d.gallery) ? d.gallery.slice(0, 12) : DEFAULT_CFG.gallery.slice()
       };
     }
 
-    function escAttr(value) {
-      return String(value || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function showStatus(message) {
+    function showStatus(msg) {
       var el = document.getElementById('statusMsg');
-      el.textContent = message;
+      el.textContent = msg;
       el.classList.remove('hidden');
     }
 
     function updateGuestLinkBtn(id) {
-      document.getElementById('openGuestBtn').href = 'index.html?id=' + encodeURIComponent(id);
+      var btn = document.getElementById('openGuestBtn');
+      if (btn) btn.href = 'index.html?id=' + encodeURIComponent(id);
     }
-                  function renderPhotoPreviews() {
-      function paint(target, list, max) {
-        var wrap = document.getElementById(target === 'groom' ? 'previewGroom' : target === 'bride' ? 'previewBride' : 'previewGallery');
-        wrap.innerHTML = '';
-        (list || []).slice(0, max).forEach(function(src, idx) {
-          var box = document.createElement('div');
-          box.className = 'relative';
-          var img = document.createElement('img');
-          img.src = src;
-          img.className = 'w-full h-24 object-cover rounded-lg border border-[#d4af37]/40';
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.textContent = '×';
-          btn.className = 'absolute top-1 right-1 bg-black/80 text-white rounded-full w-6 h-6';
-          btn.onclick = function() { removePhoto(target, idx); };
-          box.appendChild(img);
-          box.appendChild(btn);
-          wrap.appendChild(box);
-        });
+
+    function escAttr(v) {
+      return String(v || '').replace(/"/g, '&quot;');
+    }
+
+    function renderPhotoPreviews() {
+      function paint(target, list, maxCount) {
+        var el = document.getElementById('preview' + target.charAt(0).toUpperCase() + target.slice(1));
+        if (!el) return;
+        el.innerHTML = (list || []).slice(0, maxCount).map(function(src, idx) {
+          return '<div class="relative rounded-lg overflow-hidden border border-[#d4af37]/35 aspect-square bg-[#1a0305]">' +
+            '<img src="' + escAttr(src) + '" class="w-full h-full object-cover" />' +
+            '<button type="button" onclick="removePhoto(\'' + target + '\',' + idx + ')" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/75 text-[#f3e5ab] text-[10px]">✕</button>' +
+            '</div>';
+        }).join('');
       }
       paint('groom', cfg.groom.photos, 3);
       paint('bride', cfg.bride.photos, 3);
@@ -375,7 +368,7 @@
         showStatus('Photos loaded! Tap Save To Supabase.');
       });
     }
-                  async function saveToSupabase() {
+            async function saveToSupabase() {
       if (!window.SVS_USER) { showStatus('Please login first.'); return; }
       var cleanId = (document.getElementById('edInviteId').value.trim() || cfg.inviteId).replace(/[^a-zA-Z0-9_-]/g, '');
       if (!cleanId || cleanId === DEFAULT_CFG.inviteId) cleanId = 'SVS-' + Math.random().toString(36).slice(2, 9).toUpperCase();
