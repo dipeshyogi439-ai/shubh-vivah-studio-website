@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3ec">
+  <meta name="description" content="Wedding Invitation — A Garden of Forever">
+  <title>Rahul &amp; Priya — A Garden of Forever</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: oklch(.979 .009 78);
+      --foreground: oklch(.34 .029 54);
+      --card: oklch(.966 .018 68);
+      --primary: oklch(.51 .041 52);
+      --primary-foreground: oklch(.985 .006 75);
+      --secondary: oklch(.951 .016 54);
+      --muted-foreground: oklch(.54 .025 55);
+      --accent: oklch(.92 .027 36);
+      --border: oklch(.863 .025 72);
+      --rose: oklch(.66 .066 24);
+      --gold: oklch(.64 .06 70);
+      --cinema-ink: oklch(.26 .027 45);
+      --cinema-paper: oklch(.98 .012 77);
+      --cinema-shade: oklch(.2 .025 45 / .72);
+      --gate-paper: oklch(.93 .026 67);
+      --gate-blush: oklch(.86 .038 29);
+      --gate-foil: oklch(.53 .055 72);
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "DM Sans", sans-serif;
+      --font-script: "Italianno", cursive;
+      --paper-shadow: 0 22px 60px oklch(.4 .03 55 / .13), 0 2px 7px oklch(.4 .03 55 / .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+    body.sealed { overflow: hidden; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button, a { touch-action: manipulation; }
+    button:disabled { cursor: default; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3 { font-weight: 400; }
+    h1 em, h2 em { color: var(--rose); font-weight: 400; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .eyebrow { display: block; font-size: 9px; letter-spacing: 2.8px; font-weight: 500; color: var(--gold); }
+    .text-control { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: transparent; border: 0; padding: 10px; color: var(--primary); font-size: 10px; }
+    .sample-note { font-size: 9px; color: var(--muted-foreground); line-height: 1.8; margin-top: 24px; }
+    .ornament { display: inline-block; color: var(--gold); font-family: var(--font-serif); font-size: 30px; line-height: 1; }
+        /* Sealed couture opening */
+    .opening-scene {
+      position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 25px; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at center, var(--background), var(--secondary));
+    }
+    .opening-garden { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .2; z-index: -1; }
+    .opening-label { font-size: 8px; letter-spacing: 4px; color: var(--primary); margin: 0 0 10px; }
+    .opening-couple { font-family: var(--font-script); font-size: 72px; line-height: 1.07; text-align: center; margin: 0 0 22px; }
+    .opening-couple em { font-family: var(--font-serif); font-size: 35px; color: var(--gold); }
+    .gatefold {
+      position: relative; width: min(370px,80vw); height: 390px; perspective: 1400px;
+      background: var(--background); border: 1px solid var(--gold); box-shadow: 0 22px 60px color-mix(in oklch,var(--foreground) 22%,transparent);
+    }
+    .gatefold-inner {
+      position: absolute; inset: 12px; border: 1px solid var(--border); background: var(--background);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .gatefold-inner .ornament { margin-bottom: 22px; }
+    .gatefold-inner > span:not(.ornament) { font-family: var(--font-serif); font-style: italic; font-size: 18px; }
+    .gatefold-inner h2 { font-family: var(--font-serif); font-size: 43px; line-height: 1.1; margin: 20px 0; }
+    .gatefold-inner p { font-size: 8px; letter-spacing: 2px; }
+    .gate-door {
+      position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; border: 1px solid var(--gold); backface-visibility: hidden;
+      background: linear-gradient(110deg, var(--gate-paper), var(--background), var(--gate-paper));
+    }
+    .gate-door::before { content: ""; position: absolute; inset: 9px; border: 1px solid var(--gold); }
+    .gate-door::after { content: ""; position: absolute; inset: 15px; border: 1px solid var(--border); border-radius: 70px 70px 0 0; }
+    .gate-left { left: 0; transform-origin: left; }
+    .gate-right { right: 0; transform-origin: right; }
+    .opening-filigree { position: absolute; inset: 17px 18px; width: calc(100% - 36px); height: calc(100% - 34px); stroke: var(--gate-foil); stroke-width: .7; opacity: .65; }
+    .door-ornament { position: absolute; top: 25%; left: 0; right: 0; text-align: center; font-family: var(--font-serif); font-size: 58px; color: var(--gold); }
+    .gate-ribbon {
+      position: absolute; z-index: 3; top: 57%; left: -5px; right: -5px; height: 46px;
+      background: linear-gradient(var(--gate-blush), var(--accent), var(--gate-blush));
+      border-block: 1px solid var(--rose); box-shadow: 0 2px 6px color-mix(in oklch,var(--foreground) 10%,transparent);
+    }
+    .gate-seal {
+      position: absolute; top: calc(57% - 22px); left: calc(50% - 45px); z-index: 4; width: 90px; height: 90px; border-radius: 50%;
+      border: 7px double var(--gold); background: radial-gradient(circle at 35% 30%, var(--background), var(--gate-paper));
+      box-shadow: 0 4px 12px color-mix(in oklch,var(--foreground) 20%,transparent); color: var(--primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .gate-seal > span { font-family: var(--font-serif); font-size: 28px; }
+    .gate-seal i { font-size: 16px; color: var(--gold); }
+    .gate-seal small { font-size: 5px; letter-spacing: 2px; margin-top: 4px; }
+    .opening-dateline { font-size: 8px; letter-spacing: 2px; color: var(--primary); margin-top: 27px; }
+    .opening-dateline span { margin: 0 12px; color: var(--gold); }
+    .opening-message { font-family: var(--font-serif); font-style: italic; font-size: 16px; margin: 10px 0 0; color: var(--muted-foreground); }
+    .opening-text-button {
+      display: flex; gap: 13px; align-items: center; background: transparent; border: 0; border-bottom: 1px solid var(--gold);
+      margin-top: 8px; padding: 10px; font-size: 11px; color: var(--primary);
+    }
+    .opening-scene.opening { animation: gate-reveal 3s both; pointer-events: none; }
+    .opening .gate-left { animation: left-door 2s .2s forwards; }
+    .opening .gate-right { animation: right-door 2s .2s forwards; }
+    .opening .gate-ribbon, .opening .gate-seal { animation: seal-away .65s forwards; }
+    .opening .gatefold-inner { animation: keepsake-rise 2.5s forwards; }
+    @keyframes left-door { to { transform: rotateY(-115deg); } }
+    @keyframes right-door { to { transform: rotateY(115deg); } }
+    @keyframes seal-away { to { opacity: 0; transform: scale(1.4); } }
+    @keyframes keepsake-rise { 70%,100% { transform: translateZ(60px) scale(1.04); } }
+    @keyframes gate-reveal { 0%,78% { opacity: 1; } 100% { opacity: 0; } }
+        .couture-experience { overflow-x: clip; }
+    .couture-header { height: 86px; display: flex; align-items: center; justify-content: space-between; padding: 0 6%; gap: 15px; }
+    .couple-mark { text-decoration: none; display: flex; flex-direction: column; align-items: center; color: var(--foreground); }
+    .couple-mark > span { font-family: var(--font-serif); font-size: 33px; letter-spacing: -3px; }
+    .mark-amp { font-size: 21px; color: var(--gold); padding: 0 3px; }
+    .couple-mark small { font-size: 8px; letter-spacing: 2.2px; margin-top: 3px; }
+    .couture-header nav { display: flex; gap: 30px; }
+    .couture-header nav a { font-size: 11px; text-decoration: none; }
+
+    .cinematic-hero { height: 840px; min-height: 590px; position: relative; background: var(--cinema-ink); isolation: isolate; }
+    .hero-portrait { position: absolute; inset: 0; z-index: -2; background: var(--cinema-ink); }
+    .hero-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+    .cinematic-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--cinema-shade), transparent 62%); }
+    .cinematic-copy { color: var(--cinema-paper); text-align: center; position: absolute; bottom: 48px; left: 20px; right: 20px; }
+    .cinematic-copy > span { font-size: 10px; letter-spacing: 4px; }
+    .cinematic-copy h1 { color: var(--cinema-paper); font-family: var(--font-script); font-size: 110px; line-height: 1.1; margin: 23px 0 7px; text-shadow: 0 2px 20px var(--cinema-shade); }
+    .cinematic-copy h1 em { color: var(--cinema-paper); font-family: var(--font-serif); font-size: 50px; }
+    .cinematic-copy p { font-family: var(--font-serif); font-style: italic; font-size: 23px; }
+    .cinematic-copy > div { font-size: 10px; letter-spacing: 3px; margin-top: 22px; }
+    .cinematic-copy > div span { margin: 0 15px; }
+    .cinematic-copy a { text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 34px; font-size: 8px; letter-spacing: 2px; }
+
+    .love-ribbon { background: var(--secondary); border-block: 1px solid var(--border); display: flex; justify-content: center; align-items: center; gap: 32px; padding: 24px; color: var(--gold); }
+    .love-ribbon span:not(.ornament) { font-family: var(--font-serif); font-style: italic; font-size: 20px; }
+    .love-ribbon .ornament { font-size: 20px; }
+
+    .couple-section, .luxury-celebrations, .couple-gallery { text-align: center; padding: 80px 6%; max-width: 1280px; margin: auto; }
+    .couple-section > h2, .luxury-celebrations > h2, .couple-gallery > h2, .luxury-venue h2, .countdown-panel h2 { font-family: var(--font-serif); font-size: 54px; line-height: 1.07; margin: 20px 0 35px; }
+    .portrait-pair { display: grid; grid-template-columns: minmax(0,1fr) 70px minmax(0,1fr); align-items: center; max-width: 740px; margin: 40px auto 25px; }
+    .portrait-pair article > img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 160px 160px 0 0; padding: 9px; border: 1px solid var(--border); }
+    .portrait-pair article > span { display: block; font-size: 8px; letter-spacing: 3px; color: var(--gold); margin-top: 25px; }
+    .portrait-pair h3 { font-family: var(--font-script); font-size: 55px; margin: 8px 0; }
+    .portrait-pair p { font-family: var(--font-serif); font-style: italic; font-size: 18px; line-height: 1.5; color: var(--muted-foreground); }
+    .pair-heart { margin: auto; color: var(--rose); font-size: 30px; }
+    .parent-names { padding: 17px 8px 12px; margin: 12px auto 8px; border-block: 1px solid var(--border); min-height: 82px; }
+    .parent-names > span { font-size: 7px; letter-spacing: 1.7px; color: var(--gold); }
+    .portrait-pair .parent-names p { font-style: normal; color: var(--foreground); font-size: 20px; margin: 9px 0 0; }
+    .parent-names i { color: var(--gold); margin: 0 3px; }
+        .date-section { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 70px; padding: 70px 8%; background: var(--secondary); }
+    .countdown-panel { text-align: center; }
+    .countdown-panel h2 { font-size: 46px; }
+    .countdown { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-bottom: 26px; }
+    .countdown > div { border-block: 1px solid var(--border); padding: 20px 3px; }
+    .countdown strong { font-family: var(--font-serif); font-size: 46px; font-weight: 400; display: block; }
+    .countdown span { font-size: 7px; text-transform: uppercase; letter-spacing: 2px; }
+    .countdown-panel > p { font-size: 11px; letter-spacing: 1px; }
+    .countdown-panel small { font-size: 9px; color: var(--muted-foreground); }
+    .countdown-panel .text-control { margin: 10px auto 0; }
+
+    .calendar-panel { background: var(--background); border: 1px solid var(--border); padding: 30px; text-align: center; box-shadow: var(--paper-shadow); }
+    .calendar-heading > span { font-size: 7px; letter-spacing: 2px; color: var(--gold); }
+    .calendar-heading h3 { font-family: var(--font-serif); font-size: 38px; margin: 12px 0 25px; }
+    .calendar-heading em { color: var(--rose); }
+    .weekdays, .month-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); }
+    .weekdays { font-size: 9px; color: var(--gold); margin-bottom: 12px; }
+    .month-days > div { aspect-ratio: 1; display: grid; place-items: center; font-size: 12px; position: relative; }
+    .wedding-date > .day-number { position: relative; z-index: 2; }
+    .calendar-panel.heart-running .wedding-date { color: var(--primary-foreground); }
+    .travelling-heart { position: absolute; width: 40px; height: 40px; color: var(--rose); z-index: 1; overflow: visible; }
+    .travelling-heart.animate { animation: heart-journey 3s ease-in-out both; }
+    .heart-caption { font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--rose); margin: 20px 0 5px; }
+    @keyframes heart-journey {
+      0% { transform: translate(100%,-200%) scale(.55); } 20% { transform: translate(400%,-200%) scale(.7); }
+      40% { transform: translate(450%,-100%) scale(.8); } 65% { transform: translate(150%,-100%) scale(.9); }
+      85% { transform: translate(0,0) scale(1.15); } 100% { transform: translate(0,0) scale(1); }
+    }
+
+    .luxury-celebrations > p { font-size: 12px; color: var(--muted-foreground); }
+    .photo-events { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; margin-top: 40px; }
+    .photo-event { height: 510px; position: relative; overflow: hidden; text-align: left; color: var(--cinema-paper); background: var(--cinema-ink); }
+    .event-photo { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; opacity: 0; transition: opacity 1s; }
+    .event-photo.active { opacity: 1; }
+    .event-shade { position: absolute; inset: 0; background: linear-gradient(transparent 25%, var(--cinema-shade)); }
+    .event-content { position: absolute; left: 25px; right: 25px; bottom: 65px; }
+    .event-content > span { font-size: 7px; letter-spacing: 2px; }
+    .event-content h3 { font-family: var(--font-serif); font-size: 38px; line-height: 1.1; margin: 16px 0 10px; }
+    .event-content p { font-size: 11px; line-height: 1.6; }
+    .event-content small { display: block; margin-top: 14px; font-size: 9px; }
+    .event-controls { position: absolute; bottom: 18px; left: 25px; right: 25px; display: flex; align-items: center; justify-content: space-between; }
+    .event-controls > div { display: flex; gap: 8px; }
+    .event-controls > div button { width: 24px; height: 28px; border: 0; padding: 12px 0; background: color-mix(in oklch,var(--cinema-paper) 45%,transparent); background-clip: content-box; }
+    .event-controls > div button[aria-pressed="true"] { background-color: var(--cinema-paper); }
+    .event-controls > button { width: 34px; height: 34px; border-radius: 50%; background: transparent; border: 1px solid var(--cinema-paper); color: var(--cinema-paper); display: grid; place-items: center; font-size: 12px; }
+
+    .couple-gallery { padding-top: 30px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+    .gallery-grid button { padding: 0; border: 0; position: relative; overflow: hidden; background: var(--secondary); }
+    .gallery-grid img { width: 100%; aspect-ratio: 1.12; object-fit: cover; transition: transform .7s; }
+    .gallery-grid button:hover img { transform: scale(1.04); }
+    .gallery-grid button > span { position: absolute; bottom: 20px; left: 20px; right: 20px; color: var(--cinema-paper); display: flex; justify-content: space-between; font-size: 10px; text-shadow: 0 1px 6px var(--cinema-ink); }
+
+    .gallery-dialog { padding: 12px; background: var(--background); color: var(--foreground); width: min(650px,calc(100vw - 24px)); border: 1px solid var(--border); border-radius: 0; max-height: 92svh; overflow: auto; box-shadow: var(--paper-shadow); }
+    .gallery-dialog::backdrop { background: var(--cinema-shade); }
+    .gallery-dialog[open] { display: grid; gap: 12px; }
+    .gallery-dialog > img { width: 100%; height: auto; max-height: 72svh; object-fit: contain; }
+    .gallery-close { position: absolute; top: 18px; right: 18px; width: 34px; height: 34px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); font-size: 22px; z-index: 2; }
+    .gallery-dialog-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px; }
+    .gallery-dialog-controls span { font-size: 9px; letter-spacing: 1px; }
+    .gallery-dialog-controls button { padding: 8px 12px; background: transparent; color: var(--primary); border: 1px solid var(--border); font-size: 20px; }
+
+    .luxury-venue { text-align: center; background: var(--secondary); padding: 65px 25px; }
+    .luxury-venue > .ornament { margin-bottom: 20px; }
+    .luxury-venue h2 { margin-bottom: 20px; }
+    .luxury-venue p { font-size: 12px; }
+    .luxury-venue small { font-size: 10px; color: var(--muted-foreground); }
+
+    .closing-section { text-align: center; padding: 80px 20px 45px; }
+    .closing-section h2 { font-family: var(--font-serif); font-size: 48px; line-height: 1.13; margin: 20px 0 15px; }
+    .closing-section > p { font-size: 11px; color: var(--muted-foreground); line-height: 1.8; }
+    .hero-signature { font-family: var(--font-serif); font-size: 28px; margin: 24px 0 26px; }
+    .hero-signature span { color: var(--gold); font-style: italic; margin: 0 9px; }
+    .share-button { background: transparent; border: 1px solid var(--border); color: var(--foreground); display: flex; align-items: center; gap: 10px; padding: 13px 20px; margin: 25px auto 0; font-size: 10px; }
+    .share-status { min-height: 20px; font-size: 10px; color: var(--primary); margin-top: 8px; }
+    footer { text-align: center; padding: 26px 20px 36px; border-top: 1px solid var(--border); }
+    footer > span { font-family: var(--font-serif); font-size: 27px; }
+    footer p { font-size: 7px; letter-spacing: 2.5px; color: var(--gold); margin-top: 8px; }
+    footer small { font-size: 8px; color: var(--muted-foreground); }
+
+    @media (min-width:701px) {
+      .hero-portrait { width: min(760px,70%); left: 50%; transform: translateX(-50%); }
+      .hero-portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--cinema-ink), transparent 12%, transparent 88%, var(--cinema-ink)); pointer-events: none; }
+    }
+    @media (max-width:700px) {
+      .couture-header { height: 76px; padding: 0 20px; }
+      .couture-header nav { display: none; }
+      .cinematic-hero { height: 85svh; min-height: 650px; }
+      .cinematic-copy h1 { font-size: 70px; }
+      .cinematic-copy h1 em { font-size: 34px; }
+      .portrait-pair { grid-template-columns: minmax(0,1fr) 30px minmax(0,1fr); gap: 6px; }
+      .portrait-pair h3 { font-size: 45px; }
+      .date-section { grid-template-columns: minmax(0,1fr); gap: 35px; padding: 45px 24px; }
+      .photo-events { grid-template-columns: minmax(0,1fr); }
+      .photo-event { height: 490px; }
+      .gallery-grid { gap: 10px; }
+      .gallery-grid img { aspect-ratio: .78; }
+      .opening-couple { font-size: 60px; }
+      .gatefold { height: min(390px,46svh); width: min(330px,80vw); }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="sealed">
+  <div class="couture-experience">
+    <section id="openingScene" class="opening-scene" role="dialog" aria-modal="true" aria-label="Wedding Invitation">
+      <img id="openingGardenImg" class="opening-garden" alt="" />
+      <span class="opening-label">THE WEDDING OF</span>
+      <h1 id="openingCouple" class="opening-couple">Rahul <em>&amp;</em> Priya</h1>
+
+      <div class="gatefold">
+        <div class="gatefold-inner">
+          <span class="ornament" aria-hidden="true">❀</span>
+          <span>With our families’ blessings</span>
+          <h2>Our forever<br><em>begins here.</em></h2>
+          <p id="gateDateLine">12 APRIL 2027 · UJJAIN</p>
+        </div>
+        <div class="gate-door gate-left" aria-hidden="true"><span class="filigree-slot"></span><span id="leftInitial" class="door-ornament">R</span></div>
+        <div class="gate-door gate-right" aria-hidden="true"><span class="filigree-slot"></span><span id="rightInitial" class="door-ornament">P</span></div>
+        <div class="gate-ribbon" aria-hidden="true"></div>
+        <button id="sealButton" class="gate-seal" type="button" aria-label="Break the seal and open invitation">
+          <span id="sealInitials">R<i>&amp;</i>P</span>
+          <small>FOREVER</small>
+        </button>
+      </div>
+
+      <p id="openingDateline" class="opening-dateline">12 APRIL 2027 <span>✧</span> UJJAIN, INDIA</p>
+      <p class="opening-message">Some invitations are opened. This one is treasured.</p>
+      <button id="openTextButton" class="opening-text-button" type="button">Open our invitation <span aria-hidden="true">→</span></button>
+    </section>
+
+    <div id="invitationContent" inert aria-hidden="true">
+      <header class="couture-header">
+        <a href="#invitation" class="couple-mark" aria-label="Wedding invitation">
+          <span id="headerMark">R<span class="mark-amp">&amp;</span>P</span>
+          <small id="headerDateShort">12 · 04 · 2027</small>
+        </a>
+        <nav aria-label="Wedding navigation">
+          <a href="#our-story">Our story</a>
+          <a href="#celebrations">Celebrations</a>
+          <a href="#gallery">Gallery</a>
+        </nav>
+        <button id="replayOpening" class="text-control" type="button"><span aria-hidden="true">↻</span> Replay opening</button>
+      </header>
+            <main>
+        <section id="invitation" class="cinematic-hero">
+          <picture class="hero-portrait">
+            <source id="heroPhoneSource" media="(max-width:700px)">
+            <img id="heroCoupleImg" alt="Couple portrait" />
+          </picture>
+          <div class="cinematic-shade"></div>
+          <div class="cinematic-copy">
+            <span>A GARDEN OF FOREVER</span>
+            <h1 id="invitationTitle" tabindex="-1">Rahul <em>&amp;</em> Priya</h1>
+            <p id="heroTagline">Two souls. One beautiful beginning.</p>
+            <div id="heroDateLine">12 APRIL 2027 <span>·</span> UJJAIN, INDIA</div>
+            <a href="#our-story">UNFOLD OUR STORY <span aria-hidden="true">↓</span></a>
+          </div>
+        </section>
+
+        <div class="love-ribbon">
+          <span>With our families’ blessings</span>
+          <span class="ornament" aria-hidden="true">❀</span>
+          <span>And you by our side</span>
+        </div>
+
+        <section id="our-story" class="couple-section">
+          <span class="eyebrow">DESTINED TO FIND EACH OTHER</span>
+          <h2>In a world of many,<br><em>we found our one.</em></h2>
+          <div class="portrait-pair">
+            <article>
+              <img id="groomImg" alt="Groom portrait" />
+              <span>THE GROOM</span>
+              <h3 id="groomName">Rahul</h3>
+              <div class="parent-names"><span>BELOVED SON OF</span><p id="groomParents">Mrs. Soniya <i>&amp;</i> Mr. Mukesh</p></div>
+              <p id="groomBio">His favourite adventure?<br>A lifetime with her.</p>
+            </article>
+            <span class="pair-heart" aria-hidden="true">♡</span>
+            <article>
+              <img id="brideImg" alt="Bride portrait" />
+              <span>THE BRIDE</span>
+              <h3 id="brideName">Priya</h3>
+              <div class="parent-names"><span>BELOVED DAUGHTER OF</span><p id="brideParents">Mrs. Ridhi <i>&amp;</i> Mr. Ashok</p></div>
+              <p id="brideBio">Her favourite place?<br>Right beside him.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="date-section">
+          <div class="countdown-panel">
+            <span class="eyebrow">COUNTING EVERY LITTLE MOMENT</span>
+            <h2>Until we say <em>forever.</em></h2>
+            <div class="countdown" aria-label="Wedding countdown">
+              <div><strong id="countDays">—</strong><span>days</span></div>
+              <div><strong id="countHours">—</strong><span>hours</span></div>
+              <div><strong id="countMinutes">—</strong><span>minutes</span></div>
+              <div><strong id="countSeconds">—</strong><span>seconds</span></div>
+            </div>
+            <p id="countdownLabel">12 April 2027 · Monday · Ujjain</p>
+            <small>Counting to the start of our wedding day, India time.</small>
+            <div><button id="pauseCountdown" class="text-control" type="button">Ⅱ Pause countdown</button></div>
+          </div>
+
+          <section id="calendarPanel" class="calendar-panel" aria-label="Wedding date calendar">
+            <div class="calendar-heading">
+              <span>THE DAY OUR FOREVER BEGINS</span>
+              <h3 id="calendarTitle">April <em>2027</em></h3>
+            </div>
+            <div class="month-grid">
+              <div class="weekdays" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+              <div id="monthDays" class="month-days"></div>
+            </div>
+            <p id="heartCaption" class="heart-caption" role="status">Every heartbeat leads to you.</p>
+            <button id="replayHeart" class="text-control" type="button"><span aria-hidden="true">↻</span> Replay the heart</button>
+          </section>
+        </section>
+
+        <section id="celebrations" class="luxury-celebrations">
+          <span class="eyebrow">CHAPTERS OF HAPPINESS</span>
+          <h2>The celebrations <em>await.</em></h2>
+          <p>A little colour. A little dancing. A whole lot of love.</p>
+          <div id="photoEvents" class="photo-events"></div>
+        </section>
+
+        <section id="gallery" class="couple-gallery">
+          <span class="eyebrow">LITTLE MOMENTS. BIG FEELINGS.</span>
+          <h2>A love, <em>in frames.</em></h2>
+          <div id="galleryGrid" class="gallery-grid"></div>
+        </section>
+
+        <section id="venue" class="luxury-venue">
+          <span class="ornament" aria-hidden="true">⌖</span>
+          <span class="eyebrow">WHERE OUR NEW CHAPTER BEGINS</span>
+          <h2 id="venueCity">The sacred city of <em>Ujjain.</em></h2>
+          <p id="venueState">Madhya Pradesh, India</p>
+          <small id="venueNote">Exact venue and ceremony timings to follow.</small>
+        </section>
+
+        <section class="closing-section">
+          <span class="ornament" aria-hidden="true">❀</span>
+          <h2>All we need is love.<br><em>And you.</em></h2>
+          <p>With full hearts, we invite you to be part of our forever.</p>
+          <div id="closingSignature" class="hero-signature">Rahul <span>&amp;</span> Priya</div>
+          <span id="closingDateLine" class="eyebrow">12 APRIL 2027 · UJJAIN</span>
+          <button id="shareInvitation" class="share-button" type="button"><span aria-hidden="true">↗</span> Share the invitation</button>
+          <p id="shareStatus" class="share-status" role="status"></p>
+        </section>
+      </main>
+
+      <footer>
+        <span id="footerMark">R &amp; P</span>
+        <p>WITH LOVE, ALWAYS</p>
+        <small>Crafted by Shubh Vivah Studio</small>
+      </footer>
+    </div>
+
+    <dialog id="galleryDialog" class="gallery-dialog" aria-labelledby="galleryTitle">
+      <h2 id="galleryTitle" class="sr-only">Couple gallery</h2>
+      <button id="closeGallery" class="gallery-close" type="button" aria-label="Close gallery">×</button>
+      <img id="galleryImage" alt="Couple photograph" />
+      <div class="gallery-dialog-controls">
+        <button id="previousPhoto" type="button" aria-label="Previous photo">←</button>
+        <span id="galleryCounter" aria-live="polite"></span>
+        <button id="nextPhoto" type="button" aria-label="Next photo">→</button>
+      </div>
+    </dialog>
+  </div>
+    <script>
+    "use strict";
+    const svsConfig = window.SVS_CONFIG || {};
+    if (!svsConfig.supabaseUrl || !svsConfig.supabasePublishableKey) {
+      throw new Error("Shubh Vivah Studio config.js missing or incomplete.");
+    }
+    const sb = window.supabase.createClient(svsConfig.supabaseUrl, svsConfig.supabasePublishableKey);
+
+    const ASSET_BASE = "https://id-preview--f7e3404f-5f34-4ab7-9e9a-476233a2f63e.lovable.app";
+    const DEFAULT_PHOTOS = {
+      garden: ASSET_BASE + "/__l5e/assets-v1/1e48a2ec-d912-4668-a601-100f834a4e9d/romantic-garden.png",
+      couple: ASSET_BASE + "/__l5e/assets-v1/2284094e-d3f4-4f2b-9f57-6aff43dd4e62/couple-hq.webp",
+      couplePhone: ASSET_BASE + "/__l5e/assets-v1/cca39fc4-9c71-4766-92dd-d23456e83f63/couple-phone.webp",
+      groom: ASSET_BASE + "/__l5e/assets-v1/92986b47-4e0d-4534-8a16-d873324cc3e1/groom.webp",
+      bride: ASSET_BASE + "/__l5e/assets-v1/01c5e34b-1e84-4b60-a4ec-e522c9b1b24e/bride.webp",
+      walk: ASSET_BASE + "/__l5e/assets-v1/aa9c3da7-1a34-4f7b-8a6b-91b6d187acc1/garden-walk.webp",
+      together: ASSET_BASE + "/__l5e/assets-v1/e5efa376-502a-4bd5-92fe-3cb28f788610/together.webp",
+      forever: ASSET_BASE + "/__l5e/assets-v1/efda63dc-c439-4342-bc1e-b683e44fc044/forever.webp",
+      haldi: ASSET_BASE + "/__l5e/assets-v1/939879d8-5db1-479d-b691-f87a46f5254d/haldi.webp",
+      sangeet: ASSET_BASE + "/__l5e/assets-v1/b0cc89be-702e-4935-8fbc-eb5da76e6922/sangeet.webp",
+      wedding: ASSET_BASE + "/__l5e/assets-v1/66b9dbf0-d11f-4a75-9366-4ebb93e66df8/wedding.webp"
+    };
+
+    const DEFAULT_CFG = {
+      weddingDateISO: "2027-04-12T00:00",
+      dateLabel: "12 APRIL 2027",
+      city: "Ujjain",
+      state: "Madhya Pradesh, India",
+      venueNote: "Exact venue and ceremony timings to follow.",
+      tagline: "Two souls. One beautiful beginning.",
+      groom: { name: "Rahul", parents: "Mrs. Soniya & Mr. Mukesh", bio: "His favourite adventure? A lifetime with her.", photo: DEFAULT_PHOTOS.groom },
+      bride: { name: "Priya", parents: "Mrs. Ridhi & Mr. Ashok", bio: "Her favourite place? Right beside him.", photo: DEFAULT_PHOTOS.bride },
+      photos: { garden: DEFAULT_PHOTOS.garden, couple: DEFAULT_PHOTOS.couple, couplePhone: DEFAULT_PHOTOS.couplePhone },
+      gallery: [DEFAULT_PHOTOS.couple, DEFAULT_PHOTOS.walk, DEFAULT_PHOTOS.together, DEFAULT_PHOTOS.forever],
+      events: [
+        { name: "Haldi & Mehendi", tag: "SUNSHINE & HENNA", detail: "Golden moments. Colourful beginnings.", date: "Schedule to be announced", images: [DEFAULT_PHOTOS.haldi, DEFAULT_PHOTOS.bride, DEFAULT_PHOTOS.walk] },
+        { name: "Sangeet Night", tag: "DANCE UNDER THE STARS", detail: "An evening of music, magic & a little mischief.", date: "Schedule to be announced", images: [DEFAULT_PHOTOS.sangeet, DEFAULT_PHOTOS.together, DEFAULT_PHOTOS.forever] },
+        { name: "The Wedding", tag: "SEVEN VOWS. ONE FOREVER.", detail: "A sacred promise, surrounded by love.", date: "12 April 2027 · Ujjain", images: [DEFAULT_PHOTOS.wedding, DEFAULT_PHOTOS.couple, DEFAULT_PHOTOS.forever] }
+      ]
+    };
+
+    let cfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
+    const $ = id => document.getElementById(id);
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reduceMotion = () => motionQuery.matches;
+    const slideshows = [];
+    let invitationIsOpen = false, openingInProgress = false, openingFallback = null;
+    let countdownPaused = false, countdownTimer = null, heartStarted = false, heartVersion = 0;
+
+    function buildFiligree() {
+      const svg = `<svg class="opening-filigree" viewBox="0 0 160 400" fill="none" aria-hidden="true"><path d="M80 15C20 50 130 65 80 110S25 170 80 200s70 75 0 105S35 350 80 385M80 15c60 35-50 50 0 95s55 60 0 90-70 75 0 105 45 45 0 80"/><path d="M80 60c-65-45-65 55 0 20 65 35 65-65 0-20M80 155c-65-45-65 55 0 20 65 35 65-65 0-20M80 250c-65-45-65 55 0 20 65 35 65-65 0-20M80 345c-65-45-65 55 0 20 65 35 65-65 0-20"/><path d="M80 15v370"/></svg>`;
+      document.querySelectorAll(".filigree-slot").forEach(slot => { slot.innerHTML = svg; });
+    }
+
+    function renderCalendar() {
+      const d = new Date(cfg.weddingDateISO || "2027-04-12T00:00");
+      const year = d.getFullYear(), month = d.getMonth(), targetDay = d.getDate();
+      const monthName = d.toLocaleString("en-IN", { month: "long" });
+      $("calendarTitle").innerHTML = `${monthName} <em>${year}</em>`;
+      const firstDow = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const wrap = $("monthDays");
+      wrap.innerHTML = "";
+      for (let i = 0; i < firstDow + daysInMonth; i++) {
+        const cell = document.createElement("div");
+        const day = i >= firstDow ? i - firstDow + 1 : null;
+        if (day !== null) {
+          const num = document.createElement("span");
+          num.className = "day-number";
+          num.textContent = String(day);
+          cell.append(num);
+        }
+        if (day === targetDay) {
+          cell.className = "wedding-date";
+          cell.id = "weddingDateCell";
+        }
+        wrap.append(cell);
+      }
+    }
+          function renderEvents() {
+      const wrap = $("photoEvents");
+      wrap.innerHTML = "";
+      slideshows.length = 0;
+      (cfg.events || []).forEach(ev => {
+        const imgs = (ev.images && ev.images.length) ? ev.images : [DEFAULT_PHOTOS.wedding];
+        const article = document.createElement("article");
+        article.className = "photo-event";
+        const imgEls = imgs.map((url, idx) => {
+          const img = document.createElement("img");
+          img.src = safeImageUrl(url, DEFAULT_PHOTOS.wedding); img.alt = safeText(ev.name, "Wedding ceremony"); img.className = idx === 0 ? "event-photo active" : "event-photo";
+          article.append(img);
+          return img;
+        });
+        const shade = document.createElement("div"); shade.className = "event-shade"; article.append(shade);
+        const content = document.createElement("div"); content.className = "event-content";
+        const tag = document.createElement("span"); tag.textContent = safeText(ev.tag);
+        const title = document.createElement("h3"); title.textContent = safeText(ev.name);
+        const detail = document.createElement("p"); detail.textContent = safeText(ev.detail);
+        const date = document.createElement("small"); date.textContent = safeText(ev.date);
+        content.append(tag, title, detail, date);
+        article.append(content);
+        const controls = document.createElement("div"); controls.className = "event-controls";
+        const dotsWrap = document.createElement("div");
+        const state = { article, images: imgEls, dots: [], index: 0, playing: !reduceMotion(), visible: true, timer: null, playButton: null, name: ev.name };
+        imgs.forEach((_, idx) => {
+          const dot = document.createElement("button"); dot.type = "button"; dot.setAttribute("aria-pressed", String(idx === 0));
+          dot.onclick = () => { state.playing = false; showSlide(state, idx); syncSlideshow(state); };
+          dotsWrap.append(dot); state.dots.push(dot);
+        });
+        const playBtn = document.createElement("button"); playBtn.type = "button"; state.playButton = playBtn;
+        playBtn.onclick = () => { state.playing = !state.playing; syncSlideshow(state); };
+        controls.append(dotsWrap, playBtn); article.append(controls);
+        slideshows.push(state); wrap.append(article); syncSlideshow(state);
+      });
+    }
+
+    function showSlide(state, index) {
+      state.index = (index + state.images.length) % state.images.length;
+      state.images.forEach((img, i) => img.classList.toggle("active", i === state.index));
+      state.dots.forEach((d, i) => d.setAttribute("aria-pressed", String(i === state.index)));
+    }
+    function syncSlideshow(state) {
+      clearInterval(state.timer); state.timer = null;
+      state.playButton.textContent = state.playing ? "Ⅱ" : "▶";
+      if (state.playing && invitationIsOpen && !document.hidden && state.images.length > 1) {
+        state.timer = setInterval(() => showSlide(state, state.index + 1), 4500);
+      }
+    }
+    function syncAllSlideshows() { slideshows.forEach(syncSlideshow); }
+
+    function renderGallery() {
+      const wrap = $("galleryGrid"); wrap.innerHTML = "";
+      (cfg.gallery || []).forEach((url, idx) => {
+        const btn = document.createElement("button"); btn.type = "button";
+        const img = document.createElement("img"); img.src = safeImageUrl(url, DEFAULT_PHOTOS.couple); img.alt = `Gallery photo ${idx + 1}`; img.loading = "lazy";
+        const overlay = document.createElement("span");
+        const number = document.createElement("span"); number.textContent = String(idx + 1).padStart(2, "0");
+        const ornament = document.createElement("span"); ornament.textContent = "✧";
+        overlay.append(number, ornament); btn.append(img, overlay);
+        btn.onclick = () => openGallery(idx);
+        wrap.append(btn);
+      });
+    }
+
+    function safeImageUrl(value, fallback) {
+      try { const u = new URL(String(value || ""), window.location.href); return u.protocol === "https:" ? u.href : fallback; }
+      catch (_) { return fallback; }
+    }
+    function safeText(value, fallback = "") {
+      return typeof value === "string" ? value.slice(0, 2000) : fallback;
+    }
+    function applyConfig() {
+      const g = safeText(cfg.groom && cfg.groom.name, "Rahul").trim().split(" ")[0] || "Rahul";
+      const b = safeText(cfg.bride && cfg.bride.name, "Priya").trim().split(" ")[0] || "Priya";
+      const gi = g[0].toUpperCase(), bi = b[0].toUpperCase();
+      document.title = `${g} & ${b} — A Garden of Forever`;
+      $("openingCouple").replaceChildren(document.createTextNode(g + " "), Object.assign(document.createElement("em"), { textContent: "&" }), document.createTextNode(" " + b));
+      $("invitationTitle").replaceChildren(document.createTextNode(g + " "), Object.assign(document.createElement("em"), { textContent: "&" }), document.createTextNode(" " + b));
+      $("closingSignature").replaceChildren(document.createTextNode(g + " "), Object.assign(document.createElement("span"), { textContent: "&" }), document.createTextNode(" " + b));
+      $("leftInitial").textContent = gi;
+      $("rightInitial").textContent = bi;
+      $("sealInitials").replaceChildren(document.createTextNode(gi), Object.assign(document.createElement("i"), { textContent: "&" }), document.createTextNode(bi));
+      $("headerMark").replaceChildren(document.createTextNode(gi), Object.assign(document.createElement("span"), { className: "mark-amp", textContent: "&" }), document.createTextNode(bi));
+      $("footerMark").textContent = `${gi} & ${bi}`;
+
+      const d = new Date(cfg.weddingDateISO || "2027-04-12T00:00");
+      $("headerDateShort").textContent = `${String(d.getDate()).padStart(2,"0")} · ${String(d.getMonth()+1).padStart(2,"0")} · ${d.getFullYear()}`;
+      $("gateDateLine").textContent = `${cfg.dateLabel} · ${(cfg.city || "").toUpperCase()}`;
+      const dateLabel = safeText(cfg.dateLabel, DEFAULT_CFG.dateLabel);
+      const city = safeText(cfg.city, DEFAULT_CFG.city);
+      $("gateDateLine").textContent = `${dateLabel} · ${city.toUpperCase()}`;
+      $("openingDateline").replaceChildren(document.createTextNode(dateLabel + " "), Object.assign(document.createElement("span"), { textContent: "✧" }), document.createTextNode(" " + city.toUpperCase() + ", INDIA"));
+      $("heroDateLine").replaceChildren(document.createTextNode(dateLabel + " "), Object.assign(document.createElement("span"), { textContent: "·" }), document.createTextNode(" " + city.toUpperCase() + ", INDIA"));
+      $("closingDateLine").textContent = `${dateLabel} · ${city.toUpperCase()}`;
+      $("countdownLabel").textContent = `${dateLabel} · ${city}`;
+      $("heroTagline").textContent = safeText(cfg.tagline);
+
+      $("openingGardenImg").src = safeImageUrl(cfg.photos && cfg.photos.garden, DEFAULT_PHOTOS.garden);
+      $("heroCoupleImg").src = safeImageUrl(cfg.photos && cfg.photos.couple, DEFAULT_PHOTOS.couple);
+      $("heroPhoneSource").srcset = safeImageUrl((cfg.photos && cfg.photos.couplePhone) || (cfg.photos && cfg.photos.couple), DEFAULT_PHOTOS.couplePhone);
+
+      $("groomImg").src = safeImageUrl(cfg.groom && cfg.groom.photo, DEFAULT_PHOTOS.groom);
+      $("groomName").textContent = safeText(cfg.groom && cfg.groom.name, "Rahul");
+      $("groomParents").textContent = safeText(cfg.groom && cfg.groom.parents);
+      $("groomBio").textContent = safeText(cfg.groom && cfg.groom.bio);
+
+      $("brideImg").src = safeImageUrl(cfg.bride && cfg.bride.photo, DEFAULT_PHOTOS.bride);
+      $("brideName").textContent = safeText(cfg.bride && cfg.bride.name, "Priya");
+      $("brideParents").textContent = safeText(cfg.bride && cfg.bride.parents);
+      $("brideBio").textContent = safeText(cfg.bride && cfg.bride.bio);
+
+      $("venueCity").replaceChildren(document.createTextNode("The city of "), Object.assign(document.createElement("em"), { textContent: city + "." }));
+      $("venueState").textContent = safeText(cfg.state);
+      $("venueNote").textContent = safeText(cfg.venueNote);
+
+      renderCalendar();
+      renderEvents();
+      renderGallery();
+      updateCountdown();
+    }
+
+    function finishOpening() {
+      clearTimeout(openingFallback); openingInProgress = false; invitationIsOpen = true;
+      $("openingScene").hidden = true; $("openingScene").classList.remove("opening");
+      document.body.classList.remove("sealed");
+      $("invitationContent").inert = false; $("invitationContent").removeAttribute("aria-hidden");
+      syncAllSlideshows();
+    }
+    function openInvitation() {
+      if (openingInProgress || invitationIsOpen) return;
+      $("sealButton").disabled = true; $("openTextButton").disabled = true;
+      if (reduceMotion()) { finishOpening(); return; }
+      openingInProgress = true; $("openingScene").classList.add("opening");
+      openingFallback = setTimeout(finishOpening, 3200);
+    }
+    $("sealButton").onclick = openInvitation;
+    $("openTextButton").onclick = openInvitation;
+    $("replayOpening").onclick = () => {
+      clearTimeout(openingFallback); invitationIsOpen = false; openingInProgress = false;
+      $("invitationContent").inert = true; $("invitationContent").setAttribute("aria-hidden", "true");
+      document.body.classList.add("sealed");
+      $("openingScene").classList.remove("opening"); $("openingScene").hidden = false;
+      $("sealButton").disabled = false; $("openTextButton").disabled = false;
+      window.scrollTo({ top: 0, behavior: "instant" }); syncAllSlideshows();
+    };
+
+    function updateCountdown() {
+      const target = Date.parse(cfg.weddingDateISO || "2027-04-12T00:00");
+      const sec = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      $("countDays").textContent = String(Math.floor(sec / 86400)).padStart(2, "0");
+      $("countHours").textContent = String(Math.floor(sec / 3600) % 24).padStart(2, "0");
+      $("countMinutes").textContent = String(Math.floor(sec / 60) % 60).padStart(2, "0");
+      $("countSeconds").textContent = String(sec % 60).padStart(2, "0");
+    }
+    function syncCountdown() {
+      clearInterval(countdownTimer); countdownTimer = null;
+      if (!countdownPaused) { updateCountdown(); if (!document.hidden) countdownTimer = setInterval(updateCountdown, 1000); }
+      $("pauseCountdown").textContent = countdownPaused ? "▶ Resume countdown" : "Ⅱ Pause countdown";
+    }
+    $("pauseCountdown").onclick = () => { countdownPaused = !countdownPaused; syncCountdown(); };
+
+    const HEART_SVG = `<svg class="travelling-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>`;
+    function startHeart() {
+      const cell = $("weddingDateCell"); if (!cell) return;
+      heartStarted = true; heartVersion += 1; const v = heartVersion;
+      const old = cell.querySelector(".travelling-heart"); if (old) old.remove();
+      $("calendarPanel").classList.add("heart-running"); $("heartCaption").textContent = "Every heartbeat leads to you.";
+      const t = document.createElement("template"); t.innerHTML = HEART_SVG; const heart = t.content.firstElementChild;
+      cell.prepend(heart);
+      const done = () => { if (v === heartVersion) $("heartCaption").textContent = "Our heart has found its day."; };
+      if (reduceMotion()) done(); else { heart.addEventListener("animationend", done, { once: true }); heart.classList.add("animate"); }
+    }
+    $("replayHeart").onclick = startHeart;
+    new IntersectionObserver(entries => {
+      if (entries[0] && entries[0].isIntersecting && invitationIsOpen && !heartStarted) startHeart();
+    }, { threshold: .35 }).observe($("calendarPanel"));
+
+    let currentPhoto = 0;
+    function showGalleryPhoto(idx) {
+      const g = cfg.gallery || [];
+      if (!g.length) return;
+      currentPhoto = (idx + g.length) % g.length;
+      $("galleryImage").src = safeImageUrl(g[currentPhoto], DEFAULT_PHOTOS.couple);
+      $("galleryCounter").textContent = `${currentPhoto + 1} / ${g.length}`;
+    }
+    function openGallery(idx) { showGalleryPhoto(idx); $("galleryDialog").showModal(); }
+    $("closeGallery").onclick = () => $("galleryDialog").close();
+    $("previousPhoto").onclick = () => showGalleryPhoto(currentPhoto - 1);
+    $("nextPhoto").onclick = () => showGalleryPhoto(currentPhoto + 1);
+
+    $("shareInvitation").onclick = async () => {
+      const status = $("shareStatus");
+      const url = window.location.href;
+      try {
+        if (navigator.share) { await navigator.share({ title: document.title, url }); return; }
+        const temp = document.createElement("textarea"); temp.value = url; document.body.appendChild(temp); temp.select();
+        document.execCommand("copy"); document.body.removeChild(temp);
+        status.textContent = "Invitation link copied!";
+      } catch (e) { status.textContent = "Copy link: " + url; }
+    };
+
+    async function loadFromSupabase() {
+      const rawId = new URLSearchParams(window.location.search).get("id");
+      const id = rawId && /^[a-zA-Z0-9_-]{1,80}$/.test(rawId) ? rawId : null;
+      if (rawId && !id) console.warn("Invalid invitation ID; showing sample invitation.");
+      if (id) {
+        try {
+          const { data, error } = await sb.from("invitations").select("data").eq("id", id).maybeSingle();
+          if (error) throw error;
+          if (data && data.data && typeof data.data === "object") {
+            cfg = { ...DEFAULT_CFG, ...data.data,
+              groom: { ...DEFAULT_CFG.groom, ...(data.data.groom || {}) },
+              bride: { ...DEFAULT_CFG.bride, ...(data.data.bride || {}) },
+              photos: { ...DEFAULT_CFG.photos, ...(data.data.photos || {}) },
+              gallery: Array.isArray(data.data.gallery) ? data.data.gallery : DEFAULT_CFG.gallery,
+              events: Array.isArray(data.data.events) ? data.data.events : DEFAULT_CFG.events
+            };
+          } else { console.warn("Invitation not found; showing sample invitation."); }
+        } catch (e) { console.warn("Invitation could not be loaded; showing sample invitation:", e); }
+      }
+      buildFiligree();
+      applyConfig();
+      syncCountdown();
+    }
+
+    loadFromSupabase();
+  </script>
+<a href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20need%20help%20with%20an%20invitation" target="_blank" rel="noopener" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#168b50;color:white;padding:12px 16px;border-radius:28px;text-decoration:none;font:600 13px Arial,sans-serif;box-shadow:0 5px 18px #0005">WhatsApp Us</a>
+</body>
+</html>
