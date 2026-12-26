@@ -1,40 +1,48 @@
-# Shubh Vivah Studio — secure project bundle
+# Shubh Vivah Studio — project and security status
 
-This bundle preserves the showroom homepage, all three invitation cards and separate editors, guest pages, customer portal, admin page, video studio page, and supplied image assets.
+This repository contains the showroom homepage, three invitation cards and editors, guest pages, customer portal, admin workspace, Owner Video Studio, Supabase SQL references, and Edge Function source.
 
-## Live Supabase status (25 Dec 2026)
-- Project `shubh-vivah-studio` is active.
-- Public invitation guest viewing remains enabled; anonymous invitation INSERT/UPDATE is blocked.
-- Authenticated invitation writes require the signed-in owner or admin.
-- Customer order INSERT and browser payment-status writes are blocked; the two Razorpay Edge Functions handle order creation and payment verification.
-- `create-razorpay-order` and `verify-razorpay-payment` are ACTIVE with JWT verification enabled.
-- All six formerly ownerless legacy invitations are now assigned to the sole owner/admin account. No invitation rows were deleted.
-- The sole existing owner account has `profiles.role = 'admin'`.
-- Customer profile policies now prevent self-promotion to admin. The admin helper runs from the `private` schema; the exposed `public.is_admin()` RPC is no longer executable by authenticated users.
-- Supabase security advisor's remaining warning: Auth leaked-password protection is disabled.
+## Live Supabase status — 26 Dec 2026
+- Project `shubh-vivah-studio` is active and reachable.
+- `profiles`, `invitations`, and `orders` tables exist with RLS enabled.
+- Customer invitation SELECT/UPDATE is restricted to the signed-in owner's `user_id`; Admin access uses the private `private.is_admin()` helper.
+- The broad `Public read invitations` policy has been removed.
+- Guest cards now call `public.get_public_invitation(p_id)`. That RPC sets the transaction-local invitation ID; the remaining anon SELECT policy permits only the exact requested ID.
+- Authenticated users can read their own invitations; Admin can read all invitations.
+- `orders` SELECT is restricted to the matching customer or Admin. Browser-side payment updates are not enabled.
+- `create-razorpay-order` and `verify-razorpay-payment` are active with JWT verification enabled.
+- The older `bright-action` and `verify-payment` endpoints are legacy 410 responses; their source is archived here too.
+- The sole existing profile is the verified Admin profile. A separate customer-account isolation test still needs a customer test account.
+- Supabase security advisor's remaining warning: leaked-password protection is disabled.
 
 ## Website and packages
-- Essential ₹299, Premium ₹499 and Luxury ₹899 are package tiers usable with any of the three card designs.
-- WhatsApp support: +91 9797314428.
-- `config.js` contains only the Supabase URL, public publishable key, function names and WhatsApp number. Never put a Razorpay secret or service-role key in browser files.
+- Essential ₹299, Premium ₹499, and Luxury ₹899 are package tiers usable with any of the three card designs.
+- WhatsApp support is configured in `config.js`.
+- Browser files contain only the Supabase publishable key. Never put a Razorpay secret or service-role key in the website.
 
-## Razorpay status
-- Both server-side functions are active and JWT-protected.
-- Razorpay secrets remain in Supabase Edge Function Secrets and cannot be read back.
-- **Authenticated Razorpay Test Mode browser checkout has not yet been completed.**
-- Keep Live Mode disabled until a real Test Mode checkout succeeds and the order row becomes `payment_status = 'paid'` only after server-side signature and captured-status verification.
+## Edge Function source archive
+- `supabase/functions/create-razorpay-order/index.ts`
+- `supabase/functions/verify-razorpay-payment/index.ts`
+- `supabase/functions/bright-action/index.ts` (legacy disabled endpoint)
+- `supabase/functions/verify-payment/index.ts` (legacy disabled endpoint)
 
-## SQL files
-- `supabase_setup.sql`: safe baseline reference; contains no customer order-insert policy.
-- `SUPABASE_PAYMENT_MIGRATION.sql`: additive payment/order compatibility columns.
-- `SUPABASE_PROFILE_SECURITY_MIGRATION.sql`: closes customer self-promotion paths.
-- `SUPABASE_PRIVATE_ADMIN_HELPER_MIGRATION.sql`: moves admin policy helper out of public RPC and updates RLS policies.
-- `SUPABASE_INVITATION_SECURITY_MIGRATION.sql`: invitation ownership and guest-link access policy reference.
+The two Razorpay functions are deployed and their source is now versioned in GitHub. Do not redeploy them unless the source is deliberately changed.
 
-Do not run old or superseded SQL snippets from earlier project archives. The live Supabase state described above has already been applied and verified.
+## SQL references
+- `SUPABASE_PAYMENT_MIGRATION.sql`
+- `SUPABASE_PROFILE_SECURITY_MIGRATION.sql`
+- `SUPABASE_PRIVATE_ADMIN_HELPER_MIGRATION.sql`
+- `SUPABASE_INVITATION_SECURITY_MIGRATION.sql`
+- `SUPABASE_GUEST_INVITATION_RPC_MIGRATION.sql`
 
-## Important limitations
-- This bundle does not itself publish changes to GitHub Pages. Upload its contents to the existing repository only after keeping the current repository backup.
-- The authenticated browser checkout test needs the owner’s existing signed-in browser session. Do not share passwords, OTPs, Razorpay secrets, or service-role keys in chat.
-- Enable leaked-password protection in Supabase Authentication → Settings → Password Security before launch.
-- 
+The guest RPC migration file records the live change that removed broad anonymous table reads. The function itself already existed in Supabase and was inspected before preserving its existing return contract.
+
+## Still requires real-world testing
+1. Sign up and log in with a separate customer account; verify that it can only read/update its own invitations and read its own orders.
+2. Confirm Admin can see all customer invitations and orders.
+3. Open a guest URL for each card and verify it renders the saved invitation; verify an invalid ID returns no private record.
+4. Complete a Razorpay Test Mode checkout and confirm only a captured, signature-verified payment marks an order paid. Live checkout is not confirmed.
+5. Test MP4 export on the owner's Android Chrome device. Browser/device WebCodecs support is required; source code presence is not proof of a successful device export.
+6. Enable Supabase leaked-password protection before launch.
+
+Do not claim any of these manual browser/payment/device tests are complete until actually performed.
