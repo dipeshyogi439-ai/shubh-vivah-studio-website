@@ -12,8 +12,9 @@ This repository contains the showroom homepage, three invitation cards and edito
 - `orders` SELECT is restricted to the matching customer or Admin. Browser-side payment updates are not enabled.
 - `create-razorpay-order` and `verify-razorpay-payment` are active with JWT verification enabled.
 - The older `bright-action` and `verify-payment` endpoints are legacy 410 responses; their source is archived here too.
-- The sole existing profile is the verified Admin profile. A separate customer-account isolation test still needs a customer test account.
+- The sole existing profile is the verified Admin profile. Admin RLS was tested and can see all 6 invitations; a separate customer-account isolation test still needs a customer test account.
 - Supabase security advisor's remaining warning: leaked-password protection is disabled.
+- New Card-01 and Card-02 invitations now use UUID-based IDs; Card-03 already used a random ID. Existing guest IDs/links were preserved.
 
 ## Website and packages
 - Essential ₹299, Premium ₹499, and Luxury ₹899 are package tiers usable with any of the three card designs.
