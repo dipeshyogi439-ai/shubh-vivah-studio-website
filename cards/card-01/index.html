@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shubh Vivah Studio — Royal Palace Wedding Invitation</title>
+  <title>Royal Wedding Invitation | Shubh Vivah Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../config.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
@@ -56,7 +57,7 @@
       position: absolute; top: -12px; width: 120px; height: 120px; border-radius: 50%;
       border: 1px solid rgba(212, 175, 55, 0.5); animation: pulseRing 2.2s infinite ease-out; pointer-events: none;
     }
-        @keyframes pulseRing {
+    @keyframes pulseRing {
       0% { transform: scale(0.9); opacity: 0.9; }
       100% { transform: scale(1.35); opacity: 0; }
     }
@@ -69,8 +70,7 @@
   </style>
 </head>
 <body class="bg-[#0f0204] text-[#fdf8ec] min-h-screen flex justify-center overflow-x-hidden">
-
-  <!-- 3D ROYAL PALACE DOORS -->
+    <!-- 3D ROYAL PALACE DOORS -->
   <div id="gateOverlay" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-50 door-container overflow-hidden">
     <div class="light-beam"></div>
     <div class="door left-door">
@@ -94,7 +94,8 @@
       <div class="w-20 h-px bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto my-2"></div>
       <p id="gateCoupleNames" class="font-script text-4xl text-white drop-shadow">Aarav &amp; Ananya</p>
     </div>
-    <button id="openSealBtn" type="button" onclick="openRoyalDoors()"
+    <p id="gateMessage" role="status" aria-live="polite" class="absolute bottom-24 inset-x-5 z-30 text-center text-xs text-[#f3e5ab]">Your invitation is being prepared…</p>
+    <button id="openSealBtn" type="button" onclick="openRoyalDoors()" disabled
       class="absolute z-30 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none">
       <span class="seal-ring"></span>
       <div class="w-24 h-24 rounded-full bg-gradient-to-br from-[#f3e5ab] via-[#d4af37] to-[#8a640f] p-[2.5px] shadow-[0_0_32px_rgba(212,175,55,0.65)] group-hover:scale-105 transition">
@@ -111,17 +112,16 @@
 
   <!-- Gold Dust Canvas -->
   <canvas id="petalCanvas" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] pointer-events-none z-20"></canvas>
-
-  <!-- Main Container (100% Clean Guest View) -->
+    <!-- Main Container (100% Clean Guest View) -->
   <main id="mainContent" class="relative w-full max-w-[480px] min-h-screen bg-[#1a0305] jaali-bg opacity-0 transition-opacity duration-1000 pb-24">
-        <!-- 1. HERO -->
+    <!-- 1. HERO -->
     <section class="min-h-[88vh] flex flex-col justify-between items-center text-center px-6 py-12">
       <div>
-        <p class="text-[10px] tracking-[0.35em] text-[#d4af37] uppercase font-semibold">|| Shri Ganeshaya Namah ||</p>
-        <p class="font-serif italic text-xs text-[#f3e5ab]/80 mt-2">With the blessings of our elders</p>
+        <p id="heroMantra" class="text-[10px] tracking-[0.35em] text-[#d4af37] uppercase font-semibold">|| Shri Ganeshaya Namah ||</p>
+        <p id="heroBlessing" class="font-serif italic text-xs text-[#f3e5ab]/80 mt-2">With the blessings of our elders</p>
       </div>
       <div class="my-auto w-full">
-        <p class="text-[11px] tracking-[0.28em] text-[#f3e5ab]/80 uppercase mb-5">Royal Wedding Invitation</p>
+        <p id="heroHeading" class="text-[11px] tracking-[0.28em] text-[#f3e5ab]/80 uppercase mb-5">Royal Wedding Invitation</p>
         <h1 id="heroGroom" class="font-script text-6xl gold-text">Aarav</h1>
         <p class="font-serif italic text-lg text-[#d4af37] my-2">&amp;</p>
         <h1 id="heroBride" class="font-script text-6xl gold-text">Ananya</h1>
@@ -173,7 +173,7 @@
           <button type="button" onclick="changeCoupleSlide('groom', -1)" class="slide-btn left-2"><i class="fa-solid fa-chevron-left"></i></button>
           <button type="button" onclick="changeCoupleSlide('groom', 1)" class="slide-btn right-2"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
-                <span class="inline-block mt-4 text-[9px] tracking-[0.28em] uppercase text-[#d4af37] border border-[#d4af37]/40 px-3 py-1 rounded-full">Groom</span>
+        <span class="inline-block mt-4 text-[9px] tracking-[0.28em] uppercase text-[#d4af37] border border-[#d4af37]/40 px-3 py-1 rounded-full">Groom</span>
         <h3 id="groomName" class="font-serif text-2xl font-bold text-white mt-2"></h3>
         <p id="groomParents" class="text-xs italic text-[#f3e5ab]/80 mt-1"></p>
         <p id="groomBio" class="text-xs text-[#fdf8ec]/75 mt-2"></p>
@@ -190,8 +190,7 @@
         <p id="brideBio" class="text-xs text-[#fdf8ec]/75 mt-2"></p>
       </div>
     </section>
-
-    <!-- 4. STORY -->
+        <!-- 4. STORY -->
     <section class="py-12 px-5 border-t border-[#d4af37]/20">
       <div class="text-center mb-8">
         <p class="text-[10px] tracking-[0.3em] text-[#d4af37] uppercase">Our Journey</p>
@@ -223,187 +222,279 @@
 
     <!-- 7. FOOTER -->
     <section class="py-14 px-6 border-t border-[#d4af37]/20 text-center">
-      <p class="font-script text-4xl gold-text">Thank You</p>
-      <p class="text-xs text-[#f3e5ab]/80 mt-3 leading-relaxed">
-        Your gracious presence and blessings will make our special day truly unforgettable.
-      </p>
+      <p id="thankYouTitle" class="font-script text-4xl gold-text">Thank You</p>
+      <p id="thankYouNote" class="text-xs text-[#f3e5ab]/80 mt-3 leading-relaxed">Your gracious presence and blessings will make our special day truly unforgettable.</p>
       <p id="inviteIdFooter" class="mt-6 text-[10px] tracking-widest text-[#d4af37]/70 uppercase"></p>
       <p class="mt-2 text-[9px] tracking-[0.25em] text-[#fdf8ec]/40 uppercase">Crafted by Shubh Vivah Studio</p>
     </section>
   </main>
-      <script>
-    var SUPABASE_URL = 'https://grrnhomwlcwpamgtyhvk.supabase.co';
-    var SUPABASE_KEY = 'sb_publishable_f7SrPlT4Ol-30jKAdwi_pw_EUbjcouM';
-    var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    <script>
+    (function () {
+      'use strict';
+      var cfg;
+      var groomIdx = 0;
+      var brideIdx = 0;
+      var countdownTimer = null;
+      var invitationReady = false;
+      var invitationId = new URLSearchParams(window.location.search).get('id');
+      var gateMessage = document.getElementById('gateMessage');
+      var openButton = document.getElementById('openSealBtn');
+      var LEGACY_EVENT_IMAGES = ['01_Haldi.jpg', '02_Mehendi.jpg', '03_Sangeet.jpg', '04_Wedding.jpg', '05_Reception.jpg'];
 
-    function makeSvgPortrait(label) {
-      var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='480' viewBox='0 0 360 480'><rect width='360' height='480' fill='#260407'/><circle cx='180' cy='180' r='70' fill='#d4af37' fill-opacity='0.22' stroke='#d4af37' stroke-width='2'/><path d='M90 420 C90 310 270 310 270 420' fill='#d4af37' fill-opacity='0.18' stroke='#d4af37' stroke-width='2'/><text x='180' y='455' fill='#f3e5ab' font-family='serif' font-size='20' text-anchor='middle'>" + label + "</text></svg>";
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
+      function makeSvgPortrait(label) {
+        var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='480' viewBox='0 0 360 480'><rect width='360' height='480' fill='#260407'/><circle cx='180' cy='180' r='70' fill='#d4af37' fill-opacity='0.22' stroke='#d4af37' stroke-width='2'/><path d='M90 420 C90 310 270 310 270 420' fill='#d4af37' fill-opacity='0.18' stroke='#d4af37' stroke-width='2'/><text x='180' y='455' fill='#f3e5ab' font-family='serif' font-size='20' text-anchor='middle'>" + label + "</text></svg>";
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
 
-    var DEFAULT_CFG = {
-      inviteId: 'SVS-DEMO01',
-      weddingDateISO: '2027-02-14T19:00',
-      weddingDateLabel: 'Sunday, 14th February 2027',
-      cityLabel: 'Ujjain, Madhya Pradesh',
-      groom: {
-        name: 'Aarav Sharma',
-        parents: 'S/o Mr. Rajesh & Mrs. Sunita Sharma',
-        bio: 'A warm-hearted gentleman rooted in values and joy.',
-        photos: [makeSvgPortrait('Groom 1'), makeSvgPortrait('Groom 2'), makeSvgPortrait('Groom 3')]
-      },
-      bride: {
-        name: 'Ananya Joshi',
-        parents: 'D/o Mr. Vikram & Mrs. Meena Joshi',
-        bio: 'A graceful soul bringing light and laughter everywhere.',
-        photos: [makeSvgPortrait('Bride 1'), makeSvgPortrait('Bride 2'), makeSvgPortrait('Bride 3')]
-      },
-      story: [
-        { year: '2023', title: 'First Meeting', desc: 'Our paths crossed in the historic city of Ujjain.' },
-        { year: '2024', title: 'First Coffee', desc: 'Conversations flowed effortlessly over evening chai.' },
-        { year: '2026', title: 'The Proposal', desc: 'Two hearts and two families united with blessings.' }
-      ],
-      functions: [
-        { name: 'Haldi', date: '12 Feb 2027 • 10:00 AM', venue: 'Hotel Rudraksh Resort, Ujjain', map: 'https://maps.google.com/?q=Hotel+Rudraksh+Resort+Ujjain', image: '3709.jpg' },
-        { name: 'Mehendi', date: '12 Feb 2027 • 4:00 PM', venue: 'Heritage Courtyard, Ujjain', map: 'https://maps.google.com/?q=Ujjain+Madhya+Pradesh', image: '3708.jpg' },
-        { name: 'Sangeet', date: '13 Feb 2027 • 7:00 PM', venue: 'Grand Ballroom, Indore Road, Ujjain', map: 'https://maps.google.com/?q=Indore+Road+Ujjain', image: '3706.jpg' },
-        { name: 'Wedding', date: '14 Feb 2027 • 7:00 PM', venue: 'Royal Mandap, Ujjain', map: 'https://maps.google.com/?q=Ujjain+Madhya+Pradesh', image: '3707.jpg' },
-        { name: 'Reception', date: '15 Feb 2027 • 7:30 PM', venue: 'Mahakal Heritage Garden, Ujjain', map: 'https://maps.google.com/?q=Mahakal+Lok+Ujjain', image: '3710.jpg' }
-      ],
-      gallery: [makeSvgPortrait('Memory 1'), makeSvgPortrait('Memory 2'), makeSvgPortrait('Memory 3'), makeSvgPortrait('Memory 4')]
-    };
+      var DEFAULT_CFG = {
+        inviteId: 'SVS-DEMO01', mantra: '|| Shri Ganeshaya Namah ||',
+        blessing: 'With the blessings of our elders', heroHeading: 'Royal Wedding Invitation',
+        thankYouTitle: 'Thank You',
+                thankYouNote: 'Your gracious presence and blessings will make our special day truly unforgettable.',
+        weddingDateISO: '2027-02-14T19:00', weddingDateLabel: 'Sunday, 14th February 2027',
+        cityLabel: 'Ujjain, Madhya Pradesh',
+        groom: { name: 'Aarav Sharma', parents: 'S/o Mr. Rajesh & Mrs. Sunita Sharma', bio: 'A warm-hearted gentleman rooted in values and joy.', photos: [makeSvgPortrait('Groom 1'), makeSvgPortrait('Groom 2'), makeSvgPortrait('Groom 3')] },
+        bride: { name: 'Ananya Joshi', parents: 'D/o Mr. Vikram & Mrs. Meena Joshi', bio: 'A graceful soul bringing light and laughter everywhere.', photos: [makeSvgPortrait('Bride 1'), makeSvgPortrait('Bride 2'), makeSvgPortrait('Bride 3')] },
+        story: [
+          { year: '2023', title: 'First Meeting', desc: 'Our paths crossed in the historic city of Ujjain.' },
+          { year: '2024', title: 'First Coffee', desc: 'Conversations flowed effortlessly over evening chai.' },
+          { year: '2026', title: 'The Proposal', desc: 'Two hearts and two families united with blessings.' }
+        ],
+        functions: [
+          { name: 'Haldi', date: '12 Feb 2027 • 10:00 AM', venue: 'Hotel Rudraksh Resort, Ujjain', map: 'https://maps.google.com/?q=Hotel+Rudraksh+Resort+Ujjain', image: '01_Haldi.jpg' },
+          { name: 'Mehendi', date: '12 Feb 2027 • 4:00 PM', venue: 'Heritage Courtyard, Ujjain', map: 'https://maps.google.com/?q=Ujjain+Madhya+Pradesh', image: '02_Mehendi.jpg' },
+          { name: 'Sangeet', date: '13 Feb 2027 • 7:00 PM', venue: 'Grand Ballroom, Indore Road, Ujjain', map: 'https://maps.google.com/?q=Indore+Road+Ujjain', image: '03_Sangeet.jpg' },
+          { name: 'Wedding', date: '14 Feb 2027 • 7:00 PM', venue: 'Royal Mandap, Ujjain', map: 'https://maps.google.com/?q=Ujjain+Madhya+Pradesh', image: '04_Wedding.jpg' },
+          { name: 'Reception', date: '15 Feb 2027 • 7:30 PM', venue: 'Mahakal Heritage Garden, Ujjain', map: 'https://maps.google.com/?q=Mahakal+Lok+Ujjain', image: '05_Reception.jpg' }
+        ],
+        gallery: [makeSvgPortrait('Memory 1'), makeSvgPortrait('Memory 2'), makeSvgPortrait('Memory 3'), makeSvgPortrait('Memory 4')]
+      };
 
-    var cfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
-    var groomIdx = 0, brideIdx = 0;
+      function textValue(value, fallback) {
+        return typeof value === 'string' && value.trim() ? value.trim() : fallback;
+      }
+      function listValue(value, fallback) {
+        return Array.isArray(value) && value.length ? value : fallback.slice();
+      }
+      function mergeCfg(raw) {
+        var d = raw && typeof raw === 'object' ? raw : {};
+        var g = d.groom || {};
+        var b = d.bride || {};
+        var stories = Array.isArray(d.story) ? d.story : DEFAULT_CFG.story;
+        var functions = Array.isArray(d.functions) && d.functions.length ? d.functions : DEFAULT_CFG.functions;
+        var gallery = listValue(d.gallery, DEFAULT_CFG.gallery);
+        return {
+          inviteId: textValue(d.inviteId, invitationId || DEFAULT_CFG.inviteId),
+          mantra: textValue(d.mantra, DEFAULT_CFG.mantra),
+          blessing: textValue(d.blessing, DEFAULT_CFG.blessing),
+          heroHeading: textValue(d.heroHeading, DEFAULT_CFG.heroHeading),
+          thankYouTitle: textValue(d.thankYouTitle, DEFAULT_CFG.thankYouTitle),
+          thankYouNote: textValue(d.thankYouNote, DEFAULT_CFG.thankYouNote),
+          weddingDateISO: textValue(d.weddingDateISO, DEFAULT_CFG.weddingDateISO),
+          weddingDateLabel: textValue(d.weddingDateLabel, DEFAULT_CFG.weddingDateLabel),
+          cityLabel: textValue(d.cityLabel, DEFAULT_CFG.cityLabel),
+          groom: {
+            name: textValue(g.name, DEFAULT_CFG.groom.name),
+            parents: textValue(g.parents, DEFAULT_CFG.groom.parents),
+            bio: textValue(g.bio, DEFAULT_CFG.groom.bio),
+            photos: listValue(g.photos, DEFAULT_CFG.groom.photos)
+          },
+          bride: {
+            name: textValue(b.name, DEFAULT_CFG.bride.name),
+            parents: textValue(b.parents, DEFAULT_CFG.bride.parents),
+            bio: textValue(b.bio, DEFAULT_CFG.bride.bio),
+            photos: listValue(b.photos, DEFAULT_CFG.bride.photos)
+          },
+          story: stories,
+          functions: functions.map(function (fn, index) {
+            var image = fn && fn.image ? String(fn.image) : '';
+            if (!image || /^37\d\d\.jpg$/i.test(image)) image = LEGACY_EVENT_IMAGES[index] || '';
+            return {
+              name: textValue(fn && fn.name, 'Wedding Function'),
+              date: textValue(fn && fn.date, ''),
+              venue: textValue(fn && fn.venue, ''),
+              map: textValue(fn && fn.map, ''),
+              image: image
+            };
+          }),
+          gallery: gallery
+        };
+      }
+            function escapeHtml(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+      function safeImage(value) {
+        if (typeof value !== 'string' || !value.trim()) return '';
+        var v = value.trim();
+        if (/^data:image\/(png|jpe?g|webp|gif|svg\+xml);/i.test(v)) return v;
+        if (/^https:\/\//i.test(v) || /^http:\/\//i.test(v)) return v;
+        if (/^(?!\/\/)[a-z0-9_./-]+$/i.test(v)) return v;
+        return '';
+      }
+      function safeMap(value) {
+        if (typeof value !== 'string' || !value.trim()) return '';
+        try {
+          var u = new URL(value, window.location.href);
+          return u.protocol === 'https:' ? u.href : '';
+        } catch (e) { return ''; }
+      }
+      function setGate(message, ready) {
+        gateMessage.textContent = message;
+        invitationReady = !!ready;
+        openButton.disabled = !invitationReady;
+        openButton.style.opacity = invitationReady ? '1' : '.55';
+        openButton.style.cursor = invitationReady ? 'pointer' : 'wait';
+      }
+      function showLoadError(message) {
+        setGate(message || 'Invitation load nahi ho paayi. Link check karein ya owner se contact karein.', false);
+      }
 
-    function openRoyalDoors() {
-      var gate = document.getElementById('gateOverlay');
-      var seal = document.getElementById('openSealBtn');
-      var main = document.getElementById('mainContent');
-      if (seal) { seal.style.opacity = '0'; seal.style.pointerEvents = 'none'; }
-      if (gate) gate.classList.add('gate-open');
-      if (main) main.classList.remove('opacity-0');
-      setTimeout(function() {
-        if (gate) {
-          gate.style.opacity = '0';
-          gate.style.transition = 'opacity 0.8s ease';
-          setTimeout(function() { gate.style.display = 'none'; }, 800);
-        }
-      }, 1900);
+      window.openRoyalDoors = function () {
+        if (!invitationReady) return;
+        var gate = document.getElementById('gateOverlay');
+        var seal = document.getElementById('openSealBtn');
+        var main = document.getElementById('mainContent');
+        if (seal) { seal.style.opacity = '0'; seal.style.pointerEvents = 'none'; }
+        if (gate) gate.classList.add('gate-open');
+        if (main) main.classList.remove('opacity-0');
+        window.setTimeout(function () {
+          if (gate) {
+            gate.style.opacity = '0';
+            gate.style.transition = 'opacity 0.8s ease';
+            window.setTimeout(function () { gate.style.display = 'none'; }, 800);
           }
+        }, 1900);
+      };
 
-    function changeCoupleSlide(who, dir) {
-      if (who === 'groom' && cfg.groom.photos.length) {
-        groomIdx = (groomIdx + dir + cfg.groom.photos.length) % cfg.groom.photos.length;
-        document.getElementById('groomPhoto').src = cfg.groom.photos[groomIdx];
-      } else if (cfg.bride.photos.length) {
-        brideIdx = (brideIdx + dir + cfg.bride.photos.length) % cfg.bride.photos.length;
-        document.getElementById('bridePhoto').src = cfg.bride.photos[brideIdx];
-      }
-    }
-
-    function populateInvitation() {
-      var gFirst = (cfg.groom.name || 'Groom').split(' ')[0];
-      var bFirst = (cfg.bride.name || 'Bride').split(' ')[0];
-      document.getElementById('gateCoupleNames').textContent = gFirst + ' & ' + bFirst;
-      document.getElementById('heroGroom').textContent = gFirst;
-      document.getElementById('heroBride').textContent = bFirst;
-      document.getElementById('heroDate').textContent = cfg.weddingDateLabel;
-      document.getElementById('heroCity').textContent = cfg.cityLabel;
-
-      document.getElementById('groomName').textContent = cfg.groom.name;
-      document.getElementById('groomParents').textContent = cfg.groom.parents;
-      document.getElementById('groomBio').textContent = cfg.groom.bio;
-      document.getElementById('groomPhoto').src = cfg.groom.photos[groomIdx] || cfg.groom.photos[0];
-
-      document.getElementById('brideName').textContent = cfg.bride.name;
-      document.getElementById('brideParents').textContent = cfg.bride.parents;
-      document.getElementById('brideBio').textContent = cfg.bride.bio;
-      document.getElementById('bridePhoto').src = cfg.bride.photos[brideIdx] || cfg.bride.photos[0];
-
-      document.getElementById('story-container').innerHTML = (cfg.story || []).map(function(s) {
-        return '<div class="royal-card rounded-xl p-4"><span class="text-[10px] tracking-[0.2em] text-[#d4af37] font-bold uppercase">' + s.year + '</span><h4 class="font-serif text-lg text-white font-semibold mt-0.5">' + s.title + '</h4><p class="text-xs text-[#f3e5ab]/75 mt-1">' + s.desc + '</p></div>';
-      }).join('');
-
-      document.getElementById('functions-container').innerHTML = (cfg.functions || []).map(function(fn) {
-        return '<div class="royal-card rounded-xl p-3.5 flex items-center gap-3.5">' +
-          '<div class="w-20 h-20 shrink-0 rounded-lg overflow-hidden border border-[#d4af37]/50 bg-[#260407] shadow-md">' +
-          '<img src="' + (fn.image || '') + '" alt="' + fn.name + '" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=\'https://placehold.co/160x160/260407/d4af37?text=' + encodeURIComponent(fn.name || 'Event') + '\'" />' +
-          '</div>' +
-          '<div class="flex-1 flex flex-col gap-1 min-w-0">' +
-          '<h4 class="font-serif text-lg gold-text font-bold leading-tight">' + fn.name + '</h4>' +
-          '<p class="text-[11px] text-[#f3e5ab]">' + fn.date + '</p>' +
-          '<p class="text-[11px] text-[#fdf8ec]/75 truncate">' + fn.venue + '</p>' +
-          (fn.map ? '<a href="' + fn.map + '" target="_blank" rel="noopener" class="mt-1.5 inline-flex items-center gap-1.5 self-start text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-[#d4af37]/50 text-[#d4af37]">View On Map</a>' : '') +
-          '</div></div>';
-      }).join('');
-
-      document.getElementById('gallery-container').innerHTML = (cfg.gallery || []).map(function(src) {
-        return '<div class="rounded-xl overflow-hidden border border-[#d4af37]/30 aspect-[3/4] bg-[#260407]"><img src="' + src + '" class="w-full h-full object-cover" /></div>';
-      }).join('');
-
-      document.getElementById('inviteIdFooter').textContent = 'Invitation ID: ' + cfg.inviteId;
-    }
-
-    function updateCountdown() {
-      var target = new Date(cfg.weddingDateISO).getTime();
-      var diff = Math.max(0, target - Date.now());
-            document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-    }
-
-    async function loadFromSupabase() {
-      var params = new URLSearchParams(window.location.search);
-      var id = params.get('id');
-      if (!id) {
-        populateInvitation();
-        return;
-      }
-      try {
-        var res = await sb.from('invitations').select('data').eq('id', id).single();
-        if (res.data && res.data.data) {
-          cfg = res.data.data;
-          cfg.inviteId = id;
+      window.changeCoupleSlide = function (who, dir) {
+        if (who === 'groom' && cfg.groom.photos.length) {
+          groomIdx = (groomIdx + dir + cfg.groom.photos.length) % cfg.groom.photos.length;
+          document.getElementById('groomPhoto').src = safeImage(cfg.groom.photos[groomIdx]);
+        } else if (who === 'bride' && cfg.bride.photos.length) {
+          brideIdx = (brideIdx + dir + cfg.bride.photos.length) % cfg.bride.photos.length;
+          document.getElementById('bridePhoto').src = safeImage(cfg.bride.photos[brideIdx]);
         }
-      } catch (e) {
-        console.warn('Could not fetch from Supabase:', e);
-      }
-      populateInvitation();
-      updateCountdown();
-    }
+      };
+            function populateInvitation() {
+        var gFirst = (cfg.groom.name || 'Groom').split(/\s+/)[0];
+        var bFirst = (cfg.bride.name || 'Bride').split(/\s+/)[0];
+        document.getElementById('gateCoupleNames').textContent = gFirst + ' & ' + bFirst;
+        document.getElementById('heroGroom').textContent = gFirst;
+        document.getElementById('heroBride').textContent = bFirst;
+        document.getElementById('heroDate').textContent = cfg.weddingDateLabel;
+        document.getElementById('heroCity').textContent = cfg.cityLabel;
+        document.getElementById('heroMantra').textContent = cfg.mantra;
+        document.getElementById('heroBlessing').textContent = cfg.blessing;
+        document.getElementById('heroHeading').textContent = cfg.heroHeading;
+        document.getElementById('thankYouTitle').textContent = cfg.thankYouTitle;
+        document.getElementById('thankYouNote').textContent = cfg.thankYouNote;
+        document.getElementById('groomName').textContent = cfg.groom.name;
+        document.getElementById('groomParents').textContent = cfg.groom.parents;
+        document.getElementById('groomBio').textContent = cfg.groom.bio;
+        document.getElementById('groomPhoto').src = safeImage(cfg.groom.photos[groomIdx] || cfg.groom.photos[0]);
+        document.getElementById('brideName').textContent = cfg.bride.name;
+        document.getElementById('brideParents').textContent = cfg.bride.parents;
+        document.getElementById('brideBio').textContent = cfg.bride.bio;
+        document.getElementById('bridePhoto').src = safeImage(cfg.bride.photos[brideIdx] || cfg.bride.photos[0]);
 
-    function initCanvas() {
-      var canvas = document.getElementById('petalCanvas');
-      if (!canvas) return;
-      var ctx = canvas.getContext('2d');
-      function resize() { canvas.width = canvas.offsetWidth; canvas.height = window.innerHeight; }
-      resize();
-      window.addEventListener('resize', resize);
-      var dots = [];
-      for (var i = 0; i < 24; i++) {
-        dots.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: 1.5 + Math.random() * 2.5, vy: 0.4 + Math.random() * 0.8, vx: (Math.random() - 0.5) * 0.4 });
+        document.getElementById('story-container').innerHTML = cfg.story.map(function (item) {
+          return '<article class="royal-card rounded-xl p-4"><span class="text-[10px] tracking-[0.2em] text-[#d4af37] font-bold uppercase">' + escapeHtml(item.year || '') + '</span><h4 class="font-serif text-lg text-white font-semibold mt-0.5">' + escapeHtml(item.title || '') + '</h4><p class="text-xs text-[#f3e5ab]/75 mt-1">' + escapeHtml(item.desc || '') + '</p></article>';
+        }).join('');
+
+        document.getElementById('functions-container').innerHTML = cfg.functions.map(function (fn) {
+          var map = safeMap(fn.map);
+          var image = safeImage(fn.image);
+          return '<article class="royal-card rounded-xl p-3.5 flex items-center gap-3.5">' +
+            '<div class="w-20 h-20 shrink-0 rounded-lg overflow-hidden border border-[#d4af37]/50 bg-[#260407] shadow-md">' +
+            (image ? '<img src="' + escapeHtml(image) + '" alt="' + escapeHtml(fn.name) + '" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display=\'none\'" />' : '') +
+            '</div><div class="flex-1 flex flex-col gap-1 min-w-0">' +
+            '<h4 class="font-serif text-lg gold-text font-bold leading-tight">' + escapeHtml(fn.name) + '</h4>' +
+            '<p class="text-[11px] text-[#f3e5ab]">' + escapeHtml(fn.date) + '</p>' +
+            '<p class="text-[11px] text-[#fdf8ec]/75">' + escapeHtml(fn.venue) + '</p>' +
+            (map ? '<a href="' + escapeHtml(map) + '" target="_blank" rel="noopener noreferrer" class="mt-1.5 inline-flex items-center gap-1.5 self-start text-[9px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-[#d4af37]/50 text-[#d4af37]">View On Map</a>' : '') +
+            '</div></article>';
+        }).join('');
+
+        document.getElementById('gallery-container').innerHTML = cfg.gallery.map(function (src, index) {
+          var image = safeImage(src);
+          return image ? '<div class="rounded-xl overflow-hidden border border-[#d4af37]/30 aspect-[3/4] bg-[#260407]"><img src="' + escapeHtml(image) + '" alt="Wedding gallery photo ' + (index + 1) + '" loading="lazy" class="w-full h-full object-cover" /></div>' : '';
+        }).join('');
+        document.getElementById('inviteIdFooter').textContent = invitationId ? 'Invitation ID: ' + invitationId : 'Preview • Shubh Vivah Studio';
       }
-      function loop() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = 'rgba(212, 175, 55, 0.55)';
-        for (var i = 0; i < dots.length; i++) {
-          var p = dots[i];
-          p.y += p.vy; p.x += p.vx;
-          if (p.y > canvas.height) { p.y = -5; p.x = Math.random() * canvas.width; }
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+
+      function updateCountdown() {
+        var target = new Date(cfg.weddingDateISO).getTime();
+        if (!Number.isFinite(target)) target = Date.now();
+        var diff = Math.max(0, target - Date.now());
+        document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+            function initCanvas() {
+        var canvas = document.getElementById('petalCanvas');
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d');
+        function resize() { canvas.width = canvas.offsetWidth; canvas.height = window.innerHeight; }
+        resize();
+        window.addEventListener('resize', resize);
+        var dots = [];
+        for (var i = 0; i < 24; i++) dots.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: 1.5 + Math.random() * 2.5, vy: 0.4 + Math.random() * 0.8, vx: (Math.random() - 0.5) * 0.4 });
+        function loop() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = 'rgba(212, 175, 55, 0.55)';
+          dots.forEach(function (dot) {
+            dot.y += dot.vy; dot.x += dot.vx;
+            if (dot.y > canvas.height) { dot.y = -5; dot.x = Math.random() * canvas.width; }
+            ctx.beginPath(); ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2); ctx.fill();
+          });
+          window.requestAnimationFrame(loop);
         }
-        requestAnimationFrame(loop);
+        loop();
       }
-      loop();
-    }
 
-    loadFromSupabase();
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-    initCanvas();
-  </script>
+      async function loadFromSupabase() {
+        if (!invitationId) {
+          cfg = mergeCfg(DEFAULT_CFG);
+          populateInvitation(); updateCountdown();
+          countdownTimer = window.setInterval(updateCountdown, 1000);
+          setGate('Preview invitation ready — Tap To Open', true);
+          return;
+        }
+        invitationId = invitationId.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 100);
+        if (!invitationId) { showLoadError('Invitation link galat hai. Owner se sahi link maangein.'); return; }
+        setGate('Loading your personal invitation…', false);
+        try {
+          var publicConfig = window.SVS_CONFIG || {};
+          if (!window.supabase || !publicConfig.supabaseUrl || !publicConfig.supabasePublishableKey) {
+            throw new Error('Website configuration load nahi hui. Please try again later.');
+          }
+          var client = window.supabase.createClient(publicConfig.supabaseUrl, publicConfig.supabasePublishableKey);
+          var result = await client.from('invitations').select('id,data').eq('id', invitationId).maybeSingle();
+          if (result.error) throw result.error;
+          if (!result.data || !result.data.data || typeof result.data.data !== 'object') {
+            throw new Error('Ye invitation nahi mili ya link private hai. Owner se naya guest link maangein.');
+          }
+          cfg = mergeCfg(result.data.data);
+          cfg.inviteId = invitationId;
+          populateInvitation(); updateCountdown();
+          countdownTimer = window.setInterval(updateCountdown, 1000);
+          setGate('Invitation ready — Tap To Open', true);
+        } catch (error) {
+          console.error('SVS invitation load failed:', error);
+          showLoadError(error && error.message ? error.message : 'Invitation load nahi ho paayi. Please try again.');
+        }
+      }
+
+      initCanvas();
+      loadFromSupabase();
+      window.addEventListener('beforeunload', function () {
+        if (countdownTimer) window.clearInterval(countdownTimer);
+      });
+    })();
+    </script>
 <a href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20need%20help%20with%20an%20invitation" target="_blank" rel="noopener" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#168b50;color:white;padding:12px 16px;border-radius:28px;text-decoration:none;font:600 13px Arial,sans-serif;box-shadow:0 5px 18px #0005">WhatsApp Us</a>
 </body>
 </html>
