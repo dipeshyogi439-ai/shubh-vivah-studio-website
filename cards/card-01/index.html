@@ -472,12 +472,13 @@
             throw new Error('Website configuration load nahi hui. Please try again later.');
           }
           var client = window.supabase.createClient(publicConfig.supabaseUrl, publicConfig.supabasePublishableKey);
-          var result = await client.from('invitations').select('id,data').eq('id', invitationId).maybeSingle();
+          var result = await client.rpc('get_public_invitation', { p_id: invitationId });
           if (result.error) throw result.error;
-          if (!result.data || !result.data.data || typeof result.data.data !== 'object') {
+          var invitationRow = Array.isArray(result.data) ? result.data[0] : result.data;
+          if (!invitationRow || !invitationRow.data || typeof invitationRow.data !== 'object') {
             throw new Error('Ye invitation nahi mili ya link private hai. Owner se naya guest link maangein.');
           }
-          cfg = mergeCfg(result.data.data);
+          cfg = mergeCfg(invitationRow.data);
           cfg.inviteId = invitationId;
           populateInvitation(); updateCountdown();
           countdownTimer = window.setInterval(updateCountdown, 1000);
