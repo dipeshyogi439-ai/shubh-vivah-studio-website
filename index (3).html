@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Shubh Vivah Studio – Wedding Video Creator</title>
-<meta name="claude:search" content="Shubh Vivah Studio is a wedding invitation video creator. Pick one of twelve styled templates, edit names, date, venue, events, photos, music and timeline on a live 9:16 preview, drag text directly, and export a 1080x1920 H.264 MP4. Resembles Canva or a video editor for Indian wedding invites.">
+<meta name="claude:search" content="Shubh Vivah Studio is a wedding invitation video creator. Pick one of twelve styled templates, edit names, date, venue, events, photos and timeline on a live 9:16 preview, drag text directly, and export a 1080x1920 H.264 MP4. Resembles Canva or a video editor for Indian wedding invites.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Dancing+Script:wght@600&family=Great+Vibes&family=Italiana&family=Playfair+Display:wght@500&family=Tangerine:wght@700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js"></script>
@@ -29,6 +29,7 @@ label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}input:not([t
 .sc{min-width:108px;border:1px solid var(--bd);background:var(--pn);border-radius:8px;padding:6px;font-size:12px}.sc.cur{border-color:var(--ac)}.sc input[type=number]{width:60px;padding:3px}
 .ev{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:4px;margin-bottom:6px}
 #prog{display:none;width:100%}small{color:var(--mu)}
+
 #svsOwnerGate{position:fixed;inset:0;z-index:100000;background:#170d0b;color:#f6e8c9;display:grid;place-items:center;padding:20px;font:15px Arial}#svsOwnerGate .gatebox{width:min(420px,100%);background:#281b13;border:1px solid #b8892b;border-radius:16px;padding:22px}#svsOwnerGate input{display:block;width:100%;margin:10px 0;padding:12px}#svsOwnerGate button{background:#d7b45f;color:#211506;padding:11px 16px;font-weight:bold}#svsOwnerGate p{line-height:1.5}
 </style></head><body style="visibility:hidden">
 <header><span class="logo">Shubh Vivah Studio</span><span class="tag">Every Wedding Deserves a Royal Invitation.</span><button id="th">◐</button></header>
@@ -73,7 +74,6 @@ label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}input:not([t
 <div class="tp" id="t-med">
 <label>Couple photo (names scene)</label><input type="file" accept="image/*" id="p0">
 <label>Closing photo</label><input type="file" accept="image/*" id="p1">
-<label>Background music (mp3/m4a/wav)</label><input type="file" accept="audio/*" id="mu"><small id="mn"></small>
 <label>Animation speed <span id="spv"></span></label><input type="range" id="sp" min="0.5" max="2" step="0.1">
 <label>Scene transition</label><select id="tr"><option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom">Zoom</option></select>
 <label>Custom background colour</label><div class="row"><input type="color" id="bgc" value="#5a0010"><button id="bgr">Use template background</button></div></div>
@@ -134,7 +134,7 @@ function tx(c,key,str,y,size,kind,ls,dl,x=540,col){const T=TPL(),o=(key&&S.ov[ke
 if(T.an=='rise')dy=(1-e)*70;else if(T.an=='slide')dx=-(1-e)*130;else if(T.an=='zoom')sc=.7+.3*e;
 const font=o.f||(kind=='s'?T.sf:T.f);size*=o.s||1;const L=String(str).split('\n');c.save();c.font=`${size}px "${font}"`;let w=Math.max(...L.map(l=>c.measureText(l).width));if(w>980){size*=980/w;w=980;c.font=`${size}px "${font}"`}
 const px=x+(o.x||0),py=y+(o.y||0);if(key)hits.push({key,x:px-w/2,y:py-size*L.length*.6,w,h:size*L.length*1.2,col:o.c||col||(kind=='a'?T.ac:T.tx),f:font,s:o.s||1});
-c.globalAlpha*=e;c.translate(px+dx,py+dy);c.scale(sc,sc);c.fillStyle=o.c||col||(kind=='a'?T.ac:T.tx);c.textAlign='center';c.textBaseline='middle';L.forEach((l,i)=>c.fillText(l,0,(i-(L.length-1)/2)*size*1.2));c.restore()}
+                                                   c.globalAlpha*=e;c.translate(px+dx,py+dy);c.scale(sc,sc);c.fillStyle=o.c||col||(kind=='a'?T.ac:T.tx);c.textAlign='center';c.textBaseline='middle';L.forEach((l,i)=>c.fillText(l,0,(i-(L.length-1)/2)*size*1.2));c.restore()}
 function shape(c,x,y,w,h,sh){c.beginPath();if(sh=='circle'){const r=Math.min(w,h)/2;c.arc(x+w/2,y+h/2,r,0,7)}else if(sh=='oval')c.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,7);else if(sh=='arch'){c.moveTo(x,y+h);c.lineTo(x,y+w/2);c.arc(x+w/2,y+w/2,w/2,PI,0);c.lineTo(x+w,y+h);c.closePath()}else c.rect(x,y,w,h)}
 function photo(c,src,x,y,w,h,sh,ls,mono){const T=TPL(),e=ease(cl(ls/1.2));c.save();c.globalAlpha*=e;shape(c,x,y,w,h,sh);const im=img(src);c.save();c.clip();if(im){const k=1.16-.16*cl(ls/6),s=Math.max(w/im.naturalWidth,h/im.naturalHeight)*k;c.drawImage(im,x+w/2-im.naturalWidth*s/2,y+h/2-im.naturalHeight*s/2,im.naturalWidth*s,im.naturalHeight*s)}else{c.fillStyle=T.ac;c.globalAlpha*=.18;c.fillRect(x,y,w,h);c.globalAlpha=e*.8;c.fillStyle=T.ac;c.font=`${w*.3}px "${T.sf}"`;c.textAlign='center';c.textBaseline='middle';c.fillText(mono,x+w/2,y+h/2)}c.restore();
 if(sh!='full'){c.strokeStyle=T.ac;c.lineWidth=7;shape(c,x,y,w,h,sh);c.stroke()}c.restore()}
@@ -142,7 +142,7 @@ const mon=()=>((S.a[0]||'')+' & '+(S.b[0]||''));
 function dstr(d){const x=new Date(d+'T00:00:00');return isNaN(x)?null:x}
 function tstr(v){if(!v)return'';const[h,m]=v.split(':').map(Number);return`${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
 const MO=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
- function sEnv(c,ls){const T=TPL(),cx=540,cy=1080,w=800,h=540,o=ease(cl((ls-.8)/1.1)),r=ease(cl((ls-1.8)/1.6)),top=cy-h/2;
+function sEnv(c,ls){const T=TPL(),cx=540,cy=1080,w=800,h=540,o=ease(cl((ls-.8)/1.1)),r=ease(cl((ls-1.8)/1.6)),top=cy-h/2;
 tx(c,'env.t','You are invited',420,70,'s',ls,0,540,undefined);
 c.fillStyle=T.ac;c.fillRect(cx-w/2,top,w,h);
 const flap=()=>{c.save();c.translate(0,top);c.scale(1,1-2*o);c.fillStyle=T.ac;c.beginPath();c.moveTo(cx-w/2,0);c.lineTo(cx+w/2,0);c.lineTo(cx,300);c.closePath();c.fill();c.fillStyle='rgba(0,0,0,.18)';c.fill();c.restore()};
@@ -187,18 +187,18 @@ function tab(k){document.querySelectorAll('.tp').forEach(e=>e.classList.toggle('
 $('#tabs').onclick=e=>e.target.dataset.k&&tab(e.target.dataset.k);tab('tpl');
 $('#tg').innerHTML=TP.map((p,i)=>`<div class="tc" data-i="${i}" style="background:linear-gradient(160deg,${p.bg[0]},${p.bg[1]});color:${p.tx};border-color:${p.ac}44">${p.n}</div>`).join('');
 $('#tg').onclick=e=>{const i=e.target.dataset.i;if(i!=null){S.tpl=+i;S.bgc='';S.ov={};commit();sync()}};
- $('#sf').innerHTML='<option value="">Template font</option>'+FONTS.map(f=>`<option>${f}</option>`).join('');
+$('#sf').innerHTML='<option value="">Template font</option>'+FONTS.map(f=>`<option>${f}</option>`).join('');
 const bnd=(id,k)=>$(id).oninput=e=>{S[k]=e.target.value;commit();cd()};[['#a','a'],['#b','b'],['#d','date'],['#tmv','time'],['#v','v'],['#ad','ad']].forEach(x=>bnd(...x));
 function cd(){const D=dstr(S.date);if(!D){$('#cd').textContent='';return}const n=Math.ceil((D-new Date())/864e5);$('#cd').textContent=n>0?`Countdown: ${n} days to go`:'Date has arrived or passed'}
 function evl(){$('#evl').innerHTML=S.ev.map((e,i)=>`<div class="ev"><input data-i="${i}" data-f="n" value="${esc(e.n)}"><input type="date" data-i="${i}" data-f="d" value="${e.d}"><input type="time" data-i="${i}" data-f="t" value="${e.t}"><button data-x="${i}">✕</button></div>`).join('')+'<small>Date left blank uses the wedding date. First 6 events appear in the video.</small>'}
 $('#evl').oninput=e=>{const d=e.target.dataset;if(d.i!=null){S.ev[d.i][d.f]=e.target.value;commit()}};
 $('#evl').onclick=e=>{const x=e.target.dataset.x;if(x!=null){S.ev.splice(x,1);commit();evl()}};$('#eva').onclick=()=>{S.ev.push({n:'New Event',d:'',t:'18:00'});commit();evl()};
-function tlr(){$('#tl').innerHTML=S.sc.map((s,i)=>`<div class="sc ${i==cur?'cur':''}"><b data-p="${i}" style="cursor:pointer">${SCN[s.k]}</b><br><input type="number" min="2" max="15" step="0.5" value="${s.d}" data-d="${i}"> s<br><button data-m="${i}" data-v="-1">←</button><button data-m="${i}" data-v="1">→</button> <input type="checkbox" ${s.on!==false?'checked':''} data-o="${i}"></div>`).join('')}
+ function tlr(){$('#tl').innerHTML=S.sc.map((s,i)=>`<div class="sc ${i==cur?'cur':''}"><b data-p="${i}" style="cursor:pointer">${SCN[s.k]}</b><br><input type="number" min="2" max="15" step="0.5" value="${s.d}" data-d="${i}"> s<br><button data-m="${i}" data-v="-1">←</button><button data-m="${i}" data-v="1">→</button> <input type="checkbox" ${s.on!==false?'checked':''} data-o="${i}"></div>`).join('')}
 $('#tl').onclick=e=>{const d=e.target.dataset;if(d.p!=null)prev(+d.p);if(d.m!=null){const i=+d.m,j=i+ +d.v;if(S.sc[j]){[S.sc[i],S.sc[j]]=[S.sc[j],S.sc[i]];commit();tlr()}}};
 $('#tl').onchange=e=>{const d=e.target.dataset;if(d.d!=null){S.sc[d.d].d=Math.max(2,Math.min(15,+e.target.value||5));commit()}if(d.o!=null){S.sc[d.o].on=e.target.checked;if(!act().length)S.sc[d.o].on=true;commit();tlr()}};
 function prev(i){const A=act();const s=S.sc[i];let a=0;for(const x of A){if(x===s)break;a+=x.d/S.sp}t=s.on===false?t:a+s.d/S.sp*.6;playing=false;$('#pl').textContent='▶';aud()}
 function sync(){$('#a').value=S.a;$('#b').value=S.b;$('#d').value=S.date;$('#tmv').value=S.time;$('#v').value=S.v;$('#ad').value=S.ad;$('#sp').value=S.sp;$('#spv').textContent=S.sp+'×';$('#tr').value=S.tr;$('#bgc').value=S.bgc||TPL().bg[0];
-document.querySelectorAll('.tc').forEach(e=>e.classList.toggle('on',+e.dataset.i==S.tpl));$('#mn').textContent=S.mun?'Selected: '+S.mun:'No music selected';evl();tlr();cd();selUI();btn();loadFonts()}
+document.querySelectorAll('.tc').forEach(e=>e.classList.toggle('on',+e.dataset.i==S.tpl));evl();tlr();cd();selUI();btn();loadFonts()}
 window.addEventListener('svs-owner-invitation',e=>{
   const d=e.detail&&e.detail.data;
   if(!d)return;
@@ -230,9 +230,7 @@ $('#sp').oninput=e=>{S.sp=+e.target.value;$('#spv').textContent=S.sp+'×';commit
 $('#bgc').oninput=e=>{S.bgc=e.target.value;commit()};$('#bgr').onclick=()=>{S.bgc='';commit()};
 function shrink(file,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.85))};i.src=r.result};r.readAsDataURL(file)}
 [0,1].forEach(n=>$('#p'+n).onchange=e=>{const f=e.target.files[0];if(f)shrink(f,u=>{S.ph[n]=u;commit()})});
-let audEl=null,audBuf=null,audFile=null;
-$('#mu').onchange=e=>{const f=e.target.files[0];if(!f)return;audFile=f;S.mun=f.name;S.mu='1';if(audEl)audEl.pause();audEl=new Audio(URL.createObjectURL(f));audEl.loop=true;$('#mn').textContent='Selected: '+f.name};
-function aud(){if(!audEl)return;audEl.currentTime=t%(audEl.duration||1e9);playing?audEl.play().catch(()=>{}):audEl.pause()}
+function aud(){}
 /* style tab */
 function selUI(){const h=hits.find(x=>x.key==sel);$('#sl').textContent=sel?'Editing: '+sel:'Tap a text on the preview.';if(h){$('#ss').value=h.s;$('#sc2').value=/^#[0-9a-f]{6}$/i.test(h.col)?h.col:'#ffffff';$('#sf').value=(S.ov[sel]||{}).f||''}}
 const so=()=>sel&&(S.ov[sel]=S.ov[sel]||{});
@@ -251,26 +249,22 @@ function frame(n){const dt=(n-last)/1000;last=n;if(playing&&!hold){t+=dt;if(t>=t
 if(!hold){const L=draw(ctx,t);{const x=[...S.sc.keys()].filter(k=>S.sc[k].on!==false)[L.i];if(cur!==x){cur=x;tlr()}}
 $('#sb').value=t/total()*1000;const s=Math.floor(t);$('#tm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}requestAnimationFrame(frame)}
 function loadFonts(){return Promise.all([...new Set([...FONTS,...Object.values(S.ov).map(o=>o.f)])].filter(Boolean).map(f=>document.fonts.load(`40px "${f}"`)))}
-/* ---------- MP4 export (WebCodecs H.264 + AAC, mp4-muxer) ---------- */
+/* ---------- MP4 export (WebCodecs H.264 video only, mp4-muxer) ---------- */
 $('#ex').onclick=async()=>{const st=$('#st'),pg=$('#prog');
 if(!window.VideoEncoder||!window.Mp4Muxer){st.textContent='This browser lacks WebCodecs. Use current Chrome or Edge on Android or desktop.';return}
 const W=1080,H2=1920,FPS=30,T=total(),N=Math.ceil(T*FPS);
 const cfg={codec:'avc1.640028',width:W,height:H2,bitrate:8e6,framerate:FPS};
 try{const sp=await VideoEncoder.isConfigSupported(cfg);if(!sp.supported){st.textContent='H.264 1080x1920 encoding is not supported on this device.';return}}catch(e){st.textContent='Encoder check failed: '+e.message;return}
-hold=1;playing=false;$('#pl').textContent='▶';if(audEl)audEl.pause();$('#ex').disabled=true;pg.style.display='block';pg.value=0;
+hold=1;playing=false;$('#pl').textContent='▶';$('#ex').disabled=true;pg.style.display='block';pg.value=0;
 try{await loadFonts();
-let ab=null,note='',useA=!!audFile;if(useA){try{useA=!!window.AudioEncoder&&(await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:44100,numberOfChannels:2,bitrate:128000})).supported}catch(e){useA=false}if(!useA)note=' Music was NOT included: this device cannot encode AAC audio.'}if(useA){st.textContent='Decoding audio…';const ac=new AudioContext(),raw=await ac.decodeAudioData(await audFile.arrayBuffer()),oc=new OfflineAudioContext(2,Math.ceil(44100*T),44100),src=oc.createBufferSource();src.buffer=raw;src.loop=true;src.connect(oc.destination);src.start();ab=await oc.startRendering()}
-const mo={target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H2},fastStart:'in-memory'};if(ab)mo.audio={codec:'aac',numberOfChannels:2,sampleRate:44100};
+const mo={target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H2},fastStart:'in-memory'};
 const mx=new Mp4Muxer.Muxer(mo);let err=null;
 const ve=new VideoEncoder({output:(c,m)=>mx.addVideoChunk(c,m),error:e=>err=e});ve.configure(cfg);
 const oc2=document.createElement('canvas');oc2.width=W;oc2.height=H2;const x=oc2.getContext('2d');
 for(let i=0;i<N;i++){if(err)throw err;draw(x,i/FPS);const f=new VideoFrame(oc2,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});ve.encode(f,{keyFrame:i%60==0});f.close();
-while(ve.encodeQueueSize>8)await new Promise(r=>setTimeout(r,5));if(i%10==0){pg.value=i/N*(ab?85:100);st.textContent=`Rendering frame ${i}/${N}`;await new Promise(r=>setTimeout(r))}}
+while(ve.encodeQueueSize>8)await new Promise(r=>setTimeout(r,5));if(i%10==0){pg.value=i/N*100;st.textContent=`Rendering frame ${i}/${N}`;await new Promise(r=>setTimeout(r))}}
 await ve.flush();
-if(ab){st.textContent='Encoding audio…';const ae=new AudioEncoder({output:(c,m)=>mx.addAudioChunk(c,m),error:e=>err=e});ae.configure({codec:'mp4a.40.2',sampleRate:44100,numberOfChannels:2,bitrate:128000});
-const ch0=ab.getChannelData(0),ch1=ab.getChannelData(1),B=4096;for(let o=0;o<ab.length;o+=B){const n=Math.min(B,ab.length-o),d=new Float32Array(n*2);d.set(ch0.subarray(o,o+n),0);d.set(ch1.subarray(o,o+n),n);const a=new AudioData({format:'f32-planar',sampleRate:44100,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(o/44100*1e6),data:d});ae.encode(a);a.close();if(ae.encodeQueueSize>20)await new Promise(r=>setTimeout(r,5))}
-await ae.flush();pg.value=95}
-if(err)throw err;mx.finalize();const blob=new Blob([mx.target.buffer],{type:'video/mp4'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(S.a+'-weds-'+S.b+'.mp4').replace(/\s+/g,'-');document.body.appendChild(a);a.click();a.remove();pg.value=100;st.textContent=`Done: ${(blob.size/1048576).toFixed(1)} MB MP4, 1080×1920, 30 fps.`+note}
+if(err)throw err;mx.finalize();const blob=new Blob([mx.target.buffer],{type:'video/mp4'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(S.a+'-weds-'+S.b+'.mp4').replace(/\s+/g,'-');document.body.appendChild(a);a.click();a.remove();pg.value=100;st.textContent=`Done: ${(blob.size/1048576).toFixed(1)} MB MP4, 1080×1920, 30 fps (video only).`}
 catch(e){st.textContent='Export failed: '+(e.message||e)}
 hold=0;$('#ex').disabled=false};
 /* projects, share, maps */
