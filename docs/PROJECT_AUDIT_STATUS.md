@@ -32,3 +32,10 @@
 - Android MP4 download has not been physically tested on the user's phone.
 - Customer isolation cannot be fully demonstrated until a separate customer test account is used.
 - Leaked-password protection has not been enabled.
+
+
+## Additional audit findings
+- Homepage package CTAs are WhatsApp enquiry links, not a Razorpay checkout. This is intentional until a verified merchant/Test Mode setup is available.
+- Card-01 and Card-02 new invitation IDs were upgraded to UUID-based random identifiers. Card-03 already generates random IDs. Existing invitation IDs and links were not changed.
+- The GitHub repository has three current internal guides under `docs/`: deployment (Hindi), Supabase security, and project audit status. The historical ZIP's original internal documents were not all recoverable by exact original filename; the current docs are updated replacements, not a claim that every old document was restored byte-for-byte.
+- GitHub Pages live rendering could not be independently fetched in this audit environment. Repository commits and source files were verified; browser-side propagation remains to be checked on the user's device.
