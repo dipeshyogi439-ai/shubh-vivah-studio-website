@@ -202,7 +202,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
 #svsWhatsAppFloat{position:fixed;right:18px;bottom:18px;z-index:9999;background:#168b50;color:#fff;padding:13px 18px;border-radius:999px;font:600 13px Arial,sans-serif;box-shadow:0 6px 22px #0006}
 #svsWhatsAppFloat:hover{filter:brightness(1.08)}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -353,7 +353,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
           <li>Elegant invitation design</li>
           <li>Easy sharing with family</li>
         </ul>
-        <button class="btn btn-outline svs-buy" type="button" data-package="Essential">Buy Essential · ₹299</button>
+        <a class="btn btn-outline" href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20am%20interested%20in%20the%20Essential%20package.%20Please%20share%20the%20price%2C%20features%20and%20available%20invitation%20designs." target="_blank" rel="noopener noreferrer">Get Details on WhatsApp</a>
       </article>
 
       <article class="package-card featured">
@@ -366,7 +366,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
           <li>Event information &amp; map links</li>
           <li>Mobile-friendly experience</li>
         </ul>
-        <button class="btn svs-buy" type="button" data-package="Premium">Buy Premium · ₹499</button>
+        <a class="btn btn-outline" href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20am%20interested%20in%20the%20Premium%20package.%20Please%20share%20the%20price%2C%20features%20and%20available%20invitation%20designs." target="_blank" rel="noopener noreferrer">Get Details on WhatsApp</a>
       </article>
 
       <article class="package-card">
@@ -379,7 +379,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
           <li>Wedding events &amp; galleries</li>
           <li>Concierge presentation</li>
         </ul>
-        <button class="btn btn-outline svs-buy" type="button" data-package="Luxury">Buy Luxury · ₹899</button>
+        <a class="btn btn-outline" href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20am%20interested%20in%20the%20Luxury%20package.%20Please%20share%20the%20price%2C%20features%20and%20available%20invitation%20designs." target="_blank" rel="noopener noreferrer">Get Details on WhatsApp</a>
       </article>
     </div>
   </div>
@@ -446,17 +446,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0f070b}
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="svsCheckoutModal" style="display:none;position:fixed;inset:0;z-index:10000;background:#090509ed;place-items:center;padding:18px">
- <div style="width:min(430px,100%);background:#24121b;border:1px solid #c7a45b;border-radius:16px;padding:24px;color:#fff">
-  <h2 style="color:#f2d99a;margin:0 0 8px;font-family:Georgia,serif">Secure Checkout</h2><p id="svsCheckoutInfo" style="color:#ddd;font-size:13px">Login to continue.</p>
-  <input id="svsCheckoutEmail" type="email" placeholder="Email address" autocomplete="email" style="box-sizing:border-box;width:100%;padding:12px;margin:6px 0;background:#120910;color:white;border:1px solid #92734a;border-radius:8px">
-  <input id="svsCheckoutPassword" type="password" placeholder="Password" autocomplete="current-password" style="box-sizing:border-box;width:100%;padding:12px;margin:6px 0;background:#120910;color:white;border:1px solid #92734a;border-radius:8px">
-  <div style="display:flex;gap:8px;margin-top:12px"><button id="svsCheckoutLogin" class="btn" type="button">Login & Pay</button><button id="svsCheckoutSignup" class="btn btn-outline" type="button">Create Account</button></div>
-  <p id="svsCheckoutMessage" style="font-size:12px;color:#f4d58b;line-height:1.5"></p><button id="svsCheckoutClose" type="button" style="background:none;border:0;color:#ddd;text-decoration:underline">Close</button>
- </div>
-</div>
-
-
 <script>
 "use strict";
 const menuBtn = document.getElementById("menuBtn");
@@ -482,34 +471,6 @@ document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 <script src="config.js"></script>
-<script>
-(function(){
- const cfg=window.SVS_CONFIG||{}; if(!window.supabase||!cfg.supabaseUrl||!cfg.supabasePublishableKey)return;
- const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey);
- const modal=document.getElementById('svsCheckoutModal'),msg=document.getElementById('svsCheckoutMessage'),info=document.getElementById('svsCheckoutInfo');
- let selectedPackage=null;
- const prices={Essential:299,Premium:499,Luxury:899};
- function open(pkg){selectedPackage=pkg;info.textContent=pkg+' package · ₹'+prices[pkg]+'. Login or create an account to pay securely.';modal.style.display='grid';msg.textContent='';}
- document.querySelectorAll('.svs-buy').forEach(b=>b.addEventListener('click',()=>open(b.dataset.package)));
- document.getElementById('svsCheckoutClose').onclick=()=>modal.style.display='none';
- async function startPayment(){
-  const {data:{session}}=await db.auth.getSession(); if(!session){msg.textContent='Login/signup required.';return;}
-  msg.textContent='Creating secure Razorpay order...';
-  const {data:order,error}=await db.functions.invoke(cfg.razorpayCreateOrderFunction||'create-razorpay-order',{body:{packageName:selectedPackage}});
-  if(error||!order||!order.razorpayOrderId){msg.textContent=(order&&order.error)||error?.message||'Could not create order. Please try again.';return;}
-  if(!window.Razorpay){msg.textContent='Razorpay checkout library did not load.';return;}
-  const checkout=new Razorpay({key:order.keyId,amount:order.amount,currency:order.currency,order_id:order.razorpayOrderId,name:'Shubh Vivah Studio',description:selectedPackage+' Wedding Invitation',prefill:{email:session.user.email},theme:{color:'#c7a45b'},handler:async function(response){
-    msg.textContent='Verifying payment securely...';
-    const {data:verified,error:verifyError}=await db.functions.invoke(cfg.razorpayVerifyFunction||'verify-razorpay-payment',{body:{...response,localOrderId:order.localOrderId}});
-    if(verifyError||!verified?.paid){msg.textContent=verified?.error||verifyError?.message||'Payment confirmation is pending. Please contact WhatsApp support; do not pay again.';return;}
-    msg.textContent='Payment confirmed! Opening your customer dashboard...';window.location.href='saved.html?payment=success';
-  },modal:{ondismiss:function(){msg.textContent='Checkout closed. Your order remains unpaid; you can retry.';}}});
-  checkout.on('payment.failed',function(){msg.textContent='Payment failed. No order will be marked paid. You can retry.';});checkout.open();
- }
- document.getElementById('svsCheckoutLogin').onclick=async()=>{const email=document.getElementById('svsCheckoutEmail').value.trim(),password=document.getElementById('svsCheckoutPassword').value;if(!email||!password){msg.textContent='Email and password required.';return;}msg.textContent='Logging in...';const {error}=await db.auth.signInWithPassword({email,password});if(error){msg.textContent=error.message;return;}await startPayment();};
- document.getElementById('svsCheckoutSignup').onclick=async()=>{const email=document.getElementById('svsCheckoutEmail').value.trim(),password=document.getElementById('svsCheckoutPassword').value;if(!email||!password){msg.textContent='Email and password required.';return;}if(password.length<6){msg.textContent='Password minimum 6 characters.';return;}msg.textContent='Creating account...';const {data,error}=await db.auth.signUp({email,password});if(error){msg.textContent=error.message;return;}if(!data.session){msg.textContent='Account created. Confirm email, then login here.';return;}await startPayment();};
-})();
-</script>
 
 
 <a id="svsWhatsAppFloat" href="https://wa.me/919797314428?text=Hello%20Shubh%20Vivah%20Studio%2C%20I%20want%20to%20know%20about%20wedding%20invitations" target="_blank" rel="noopener">WhatsApp Us</a>
