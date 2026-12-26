@@ -543,7 +543,7 @@
       async function saveToSupabase() {
         const payload = collectPayload();
         if (!window.SVS_USER) { setStatus("Please login first.", true); return; }
-        if (!payload.id || payload.id === DEFAULTS.id) payload.id = "svs-" + Math.random().toString(36).slice(2, 9);
+        if (!payload.id || payload.id === DEFAULTS.id) payload.id = "svs-" + crypto.randomUUID().replace(/-/g, "");
         $("invId").value = payload.id;
         $("saveBtn").disabled = true;
         $("saveBtn").textContent = "Saving…";
