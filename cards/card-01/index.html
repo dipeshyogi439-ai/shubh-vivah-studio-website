@@ -474,11 +474,11 @@
           var client = window.supabase.createClient(publicConfig.supabaseUrl, publicConfig.supabasePublishableKey);
           var result = await client.rpc('get_public_invitation', { p_id: invitationId });
           if (result.error) throw result.error;
-          var invitationRow = Array.isArray(result.data) ? result.data[0] : result.data;
-          if (!invitationRow || !invitationRow.data || typeof invitationRow.data !== 'object') {
+          var invitationData = result.data;
+          if (!invitationData || typeof invitationData !== 'object' || Array.isArray(invitationData)) {
             throw new Error('Ye invitation nahi mili ya link private hai. Owner se naya guest link maangein.');
           }
-          cfg = mergeCfg(invitationRow.data);
+          cfg = mergeCfg(invitationData);
           cfg.inviteId = invitationId;
           populateInvitation(); updateCountdown();
           countdownTimer = window.setInterval(updateCountdown, 1000);
