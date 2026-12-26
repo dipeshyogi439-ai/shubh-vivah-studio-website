@@ -308,17 +308,19 @@
         $("loadingBanner").classList.add("show");
         $("errorBanner").classList.remove("show");
         try {
-          const endpoint = `${SUPABASE_CONFIG.SUPABASE_URL}/rest/v1/invitations?id=eq.${encodeURIComponent(cleanId)}&select=id,data&limit=1`;
+          const endpoint = `${SUPABASE_CONFIG.SUPABASE_URL}/rest/v1/rpc/get_public_invitation`;
           const res = await fetch(endpoint, {
-            method: "GET",
+            method: "POST",
             cache: "no-store",
             headers: {
               apikey: SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY,
               Authorization: `Bearer ${SUPABASE_CONFIG.SUPABASE_PUBLISHABLE_KEY}`,
+              "Content-Type": "application/json",
               Accept: "application/json"
-            }
+            },
+            body: JSON.stringify({ p_id: cleanId })
           });
-          if (!res.ok) throw new Error(`Database returned HTTP ${res.status}. Check the public invitation read policy.`);
+          if (!res.ok) throw new Error(`Database returned HTTP ${res.status}. The secure guest invitation service is unavailable.`);
           const rows = await res.json();
           if (!Array.isArray(rows) || !rows.length || !rows[0].data || typeof rows[0].data !== "object") {
             throw new Error("This invitation was not found or is not publicly readable. Please ask the owner for the correct guest link.");
