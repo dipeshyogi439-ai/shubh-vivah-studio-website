@@ -371,7 +371,7 @@
             async function saveToSupabase() {
       if (!window.SVS_USER) { showStatus('Please login first.'); return; }
       var cleanId = (document.getElementById('edInviteId').value.trim() || cfg.inviteId).replace(/[^a-zA-Z0-9_-]/g, '');
-      if (!cleanId || cleanId === DEFAULT_CFG.inviteId) cleanId = 'SVS-' + Math.random().toString(36).slice(2, 9).toUpperCase();
+      if (!cleanId || cleanId === DEFAULT_CFG.inviteId) cleanId = 'SVS-' + crypto.randomUUID().replace(/-/g, '').toUpperCase();
       cfg.inviteId = cleanId;
       document.getElementById('edInviteId').value = cleanId;
 
